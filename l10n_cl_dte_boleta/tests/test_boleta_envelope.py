@@ -114,6 +114,43 @@ class TestBoletaEnvelope(DteInvoiceTestCase):
             sum(cases.mapped("amount_total")),
         )
 
+        report._write_internal(
+            {"state": "accepted_with_observations", "track_id": "000123"}
+        )
+        cover = xml.find(".//s:Caratula", NS)
+        day = cover.findtext("s:FchInicio", namespaces=NS)
+        result = f"""<ResultadoConsumoFolios xmlns="{NS['s']}">
+          <DocumentoResultadoConsumoFolios><Identificacion><Envio>
+          <TrackId>123</TrackId><RutEmisor>{self.company.vat}</RutEmisor>
+          <RutEnvia>{self.company.dte_sii_sender_vat}</RutEnvia></Envio>
+          <CaratulaConsumoFolios><FchInicio>{day}</FchInicio><FchFinal>{day}</FchFinal>
+          <SecEnvio>1</SecEnvio></CaratulaConsumoFolios></Identificacion>
+          <Resultado><Estado>REPARO</Estado><CantidadReparos>2</CantidadReparos>
+          <Reparos><Reparo><Codigo>250</Codigo><Descripcion>RVD optional</Descripcion>
+          <Detalle>Caratula/FechaInicio</Detalle></Reparo><Reparo><Codigo>999</Codigo>
+          <Descripcion>Other observation</Descripcion><Detalle>Ex</Detalle></Reparo>
+          </Reparos></Resultado></DocumentoResultadoConsumoFolios></ResultadoConsumoFolios>"""
+        wizard = report.env["l10n_cl.sii.envelope.result.import.wizard"].create(
+            {
+                "submission_id": report.id,
+                "result_filename": "FOLMAIL.xml",
+                "result_file": base64.b64encode(result.encode()),
+            }
+        )
+        action = wizard.action_import()
+        self.assertEqual(wizard.action_import()["res_id"], action["res_id"])
+        self.assertIn("250", report.result_import_ids.observation_detail)
+        self.assertIn("Other observation", report.result_import_ids.observation_detail)
+        self.assertEqual(report.state, "accepted_with_observations")
+        for old, new in [
+            ("<TrackId>123", "<TrackId>124"),
+            ("<SecEnvio>1", "<SecEnvio>2"),
+            ("<CantidadReparos>2", "<CantidadReparos>1"),
+        ]:
+            wizard.result_file = base64.b64encode(result.replace(old, new).encode())
+            with self.assertRaises(ValidationError):
+                wizard.action_import()
+
     def test_consumption_observation_requires_matching_track(self):
         gateway = BoletaSetTransport("consumption")
         for returned, expected in [

@@ -132,7 +132,9 @@ class SiiEnvelopeSubmission(models.Model):
             submission.response_received_at = False
             submission.reported_rejection = False
             submission.response_document_summary = False
-            attempt = submission.attempt_ids[:1].with_context(bin_size=False)
+            attempt = submission.attempt_ids.filtered(
+                lambda item: item.operation != "result_import"
+            )[:1].with_context(bin_size=False)
             if not attempt:
                 continue
             submission.response_received_at = attempt.finished_at

@@ -3,7 +3,7 @@
 {
     "name": "Chile - DTE Electronic Boletas",
     "summary": "Issue Chilean electronic sales receipts (types 39 and 41)",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

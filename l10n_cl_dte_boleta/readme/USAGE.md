@@ -34,3 +34,10 @@ signed report and queue it from its own form. It has its own Track ID and may be
 accepted with observations. This action produces the initial report for an isolated
 certification day containing only the selected type 39 cases. Use a separate test period
 if a report already exists at SII for that date.
+
+If a consumption report returns `RPR`, open the report and choose **Import SII
+observations**. Upload the FOLMAIL XML attachment from the SII review email. Odoo checks
+its Track ID, issuer, sender, date range and sequence against the signed report, then
+displays every reported code and detail. The original SII status and attachment are
+retained. Code 250 explains that daily sales summaries have been optional since
+August 2022. Other codes must be reviewed according to their own descriptions.
