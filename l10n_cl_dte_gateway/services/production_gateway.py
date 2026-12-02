@@ -127,7 +127,9 @@ class ProductionSiiGateway(SiiGateway):
                 "resolution_number": "0"
                 if environment == "certification"
                 else company.dte_sii_resolution_number,
-                "resolution_date": company.dte_sii_resolution_date,
+                "resolution_date": company.dte_certification_resolution_date
+                if environment == "certification"
+                else company.dte_sii_resolution_date,
             },
             environment=environment,
         )
@@ -149,7 +151,10 @@ class ProductionSiiGateway(SiiGateway):
         """Resolve the SII status for the single DTE represented by this submission."""
         result = self._transport().query_envelope(company, environment, track_id)
         counts = result.get("counts", [])
-        if len(counts) == 1 and counts[0]["INFORMADOS"] == 1:
+        if result.get("transport_code") in {"RCT", "RFR", "RSC"}:
+            # SII rejects the entire envelope before generating DTE counters.
+            result["state"] = "rejected"
+        elif len(counts) == 1 and counts[0]["INFORMADOS"] == 1:
             row = counts[0]
             result["state"] = (
                 "rejected"

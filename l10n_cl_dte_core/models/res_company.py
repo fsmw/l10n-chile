@@ -110,6 +110,14 @@ class ResCompany(models.Model):
         string="SII Resolution Date",
         groups="l10n_cl_dte_core.group_dte_manager",
     )
+    dte_certification_resolution_date = fields.Date(
+        string="Certification Resolution Date",
+        help=(
+            "Use the date published for this company in the SII Certification "
+            "registry. It is independent of the Production resolution date."
+        ),
+    )
+
     dte_sii_regional_office = fields.Selection(
         SII_REGIONAL_OFFICES,
         string="SII Regional Office",

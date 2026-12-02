@@ -8,14 +8,6 @@ from odoo.exceptions import UserError
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    dte_certification_resolution_date = fields.Date(
-        string="Certification Resolution Date",
-        help=(
-            "Use the date published for this company in the SII Certification "
-            "registry. It is independent of the Production resolution date."
-        ),
-    )
-
     dte_certification_journal_id = fields.Many2one(
         "account.journal",
         string="Certification Sales Journal",

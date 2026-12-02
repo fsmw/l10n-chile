@@ -59,7 +59,7 @@ class CertificationDocumentTransport(CertificationSiiTransport):
         """Validate Certification readiness before any external dispatch."""
         self._check_transport_access(company)
         super().validate_configuration(company.sudo(), environment)
-        if not company.sudo().dte_sii_resolution_date:
+        if not company.sudo().dte_certification_resolution_date:
             raise ValidationError(
                 _("Configure the SII resolution date for Certification.")
             )
@@ -80,7 +80,7 @@ class CertificationDocumentTransport(CertificationSiiTransport):
         )[0]
         if text(cover, "NroResol") != CERTIFICATION_RESOLUTION_NUMBER or text(
             cover, "FchResol"
-        ) != fields.Date.to_string(company.dte_sii_resolution_date):
+        ) != fields.Date.to_string(company.dte_certification_resolution_date):
             raise ValidationError(
                 _("The envelope resolution differs from Certification configuration.")
             )

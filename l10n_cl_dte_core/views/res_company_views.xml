@@ -23,6 +23,11 @@
                         <group>
                             <field name="dte_sii_resolution_number" />
                             <field name="dte_sii_resolution_date" />
+                            <field
+                                name="dte_certification_resolution_date"
+                                groups="l10n_cl_dte_core.group_dte_manager"
+                                invisible="dte_sii_environment != 'certification'"
+                            />
                         </group>
                         <div class="alert alert-info" role="alert" colspan="2">
                             Demo runs a local simulation. Certification and Production

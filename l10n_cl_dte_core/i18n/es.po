@@ -757,3 +757,17 @@ msgstr "Simulado"
 
 #~ msgid "Dte Environment"
 #~ msgstr "Entorno DTE"
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid "Certification Resolution Date"
+msgstr "Fecha de resolución de Certificación"
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,help:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid ""
+"Use the date published for this company in the SII Certification registry. "
+"It is independent of the Production resolution date."
+msgstr ""
+"Usa la fecha publicada para esta empresa en el registro de Certificación del "
+"SII. Es independiente de la fecha de resolución de Producción."

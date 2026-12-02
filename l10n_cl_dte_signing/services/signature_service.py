@@ -19,7 +19,7 @@ from odoo.addons.l10n_cl_dte_core.tools.dte_payload import select_dte_payload
 from odoo.addons.l10n_cl_dte_core.tools.xml_safety import safe_fromstring
 
 from .certificate_identity import certificate_sender_rut
-from .xmldsig_helpers import (  # noqa: F401
+from .xmldsig_helpers import (
     DS_NAMESPACE,
     _canonicalize,
     _canonicalize_without_sii_namespace,
@@ -426,12 +426,7 @@ class SignatureService:
             raise UserError(_("The signing certificate has no private key."))
         root = _parse_xml(unsigned_xml)
         root_name = _local_name(root)
-        if (
-            root_name not in {"EnvioDTE", "EnvioBOLETA"}
-            or len(root.xpath("./*[local-name()='SetDTE']")) != 1
-        ):
-            raise ValidationError(_("The envelope must have one SetDTE."))
-        target = root.xpath("./*[local-name()='SetDTE']")[0]
+        target = self._envelope_target(root)
         target_id = target.get("ID")
         if not target_id or root.xpath(".//*[@ID=$target]", target=target_id) != [
             target
@@ -490,16 +485,26 @@ class SignatureService:
         self.verify_envelope_signature(envelope)
         return envelope
 
+    @staticmethod
+    def _envelope_target(root):
+        payload = {
+            "EnvioDTE": "SetDTE",
+            "EnvioBOLETA": "SetDTE",
+            "ConsumoFolios": "DocumentoConsumoFolios",
+        }.get(_local_name(root))
+        targets = root.xpath("./*[local-name()=$name]", name=payload or "")
+        if len(targets) != 1:
+            raise ValidationError(_("Expected one signed payload in the SII envelope."))
+        return targets[0]
+
     def verify_envelope_signature(self, envelope_bytes):
         """Verify only the outer SetDTE reference; inner DTEs are separate."""
         root = _parse_xml(envelope_bytes)
-        if _local_name(root) not in {"EnvioDTE", "EnvioBOLETA"}:
-            raise ValidationError(_("The XML root must be EnvioDTE or EnvioBOLETA."))
-        sets = root.xpath("./*[local-name()='SetDTE']")
+        target = self._envelope_target(root)
         signatures = root.xpath("./*[local-name()='Signature']")
-        if len(sets) != 1 or len(signatures) != 1:
-            raise ValidationError(_("An envelope needs one SetDTE and one signature."))
-        target, signature = sets[0], signatures[0]
+        if len(signatures) != 1:
+            raise ValidationError(_("The envelope needs one signature."))
+        signature = signatures[0]
         signed_info = signature.find(_qname("SignedInfo"))
         signature_value = signature.findtext(_qname("SignatureValue"))
         if signed_info is None or not signature_value:

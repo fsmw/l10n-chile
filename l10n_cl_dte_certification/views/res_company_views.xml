@@ -18,7 +18,6 @@
                 >
                     <group>
                         <field name="dte_sii_sender_vat" />
-                        <field name="dte_certification_resolution_date" />
                         <field
                             name="dte_certification_journal_id"
                             domain="[('company_id', '=', id), ('type', '=', 'sale')]"
