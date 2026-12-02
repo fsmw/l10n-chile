@@ -25,7 +25,8 @@ def configure_company_certification(case):
         {
             "dte_sii_sender_vat": SYNTHETIC_VAT,
             "dte_sii_resolution_number": "80",
-            "dte_sii_resolution_date": fields.Date.today(),
+            "dte_sii_resolution_date": fields.Date.to_date("2014-08-22"),
+            "dte_certification_resolution_date": fields.Date.today(),
         }
     )
     profile = case.create_signing_profile(
@@ -171,6 +172,10 @@ def assert_certification_round_trip(case, submission, code):
     root = etree.fromstring(upload)
     case.assertEqual(len(root.findall(f"{SII}SetDTE/{SII}DTE")), 1)
     case.assertEqual(root.findtext(f"{SII}SetDTE/{SII}Caratula/{SII}NroResol"), "0")
+    case.assertEqual(
+        root.findtext(f"{SII}SetDTE/{SII}Caratula/{SII}FchResol"),
+        fields.Date.to_string(submission.company_id.dte_certification_resolution_date),
+    )
     case.assertTrue(
         all(url.startswith("https://maullin.sii.cl/") for url in session.urls)
     )

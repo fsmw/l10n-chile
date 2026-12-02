@@ -59,3 +59,15 @@ class TestCertificationIssuance(DteInvoiceTestCase):
 
     def test_invoice_34_issued_sent_and_queried_in_certification(self):
         self._check_issue_send_and_query("34", 900)
+
+    def test_cover_rejection_is_terminal(self):
+        _, document, submission = self._issue("33", 950)
+        session = FakeSiiSession(
+            statuses=[dte_status_response("33", accepted=0, state="RCT")]
+        )
+        with fake_sii(session):
+            submission._job_send_to_sii()
+            submission._job_query_sii_status()
+        self.assertEqual(submission.state, "rejected")
+        self.assertEqual(document.fiscal_state, "rejected")
+        self.assertIn("RCT", submission.sii_message)

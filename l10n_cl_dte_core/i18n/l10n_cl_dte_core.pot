@@ -820,3 +820,13 @@ msgstr ""
 #: model:ir.model.constraint,message:l10n_cl_dte_core.constraint_l10n_cl_electronic_artifact_signature_successor_uniq
 msgid "A signature can only have one replacement."
 msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid "Certification Resolution Date"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,help:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid "Use the date published for this company in the SII Certification registry. It is independent of the Production resolution date."
+msgstr ""

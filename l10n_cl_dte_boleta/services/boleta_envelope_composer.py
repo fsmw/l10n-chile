@@ -84,8 +84,21 @@ class BoletaEnvelopeComposer:
         _add(cover, "RutEmisor", normalize_rut(issuer))
         _add(cover, "RutEnvia", sender)
         _add(cover, "RutReceptor", SII_VAT)
-        _add(cover, "FchResol", company.dte_sii_resolution_date.isoformat())
-        _add(cover, "NroResol", company.dte_sii_resolution_number)
+        resolution_date = (
+            company.dte_certification_resolution_date
+            if environment == "certification"
+            else company.dte_sii_resolution_date
+        )
+        if not resolution_date:
+            raise ValidationError(
+                _lt("Configure the resolution date for this environment.")
+            )
+        _add(cover, "FchResol", resolution_date.isoformat())
+        _add(
+            cover,
+            "NroResol",
+            "0" if environment == "certification" else company.dte_sii_resolution_number,
+        )
         _add(
             cover,
             "TmstFirmaEnv",

@@ -39,8 +39,9 @@ class TestBoletaEnvelope(DteInvoiceTestCase):
             {
                 "dte_sii_environment": "certification",
                 "dte_sii_sender_vat": "12345678-5",
-                "dte_sii_resolution_number": "0",
-                "dte_sii_resolution_date": fields.Date.today(),
+                "dte_sii_resolution_number": "80",
+                "dte_sii_resolution_date": fields.Date.to_date("2014-08-22"),
+                "dte_certification_resolution_date": fields.Date.today(),
             }
         )
         self.create_signing_profile(environment="certification")
@@ -58,6 +59,11 @@ class TestBoletaEnvelope(DteInvoiceTestCase):
             root.findtext(".//s:Caratula/s:RutReceptor", namespaces=NS), "60803000-K"
         )
         self.assertEqual(root.findtext(".//s:SubTotDTE/s:TpoDTE", namespaces=NS), "39")
+        self.assertEqual(root.findtext(".//s:Caratula/s:NroResol", namespaces=NS), "0")
+        self.assertEqual(
+            root.findtext(".//s:Caratula/s:FchResol", namespaces=NS),
+            company.dte_certification_resolution_date.isoformat(),
+        )
         self.assertEqual(len(root.findall("s:SetDTE/s:DTE", NS)), 1)
 
     def test_only_boletas_travel_in_an_envioboleta(self):

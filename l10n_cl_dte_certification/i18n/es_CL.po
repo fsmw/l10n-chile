@@ -4211,7 +4211,6 @@ msgid "SII Reference"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
-#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_res_company__dte_certification_resolution_date
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__resolution_date
 msgid "Certification Resolution Date"
 msgstr "Fecha de resolución de Certificación"
@@ -6959,7 +6958,6 @@ msgstr ""
 "conserva en la compañía."
 
 #. module: l10n_cl_dte_certification
-#: model:ir.model.fields,help:l10n_cl_dte_certification.field_res_company__dte_certification_resolution_date
 #: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__resolution_date
 msgid ""
 "Use the date published for this company in the SII Certification registry. "
