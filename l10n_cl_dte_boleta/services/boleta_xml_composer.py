@@ -98,6 +98,11 @@ class BoletaXmlComposer:
             if line_data.get("discount_percent"):
                 _add_text(detail, "DescuentoPct", line_data["discount_percent"])
             _add_text(detail, "MontoItem", line_data["subtotal"])
+        if snapshot.get("certification_case"):
+            reference = etree.SubElement(document, f"{{{SII_NAMESPACE}}}Referencia")
+            _add_text(reference, "NroLinRef", 1)
+            _add_text(reference, "CodRef", "SET")
+            _add_text(reference, "RazonRef", snapshot["certification_case"])
         etree.SubElement(document, f"{{{SII_NAMESPACE}}}TED_PLACEHOLDER")
         _add_text(document, "TmstFirma", snapshot["document_timestamp"])
         try:

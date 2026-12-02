@@ -1,20 +1,27 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
 from decimal import Decimal
 from unittest.mock import patch
 
 from lxml import etree
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.l10n_cl_dte_gateway.tests.common_certification_request import (
+    configure_company_certification,
+    create_sii_caf,
+    dte_status_response,
+)
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
 from odoo.addons.l10n_cl_dte_xml.tests.common import DteInvoiceTestCase
 
 from ..services.boleta_envelope_composer import BoletaEnvelopeComposer
 from ..services.boleta_snapshot import BoletaSnapshotService
 from ..services.boleta_xml_composer import BoletaXmlComposer
+from ..services.certification_set import BoletaSetTransport
 
 NS = {"s": "http://www.sii.cl/SiiDte"}
 
@@ -29,7 +36,7 @@ class TestBoletaEnvelope(DteInvoiceTestCase):
         )
         service = BoletaSnapshotService()
         with patch.object(
-            service, "_annual_135_uf_limit", return_value=Decimal("999999999")
+            service, "_annual_135_uf_limit", return_value=Decimal(999999999)
         ):
             snapshot = service.capture_invoice(invoice, caf, 600, code)
         composer = BoletaXmlComposer()
@@ -71,3 +78,58 @@ class TestBoletaEnvelope(DteInvoiceTestCase):
         forged = signed.replace(b"<TipoDTE>39</TipoDTE>", b"<TipoDTE>33</TipoDTE>")
         with self.assertRaises(ValidationError):
             BoletaEnvelopeComposer().compose(company, forged, "certification")
+
+    def test_certification_set_and_consumption_workflow(self):
+        configure_company_certification(self)
+        create_sii_caf(self, "certification", code="39", folio_start=800)
+        self.tax_19.price_include_override = "tax_included"
+        cases = self.make_invoice("39") | self.make_invoice("39")
+        for i, move in enumerate(cases, 1):
+            move.ref = f"CASO-{i}"
+        cases = cases.with_user(self.dte_manager)
+        with patch.object(
+            BoletaSnapshotService,
+            "_annual_135_uf_limit",
+            return_value=Decimal(999999999),
+        ):
+            action = cases.action_prepare_boleta_set()
+        batch = cases.env[action["res_model"]].browse(action["res_id"])
+        self.assertEqual(cases.action_prepare_boleta_set()["res_id"], batch.id)
+        with self.assertRaises(UserError):
+            cases[0].issue_dte()
+        with self.assertRaises(UserError):
+            cases[0].action_prepare_boleta_set()
+        with self.assertRaises(UserError):
+            batch.action_prepare_boleta_consumption()
+        batch._write_internal({"state": "accepted"})
+        report_action = batch.action_prepare_boleta_consumption()
+        report = batch.browse(report_action["res_id"])
+        self.assertEqual(batch.action_prepare_boleta_consumption()["res_id"], report.id)
+        xml = etree.fromstring(base64.b64decode(report.request_xml))
+        self.assertEqual(xml.findtext(".//s:FoliosUtilizados", namespaces=NS), "2")
+        self.assertEqual(xml.findtext(".//s:Inicial", namespaces=NS), "800")
+        self.assertEqual(xml.findtext(".//s:Final", namespaces=NS), "801")
+        self.assertEqual(
+            int(xml.findtext(".//s:MntTotal", namespaces=NS)),
+            sum(cases.mapped("amount_total")),
+        )
+
+    def test_consumption_observation_requires_matching_track(self):
+        gateway = BoletaSetTransport("consumption")
+        for returned, expected in [
+            ("123", "accepted_with_observations"),
+            ("", "outcome_unknown"),
+        ]:
+            answer = {
+                "transport_code": "RPR",
+                "counts": [],
+                "raw_response": dte_status_response(track=returned, state="RPR"),
+                "state": "outcome_unknown",
+            }
+            with patch(
+                "odoo.addons.l10n_cl_dte_gateway.services.certification_transport."
+                "CertificationSiiTransport.query_envelope",
+                return_value=answer,
+            ):
+                result = gateway.query_envelope(self.company, "certification", "123")
+            self.assertEqual(result["state"], expected)

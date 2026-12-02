@@ -334,6 +334,12 @@ class SiiEnvelopeSubmission(models.Model):
         action["target"] = "new"
         return action
 
+    def _envelope_gateway(self):
+        self.ensure_one()
+        return self.env["l10n_cl.sii.gateway.factory"].get_envelope_gateway(
+            self.environment
+        )
+
     def action_enqueue_send(self):
         self.ensure_one()
         self._check_manager()
@@ -342,9 +348,7 @@ class SiiEnvelopeSubmission(models.Model):
         if self.state != "pending":
             raise UserError(_("Only a pending envelope can be sent."))
         self._verify_request()
-        gateway = self.env["l10n_cl.sii.gateway.factory"].get_envelope_gateway(
-            self.environment
-        )
+        gateway = self._envelope_gateway()
         gateway.validate_request(
             self.company_id,
             self.environment,
@@ -423,9 +427,7 @@ class SiiEnvelopeSubmission(models.Model):
         if self.state != "sending":
             return True
         self._verify_request()
-        gateway = self.env["l10n_cl.sii.gateway.factory"].get_envelope_gateway(
-            self.environment
-        )
+        gateway = self._envelope_gateway()
         attempt = self.env["l10n_cl.sii.envelope.attempt"].browse(attempt_id)
         if attempt.submission_id != self or attempt.state != "running":
             raise UserError(_("The SII dispatch claim is not valid for this envelope."))
@@ -509,9 +511,7 @@ class SiiEnvelopeSubmission(models.Model):
             or not self.track_id
         ):
             return True
-        gateway = self.env["l10n_cl.sii.gateway.factory"].get_envelope_gateway(
-            self.environment
-        )
+        gateway = self._envelope_gateway()
         attempt = self.env["l10n_cl.sii.envelope.attempt"]._create_for_operation(
             self, "status"
         )
