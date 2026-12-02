@@ -25,6 +25,12 @@ def reconcile_result(response_bytes, envelope_bytes, company_vat, track_id):
     """Return operator-supplied per-DTE outcomes and structural discrepancies."""
     response = parse_xml(response_bytes)
     envelope = parse_xml(envelope_bytes)
+    if _local_name(envelope) == "ConsumoFolios":
+        return _consumption_observations(response, envelope, company_vat, track_id)
+    return _document_result(response, envelope, company_vat, track_id, response_bytes)
+
+
+def _document_result(response, envelope, company_vat, track_id, response_bytes):
     if _local_name(response) != "RESULTADO_ENVIO":
         raise ValidationError(_("The uploaded XML is not an SII send result."))
     if _local_name(envelope) != "EnvioDTE":
@@ -125,6 +131,71 @@ def reconcile_result(response_bytes, envelope_bytes, company_vat, track_id):
         "indeterminate_count": indeterminate,
         "discrepancies": discrepancies,
         "line_values": ordered_lines,
+    }
+
+
+def _consumption_observations(response, envelope, company_vat, track_id):
+    """Bind FOLMAIL report observations to the retained fiscal period and receipt."""
+    ns = "{http://www.sii.cl/SiiDte}"
+    if response.tag != ns + "ResultadoConsumoFolios":
+        raise ValidationError(_("Upload the ResultadoConsumoFolios XML from SII."))
+    body = _one(response, "DocumentoResultadoConsumoFolios")
+    identification = _one(body, "Identificacion")
+    receipt = _one(identification, "Envio")
+    reported_track = _one_text(receipt, "TrackId")
+    if not (
+        re.fullmatch(r"[0-9]{1,20}", reported_track)
+        and re.fullmatch(r"[0-9]{1,20}", track_id or "")
+        and int(reported_track) == int(track_id) > 0
+    ):
+        raise ValidationError(_("The SII result TrackID does not match the report."))
+    cover = _one(_one(envelope, "DocumentoConsumoFolios"), "Caratula")
+    for name in ("RutEmisor", "RutEnvia"):
+        if _rut(_one_text(receipt, name)) != _rut(_one_text(cover, name)):
+            raise ValidationError(
+                _("The consumption result belongs to another taxpayer.")
+            )
+    if _rut(_one_text(cover, "RutEmisor")) != _rut(company_vat):
+        raise ValidationError(_("The consumption report belongs to another company."))
+    period = _one(identification, "CaratulaConsumoFolios")
+    for name in ("FchInicio", "FchFinal", "SecEnvio"):
+        if _one_text(period, name) != _one_text(cover, name):
+            raise ValidationError(
+                _("The SII result period or sequence differs from the report.")
+            )
+    result = _one(body, "Resultado")
+    state = _one_text(result, "Estado")
+    if state != "REPARO":
+        raise ValidationError(_("Expected a consumption report observation from SII."))
+    remarks = _one(result, "Reparos").findall(ns + "Reparo")
+    count = _one_text(result, "CantidadReparos")
+    if (
+        not remarks
+        or not count.isascii()
+        or not count.isdecimal()
+        or int(count) != len(remarks)
+    ):
+        raise ValidationError(
+            _("The SII observation count does not match the details.")
+        )
+    details = []
+    for remark in remarks:
+        code = _one_text(remark, "Codigo")
+        description = _one_text(remark, "Descripcion")
+        detail = _one_text(remark, "Detalle")
+        details.append(f"{code} — {description}\n{detail}")
+    return {
+        "sii_state": state,
+        "reconciliation_state": "reconciled",
+        "observation_detail": "\n\n".join(details),
+        "discrepancies": [],
+        "line_values": [],
+        # This receipt describes the report itself, without per-DTE outcomes.
+        "expected_count": 0,
+        "accepted_count": 0,
+        "rejected_count": 0,
+        "repair_count": 0,
+        "indeterminate_count": 0,
     }
 
 

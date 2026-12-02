@@ -11,6 +11,37 @@
         <field name="state">code</field>
         <field name="code">action = records.action_prepare_boleta_set()</field>
     </record>
+    <record id="consumption_result_wizard_form" model="ir.ui.view">
+        <field name="name">sii.consumption.result.import.wizard.form</field>
+        <field name="model">l10n_cl.sii.envelope.result.import.wizard</field>
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Import SII Result">
+                <group>
+                    <field name="submission_id" />
+                    <field name="result_file" filename="result_filename" />
+                    <field name="result_filename" invisible="1" />
+                </group>
+                <footer>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="import_consumption_result" model="ir.actions.act_window">
+        <field name="name">Import SII observations</field>
+        <field name="res_model">l10n_cl.sii.envelope.result.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="consumption_result_wizard_form" />
+        <field name="target">new</field>
+    </record>
     <record id="envelope_form_boleta_set" model="ir.ui.view">
         <field name="name">l10n_cl.sii.envelope.submission.form.boleta</field>
         <field name="model">l10n_cl.sii.envelope.submission</field>
@@ -20,6 +51,14 @@
         />
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
+                <button
+                    name="%(import_consumption_result)d"
+                    type="action"
+                    string="Import SII observations"
+                    context="{'default_submission_id': id}"
+                    invisible="boleta_kind != 'consumption' or state != 'accepted_with_observations'"
+                    groups="l10n_cl_dte_core.group_dte_manager"
+                />
                 <field name="boleta_kind" invisible="1" />
                 <button
                     type="object"
@@ -28,6 +67,20 @@
                     invisible="boleta_kind != 'set' or state != 'accepted'"
                     groups="l10n_cl_dte_core.group_dte_manager"
                 />
+            </xpath>
+            <xpath expr="//field[@name='attempt_ids']" position="before">
+                <group
+                    string="Imported SII observations"
+                    invisible="boleta_kind != 'consumption' or not result_import_ids"
+                    groups="l10n_cl_dte_core.group_dte_manager"
+                >
+                    <field name="result_import_ids" readonly="1" nolabel="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="source_filename" />
+                            <field name="observation_detail" />
+                        </list>
+                    </field>
+                </group>
             </xpath>
         </field>
     </record>

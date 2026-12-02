@@ -56,6 +56,7 @@ class SiiEnvelopeResultImport(models.Model):
     repair_count = fields.Integer(readonly=True)
     indeterminate_count = fields.Integer(readonly=True)
     discrepancy_summary = fields.Text(readonly=True)
+    observation_detail = fields.Text(readonly=True)
     line_ids = fields.One2many("l10n_cl.sii.envelope.result.line", "import_id")
 
     _sql_constraints = [
@@ -235,6 +236,7 @@ class SiiEnvelopeResultImportWizard(models.TransientModel):
                 "repair_count": parsed["repair_count"],
                 "indeterminate_count": parsed["indeterminate_count"],
                 "discrepancy_summary": summary,
+                "observation_detail": parsed.get("observation_detail"),
             },
             parsed["line_values"],
         )
