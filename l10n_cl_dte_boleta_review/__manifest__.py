@@ -7,6 +7,7 @@
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",
     "license": "AGPL-3",
+    "development_status": "Alpha",
     "depends": ["l10n_cl_dte_boleta", "l10n_cl_dte_caf_request", "l10n_cl_dte_inbox"],
     "external_dependencies": {"python": ["dkimpy", "dnspython"]},
     "data": ["views/review.xml"],
