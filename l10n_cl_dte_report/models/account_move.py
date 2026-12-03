@@ -179,6 +179,7 @@ class AccountMove(models.Model):
         document = move._get_signed_dte_print_document()
         values = move._get_dte_print_values()
         amounts = move._l10n_cl_get_amounts()
+        amounts.update(values.get("signed_amounts", {}))
         currency = amounts["main_currency"]
         company = move.company_id
         partner = move.partner_id
@@ -286,8 +287,8 @@ class AccountMove(models.Model):
                 move._dte_report_format_amount(amounts["total_amount"], currency),
             )
         )
-        references = []
-        if "l10n_cl_reference_ids" in move._fields:
+        references = values.get("signed_references", [])
+        if not references and "l10n_cl_reference_ids" in move._fields:
             for reference in move.l10n_cl_reference_ids:
                 references.append(
                     {
@@ -438,6 +439,31 @@ class AccountMove(models.Model):
         self.ensure_one()
         return self._get_signed_dte_print_document()
 
+    @api.model
+    def _purchase_credit_print_values(self, payload):
+        """Use fiscal amounts and references from the buyer-issued credit note."""
+        ns = {"s": "http://www.sii.cl/SiiDte"}
+        totals = payload.find("s:Encabezado/s:Totales", ns)
+        refs = []
+        for ref in payload.findall("s:Referencia", ns):
+            date = fields.Date.to_date(ref.findtext("s:FchRef", namespaces=ns))
+            refs.append({
+                "type": ref.findtext("s:TpoDocRef", namespaces=ns),
+                "folio": ref.findtext("s:FolioRef", namespaces=ns),
+                "date": date.strftime("%d/%m/%Y"),
+                "code": ref.findtext("s:CodRef", namespaces=ns),
+                "reason": ref.findtext("s:RazonRef", namespaces=ns),
+            })
+        return {
+            "signed_amounts": {
+                key: totals.findtext("s:" + tag, namespaces=ns)
+                for key, tag in (("subtotal_amount_taxable", "MntNeto"),
+                                 ("subtotal_amount_exempt", "MntExe"),
+                                 ("vat_amount", "IVA"), ("total_amount", "MntTotal"))
+            },
+            "signed_references": refs,
+        }
+
     def _get_dte_print_values(self):
         """Values for the SII stamp block; empty when no DTE was signed."""
         self.ensure_one()
@@ -480,6 +506,9 @@ class AccountMove(models.Model):
         )
         return {
             "folio": document.folio,
+            **(self._purchase_credit_print_values(header.getparent())
+               if document.document_code == "61" and self.move_type == "in_refund"
+               and document.note_target_document_id.document_code == "46" else {}),
             "barcode": render_ted_barcode(_extract_ted_bytes(signed)),
             "resolution_number": (
                 "0"

@@ -11,6 +11,21 @@ from .common import DteReportTestCase
 class TestInvoiceReport(DteReportTestCase):
     """The standard invoice PDF carries the SII stamp and the DTE folio."""
 
+    def test_purchase_credit_print_uses_signed_totals_and_reference(self):
+        from lxml import etree
+
+        xml = etree.fromstring(b"""<Documento xmlns="http://www.sii.cl/SiiDte">
+          <Encabezado><Totales><MntNeto>10000</MntNeto><IVA>1900</IVA>
+            <MntTotal>10000</MntTotal></Totales></Encabezado>
+          <Referencia><TpoDocRef>46</TpoDocRef><FolioRef>11</FolioRef>
+            <FchRef>2026-12-03</FchRef><CodRef>1</CodRef>
+            <RazonRef>Anulacion</RazonRef></Referencia></Documento>""")
+        values = self.env["account.move"]._purchase_credit_print_values(xml)
+        amounts = values["signed_amounts"]
+        self.assertEqual(amounts["subtotal_amount_taxable"], "10000")
+        self.assertEqual(amounts["vat_amount"], "1900")
+        self.assertEqual(values["signed_references"][0]["folio"], "11")
+
     def _render(self, invoice):
         html, _format = self.env["ir.actions.report"]._render_qweb_html(
             "account.report_invoice", invoice.ids
