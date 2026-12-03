@@ -55,6 +55,9 @@ class CertificationAuthentication:
         self.session.headers.update(
             {"User-Agent": "Mozilla/4.0 (compatible; PROG 1.0)"}
         )
+        if self.environment == "certification":
+            # Do not reuse the seed/token connection for the envelope upload.
+            self.session.headers.update({"Connection": "close"})
 
     def post(self, path, *, upload=False, **kwargs):
         if path not in _ALLOWED_PATHS:
@@ -89,9 +92,11 @@ class CertificationAuthentication:
                         )
                     chunks.append(chunk)
                 return b"".join(chunks)
-        except requests.RequestException:
+        except requests.RequestException as error:
             raise SiiTransportError(
-                _("The connection with SII could not be completed."), dispatched=upload
+                _("The connection with SII could not be completed."),
+                dispatched=upload and not isinstance(error, requests.ConnectTimeout),
+                code=type(error).__name__,
             ) from None
 
     def soap(self, service, operation, parameters):

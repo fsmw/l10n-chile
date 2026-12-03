@@ -6,6 +6,7 @@ import hashlib
 from copy import deepcopy
 from unittest.mock import MagicMock, patch
 
+import requests
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 from lxml import etree
@@ -221,6 +222,26 @@ class TestCertificationTransport(SigningTestCase):
         self.assertTrue(error.exception.dispatched)
         self.assertFalse(session.post.call_args.kwargs["allow_redirects"])
         self.assertTrue(session.post.call_args.kwargs["verify"])
+
+    def test_upload_transport_failure_preserves_dispatch_uncertainty(self):
+        for failure, dispatched in (
+            (requests.ConnectTimeout, False),
+            (requests.ReadTimeout, True),
+            (requests.ConnectionError, True),
+        ):
+            with self.subTest(failure=failure):
+                session = requests.Session()
+                auth = CertificationAuthentication(session)
+                self.assertEqual(session.headers["Connection"], "close")
+                with (
+                    patch.object(session, "post", side_effect=failure("private detail")),
+                    self.assertRaises(SiiTransportError) as caught,
+                ):
+                    auth.post("/cgi_dte/UPL/DTEUpload", upload=True)
+                self.assertEqual(caught.exception.dispatched, dispatched)
+                self.assertEqual(caught.exception.code, failure.__name__)
+                self.assertNotIn("private detail", str(caught.exception))
+                auth.close()
 
     def test_upload_preserves_exact_envelope_and_receipt(self):
         company = self.configure()
