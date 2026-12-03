@@ -22,8 +22,9 @@ class TestInvoiceReport(DteReportTestCase):
             <RazonRef>Anulacion</RazonRef></Referencia></Documento>""")
         values = self.env["account.move"]._purchase_credit_print_values(xml)
         amounts = values["signed_amounts"]
-        self.assertEqual(amounts["subtotal_amount_taxable"], "10000")
-        self.assertEqual(amounts["vat_amount"], "1900")
+        self.assertEqual(amounts["subtotal_amount_taxable"], 10000)
+        self.assertEqual(amounts["vat_amount"], 1900)
+        self.assertIsInstance(amounts["total_amount"], int)
         self.assertEqual(values["signed_references"][0]["folio"], "11")
 
     def _render(self, invoice):

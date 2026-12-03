@@ -456,7 +456,7 @@ class AccountMove(models.Model):
             })
         return {
             "signed_amounts": {
-                key: totals.findtext("s:" + tag, namespaces=ns)
+                key: int(totals.findtext("s:" + tag, default="0", namespaces=ns))
                 for key, tag in (("subtotal_amount_taxable", "MntNeto"),
                                  ("subtotal_amount_exempt", "MntExe"),
                                  ("vat_amount", "IVA"), ("total_amount", "MntTotal"))
