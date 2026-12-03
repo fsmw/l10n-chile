@@ -81,6 +81,11 @@ class AccountMove(models.Model):
             self.move_type == "in_refund"
             and self.dte_note_target_document_id.document_code == "46"
             and self.l10n_latam_document_type_id.code == "61"
+        ) or (
+            self.move_type == "in_invoice"
+            and self.l10n_latam_document_type_id.code == "56"
+            and self.dte_note_target_document_id
+            and self.dte_note_target_document_id._is_purchase_cancellation_credit()
         ):
             return False
         return super()._is_manual_document_number()
@@ -92,6 +97,9 @@ class AccountMove(models.Model):
                 return ("in_refund",)
             return ("out_refund",) if self.dte_note_target_document_id else ()
         if str(document_code) == "56":
+            target = self.dte_note_target_document_id
+            if target and target._is_purchase_cancellation_credit():
+                return ("in_invoice",)
             return ("out_invoice",) if self.dte_note_target_document_id else ()
         return super()._get_dte_allowed_move_types(document_code)
 

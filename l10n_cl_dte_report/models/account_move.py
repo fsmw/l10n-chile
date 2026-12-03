@@ -507,8 +507,8 @@ class AccountMove(models.Model):
         return {
             "folio": document.folio,
             **(self._purchase_credit_print_values(header.getparent())
-               if document.document_code == "61" and self.move_type == "in_refund"
-               and document.note_target_document_id.document_code == "46" else {}),
+               if document.document_code in {"56", "61"}
+               and document.note_root_document_id.document_code == "46" else {}),
             "barcode": render_ted_barcode(_extract_ted_bytes(signed)),
             "resolution_number": (
                 "0"

@@ -31,5 +31,5 @@ msgstr "Esta factura de compra ya tiene una anulación."
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid "The credit note must reverse every purchase line and VAT retention."
-msgstr "La nota de crédito debe revertir todas las líneas de la compra y sus retenciones de IVA."
+msgid "The cancellation must reverse every purchase line and VAT retention."
+msgstr "La anulación debe revertir todas las líneas de la compra y sus retenciones de IVA."

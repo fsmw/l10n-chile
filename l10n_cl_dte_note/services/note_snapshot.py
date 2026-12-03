@@ -72,8 +72,8 @@ class NoteSnapshotService:
             raise ValidationError(
                 move.env._("The DTE reference reason must use ISO-8859-1 characters.")
             ) from error
-        if target.document_code == "46":
-            return self._purchase_cancellation(move, target, reference_service)
+        if root.document_code == "46":
+            return self._purchase_cancellation(move, target, root, reference_service)
         self._validate_caf(move, document_code)
         effects, amounts = self._move_effects(move)
         target_line = (
@@ -125,7 +125,7 @@ class NoteSnapshotService:
             "certification": certification_case,
         }
 
-    def _purchase_cancellation(self, move, target, references):
+    def _purchase_cancellation(self, move, target, root, references):
         """Mirror the accepted purchase, including taxes withheld by the buyer."""
         original = references.read_original_snapshot(target)
         if self.env["l10n_cl.electronic.document"].search_count(
@@ -174,12 +174,12 @@ class NoteSnapshotService:
         ):
             raise ValidationError(
                 move.env._(
-                    "The credit note must reverse every purchase line "
+                    "The cancellation must reverse every purchase line "
                     "and VAT retention."
                 )
             )
         return {
-            "root": target,
+            "root": root,
             "effects": original["lines"],
             "amounts": original["totals"],
             "certification": False,
@@ -321,7 +321,9 @@ class NoteSnapshotService:
         now = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:%M:%S")
         amounts = result["amounts"]
         totals = (
-            amounts if target.document_code == "46" else self._format_totals(amounts)
+            amounts
+            if result["root"].document_code == "46"
+            else self._format_totals(amounts)
         )
         global_discounts = self._note_global_discounts(move, source)
         adjustment_effect = (

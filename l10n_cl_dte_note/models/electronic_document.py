@@ -249,13 +249,28 @@ class ElectronicDocument(models.Model):
         ) or (
             code == "56"
             and (
-                source.move_type != "out_invoice"
+                source.move_type
+                != (
+                    "in_invoice"
+                    if target._is_purchase_cancellation_credit()
+                    else "out_invoice"
+                )
                 or source.debit_origin_id != target.source_move_id
             )
         ):
             raise ValidationError(
                 _("The accounting note origin does not match its fiscal target.")
             )
+
+    def _is_purchase_cancellation_credit(self):
+        self.ensure_one()
+        return (
+            self.document_code == "61"
+            and self.note_root_document_id.document_code == "46"
+            and self.note_target_document_id == self.note_root_document_id
+            and self.source_move_id.move_type == "in_refund"
+            and self.source_move_id.dte_note_operation == "cancel"
+        )
 
     def _check_note_chain_operator(self, target_document, source=None):
         if not self.env.user.has_group("l10n_cl_dte_core.group_dte_manager"):

@@ -151,8 +151,9 @@ class NoteReferenceService:
                 )
             root = target_document.note_root_document_id or target_document
         elif code == "56" and target_code == "61" and operation == "cancel":
+            purchase = target_document._is_purchase_cancellation_credit()
             if (
-                move.move_type != "out_invoice"
+                move.move_type != ("in_invoice" if purchase else "out_invoice")
                 or move.debit_origin_id != target_document.source_move_id
             ):
                 raise ValidationError(
@@ -162,7 +163,7 @@ class NoteReferenceService:
                     )
                 )
             root = target_document.note_root_document_id
-            if not root or root.document_code not in self.ROOT_DOCUMENT_CODES:
+            if not purchase and root.document_code not in self.ROOT_DOCUMENT_CODES:
                 raise ValidationError(
                     _("The referenced credit note has no supported fiscal root.")
                 )

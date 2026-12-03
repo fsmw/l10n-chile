@@ -238,6 +238,50 @@ class TestPurchaseIssue(DteInvoiceTestCase):
         with self.assertRaisesRegex(ValidationError, "already has a cancellation"):
             duplicate.new_move_ids.issue_dte()
 
+        for state, role in (
+            ("submitted", "sii_response"),
+            ("accepted", "status_response"),
+        ):
+            evidence = self.create_artifact(note, role, state.encode())
+            note.action_record_transition(
+                state, "test_" + state, artifact_id=evidence.id
+            )
+        self.validate_authorization(document_code="56", folio_start=880, folio_end=880)
+        debit_wizard = (
+            self.env["account.debit.note"]
+            .with_user(self.dte_manager)
+            .create(
+                {
+                    "move_ids": [Command.set(credit.ids)],
+                    "journal_id": credit.journal_id.id,
+                    "date": credit.invoice_date,
+                    "reason": "Anulación total de la nota de crédito de compra",
+                    "dte_note_operation": "cancel",
+                }
+            )
+        )
+        debit = credit.browse(debit_wizard.create_debit()["res_id"])
+        self.assertEqual(debit.move_type, "in_invoice")
+        debit.action_post()
+        issued = debit.issue_dte()
+        self.assertEqual(issued.note_target_document_id, note)
+        self.assertEqual(issued.note_root_document_id, target)
+        _, xml = self._signed(issued)
+        ref = xml.find(".//s:Referencia", NS)
+        self.assertEqual(
+            [
+                ref.findtext("s:" + key, namespaces=NS)
+                for key in ("TpoDocRef", "FolioRef", "CodRef")
+            ],
+            ["61", str(note.folio), "1"],
+        )
+        self.assertEqual(
+            self._totals(xml).findtext("s:MntTotal", namespaces=NS), "50000"
+        )
+        self.assertEqual(
+            self._totals(xml).findtext("s:ImptoReten/s:MontoImp", namespaces=NS), "9500"
+        )
+
     def _totals(self, root):
         return root.find("s:Documento/s:Encabezado/s:Totales", NS)
 
