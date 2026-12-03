@@ -63,8 +63,10 @@ class AccountMove(models.Model):
         available debit type; the note type is fixed by its fiscal reference.
         """
         notes = self.filtered(
-            lambda move: move.dte_note_target_document_id
-            and move.l10n_latam_document_type_id.code in {"61", "56"}
+            lambda move: (
+                move.dte_note_target_document_id
+                and move.l10n_latam_document_type_id.code in {"61", "56"}
+            )
         )
         return super(AccountMove, self - notes)._compute_l10n_latam_document_type()
 
@@ -74,9 +76,20 @@ class AccountMove(models.Model):
             return NoteIssuanceAdapter()
         return super()._get_dte_issuance_adapter(document_code)
 
+    def _is_manual_document_number(self):
+        if (
+            self.move_type == "in_refund"
+            and self.dte_note_target_document_id.document_code == "46"
+            and self.l10n_latam_document_type_id.code == "61"
+        ):
+            return False
+        return super()._is_manual_document_number()
+
     def _get_dte_allowed_move_types(self, document_code):
         self.ensure_one()
         if str(document_code) == "61":
+            if self.dte_note_target_document_id.document_code == "46":
+                return ("in_refund",)
             return ("out_refund",) if self.dte_note_target_document_id else ()
         if str(document_code) == "56":
             return ("out_invoice",) if self.dte_note_target_document_id else ()

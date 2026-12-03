@@ -48,7 +48,14 @@ class AccountMoveReversal(models.TransientModel):
                     "company's current SII mode."
                 )
             )
-        if target.document_code not in NoteReferenceService.ROOT_DOCUMENT_CODES:
+        if target.document_code == "46":
+            if move.move_type != "in_invoice" or self.dte_note_operation != "cancel":
+                raise ValidationError(
+                    move.env._(
+                        "Only a full cancellation is supported for a purchase invoice."
+                    )
+                )
+        elif target.document_code not in NoteReferenceService.ROOT_DOCUMENT_CODES:
             raise ValidationError(
                 _("A DTE credit note cannot reference another credit or debit note.")
             )

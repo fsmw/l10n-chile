@@ -144,6 +144,7 @@ class NoteXmlComposer:
             _add_text(tax, "TipoImp", additional["code"])
             _add_text(tax, "TasaImp", fixed_decimal(additional["rate"], 2))
             _add_text(tax, "MontoImp", additional["amount"])
+        _add_optional_text(totals, "IVANoRet", totals_data.get("vat_not_retained"))
         _add_optional_text(totals, "MntTotal", totals_data.get("total"))
         for index, line_data in enumerate(snapshot["lines"], start=1):
             detail = etree.SubElement(document, f"{{{SII_NAMESPACE}}}Detalle")

@@ -93,7 +93,13 @@ class ElectronicDocument(models.Model):
                 raise ValidationError(
                     _("A debit note can reference only an invoice or credit note.")
                 )
-            if code == "61" and target.document_code not in {"33", "34", "39", "41"}:
+            if code == "61" and target.document_code not in {
+                "33",
+                "34",
+                "39",
+                "41",
+                "46",
+            }:
                 raise ValidationError(
                     _("A credit note can reference only an original invoice or boleta.")
                 )
@@ -232,7 +238,12 @@ class ElectronicDocument(models.Model):
         if (
             code == "61"
             and (
-                source.move_type != "out_refund"
+                source.move_type
+                != ("in_refund" if target.document_code == "46" else "out_refund")
+                or (
+                    target.document_code == "46"
+                    and source.dte_note_operation != "cancel"
+                )
                 or source.reversed_entry_id != target.source_move_id
             )
         ) or (

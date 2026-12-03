@@ -78,6 +78,29 @@ class NoteReferenceService:
             )
         return snapshot
 
+    def _credit_reference_root(self, move, target):
+        if target.document_code == "46":
+            if (
+                move.dte_note_operation != "cancel"
+                or move.move_type != "in_refund"
+                or target.source_move_id.move_type != "in_invoice"
+                or move.reversed_entry_id != target.source_move_id
+            ):
+                raise ValidationError(
+                    move.env._(
+                        "Only a full cancellation is supported for a purchase invoice."
+                    )
+                )
+            return target
+        if (
+            move.move_type != "out_refund"
+            or move.reversed_entry_id != target.source_move_id
+        ):
+            raise ValidationError(
+                _("A credit note must reverse the selected customer document.")
+            )
+        return target.note_root_document_id or target
+
     def validate_reference(self, move, target_document):
         """Enforce supported type pairs, accepted Demo state and accounting links."""
         move.ensure_one()
@@ -110,17 +133,10 @@ class NoteReferenceService:
         source_snapshot = self.read_original_snapshot(target_document)
         if (
             code == "61"
-            and target_code in self.ROOT_DOCUMENT_CODES
+            and target_code in self.ROOT_DOCUMENT_CODES | {"46"}
             and operation in {"cancel", "return", "text", "amount"}
         ):
-            if (
-                move.move_type != "out_refund"
-                or move.reversed_entry_id != target_document.source_move_id
-            ):
-                raise ValidationError(
-                    _("A credit note must reverse the selected customer document.")
-                )
-            root = target_document.note_root_document_id or target_document
+            root = self._credit_reference_root(move, target_document)
         elif (
             code == "56"
             and target_code in {"33", "34"}

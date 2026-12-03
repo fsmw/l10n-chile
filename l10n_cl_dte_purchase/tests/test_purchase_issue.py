@@ -184,6 +184,60 @@ class TestPurchaseIssue(DteInvoiceTestCase):
                     bill.with_user(self.dte_manager).issue_dte()
                 self.assertFalse(bill.dte_document_ids)
 
+    def test_cancel_purchase_invoice_with_retained_vat(self):
+        if "dte_note_target_document_id" not in self.env["account.move"]._fields:
+            self.skipTest("Requires l10n_cl_dte_note")
+        bill = self._retained_bill()
+        target = self._issue(bill)
+        for state, role in (
+            ("submitted", "sii_response"),
+            ("accepted", "status_response"),
+        ):
+            evidence = self.create_artifact(target, role, state.encode())
+            target.action_record_transition(
+                state, "test_" + state, artifact_id=evidence.id
+            )
+        self.validate_authorization(document_code="61", folio_start=770, folio_end=770)
+        wizard = (
+            self.env["account.move.reversal"]
+            .with_user(self.dte_manager)
+            .create(
+                {
+                    "move_ids": [Command.set(bill.ids)],
+                    "journal_id": bill.journal_id.id,
+                    "date": bill.invoice_date,
+                    "reason": "Anulación de compra",
+                    "dte_note_operation": "cancel",
+                }
+            )
+        )
+        wizard.reverse_moves()
+        credit = wizard.new_move_ids
+        self.assertEqual(credit.move_type, "in_refund")
+        credit.action_post()
+        note = credit.issue_dte()
+        _content, root = self._signed(note)
+        ref = root.find(".//s:Referencia", NS)
+        self.assertEqual(
+            [
+                ref.findtext("s:" + k, namespaces=NS)
+                for k in ("TpoDocRef", "FolioRef", "CodRef")
+            ],
+            ["46", str(target.folio), "1"],
+        )
+        totals = self._totals(root)
+        self.assertEqual(
+            totals.findtext("s:ImptoReten/s:MontoImp", namespaces=NS), "9500"
+        )
+        self.assertEqual(totals.findtext("s:MntTotal", namespaces=NS), "50000")
+        self.assertEqual(note.note_root_document_id, target)
+        duplicate = wizard.copy()
+        duplicate.move_ids = bill
+        duplicate.reverse_moves()
+        duplicate.new_move_ids.action_post()
+        with self.assertRaisesRegex(ValidationError, "already has a cancellation"):
+            duplicate.new_move_ids.issue_dte()
+
     def _totals(self, root):
         return root.find("s:Documento/s:Encabezado/s:Totales", NS)
 

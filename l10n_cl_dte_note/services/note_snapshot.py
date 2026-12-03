@@ -72,6 +72,8 @@ class NoteSnapshotService:
             raise ValidationError(
                 move.env._("The DTE reference reason must use ISO-8859-1 characters.")
             ) from error
+        if target.document_code == "46":
+            return self._purchase_cancellation(move, target, reference_service)
         self._validate_caf(move, document_code)
         effects, amounts = self._move_effects(move)
         target_line = (
@@ -121,6 +123,66 @@ class NoteSnapshotService:
             "effects": effects,
             "amounts": amounts,
             "certification": certification_case,
+        }
+
+    def _purchase_cancellation(self, move, target, references):
+        """Mirror the accepted purchase, including taxes withheld by the buyer."""
+        original = references.read_original_snapshot(target)
+        if self.env["l10n_cl.electronic.document"].search_count(
+            [
+                ("note_target_document_id", "=", target.id),
+                ("source_move_id", "!=", move.id),
+                ("fiscal_state", "!=", "rejected"),
+            ]
+        ):
+            raise ValidationError(
+                move.env._("This purchase invoice already has a cancellation.")
+            )
+        bill = target.source_move_id
+
+        def details(entry):
+            return [
+                (
+                    line.name,
+                    line.product_id,
+                    line.product_uom_id,
+                    line.quantity,
+                    line.price_unit,
+                    line.discount,
+                    line.price_subtotal,
+                    line.tax_ids,
+                )
+                for line in entry.invoice_line_ids
+                if line.display_type == "product"
+            ]
+
+        def taxes(entry, sign):
+            amounts = {}
+            for line in entry.line_ids.filtered("tax_line_id"):
+                tax = line.tax_line_id.id
+                amounts[tax] = amounts.get(tax, 0) + sign * line.balance
+            return amounts
+
+        normalize = self.env["l10n_cl.caf.authorization"]._normalize_vat
+        if (
+            details(move) != details(bill)
+            or taxes(move, -1) != taxes(bill, 1)
+            or move.amount_total != int(original["totals"]["total"])
+            or normalize(move.partner_id.commercial_partner_id.vat)
+            != normalize(original["receiver"]["vat"])
+            or move.dte_reference_ids
+        ):
+            raise ValidationError(
+                move.env._(
+                    "The credit note must reverse every purchase line "
+                    "and VAT retention."
+                )
+            )
+        return {
+            "root": target,
+            "effects": original["lines"],
+            "amounts": original["totals"],
+            "certification": False,
         }
 
     def _validate_adjustment(
@@ -258,6 +320,9 @@ class NoteSnapshotService:
             raise ValidationError(move.env._("A DTE note supports at most 60 details."))
         now = datetime.now(ZoneInfo("America/Santiago")).strftime("%Y-%m-%dT%H:%M:%S")
         amounts = result["amounts"]
+        totals = (
+            amounts if target.document_code == "46" else self._format_totals(amounts)
+        )
         global_discounts = self._note_global_discounts(move, source)
         adjustment_effect = (
             "restore_credit"
@@ -279,7 +344,7 @@ class NoteSnapshotService:
             ),
             "issuer": issuer_snapshot,
             "receiver": source["receiver"],
-            "totals": self._format_totals(amounts),
+            "totals": totals,
             "lines": lines,
             "reference": reference,
             "provenance": {
@@ -291,7 +356,7 @@ class NoteSnapshotService:
             },
             "adjustment": {
                 "effect": adjustment_effect,
-                "amounts": self._format_totals(amounts),
+                "amounts": totals,
                 "line_effects": result["effects"],
                 "target_note_id": target.id
                 if adjustment_effect == "restore_credit"
