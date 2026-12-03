@@ -186,6 +186,19 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
         )
         self._check_pdf(sample, note, "Nota de débito electrónica", "Anulación")
 
+        self.env["res.lang"].sudo()._activate_lang("es_CL")
+        with patch.object(
+            type(note),
+            "_l10n_cl_get_withholdings",
+            return_value=[{"tax_name": "Retención IVA", "tax_amount": 1900}],
+        ):
+            pdf_bytes, _ = self.env["ir.actions.report"].with_context(
+                force_report_rendering=True
+            )._render_qweb_pdf("l10n_cl_dte_report.fiscal_invoice_pdf", note.ids)
+        pages = PdfReader(io.BytesIO(pdf_bytes)).pages
+        self.assertEqual(len(pages), 1)
+        self.assertIn("ORIGINAL", pages[0].extract_text())
+
     def test_tampered_note_is_rejected_even_with_valid_artifact_hash(self):
         sample, _note = self._create_note_sample()
         content = sample._get_signed_xml().replace(

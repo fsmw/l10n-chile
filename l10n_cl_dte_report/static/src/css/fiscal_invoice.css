@@ -196,3 +196,12 @@
 .dte-fiscal-copy.dte-fiscal-compact .dte-fiscal-closing {
   margin-top: 55mm;
 }
+
+/* Keep the reference, withholding totals and stamp on the same short debit note. */
+.dte-fiscal-compact[data-document-code="56"] .dte-fiscal-detail-original {
+  height: auto;
+  min-height: 150mm;
+}
+.dte-fiscal-compact[data-document-code="56"] .dte-fiscal-closing {
+  margin-top: 3mm;
+}

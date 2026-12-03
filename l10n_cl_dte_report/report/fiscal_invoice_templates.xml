@@ -39,6 +39,7 @@
                         t-as="copy"
                         t-att-class="'page dte-fiscal-copy dte-fiscal-compact' if data['compact'] else 'page dte-fiscal-copy'"
                         t-att-data-copy="copy"
+                        t-att-data-document-code="data['code']"
                     >
                         <div class="dte-fiscal-detail" t-att-class="'dte-fiscal-detail dte-fiscal-detail-' + copy">
                             <table name="invoice_line_table" class="dte-fiscal-lines">
