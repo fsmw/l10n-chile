@@ -15,7 +15,7 @@
         "queue_job",
     ],
     "external_dependencies": {
-        "python": ["cryptography", "pycurl", "python-stdnum", "requests"]
+        "python": ["cryptography", "pycurl>=7.45.3", "python-stdnum", "requests"]
     },
     "data": [
         "security/gateway_security.xml",

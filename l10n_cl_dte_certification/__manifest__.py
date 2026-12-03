@@ -20,7 +20,7 @@
         "l10n_cl_dte_inbox",
         "l10n_cl_dte_report",
     ],
-    "external_dependencies": {"python": ["cryptography", "pycurl"]},
+    "external_dependencies": {"python": ["cryptography", "pycurl>=7.45.3"]},
     "data": [
         "security/certification_security.xml",
         "security/ir.model.access.csv",

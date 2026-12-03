@@ -16,7 +16,7 @@
         "l10n_cl_dte_signing",
         "l10n_cl_dte_gateway",
     ],
-    "external_dependencies": {"python": ["cryptography", "pycurl"]},
+    "external_dependencies": {"python": ["cryptography", "pycurl>=7.45.3"]},
     "data": [
         "security/caf_request_security.xml",
         "security/ir.model.access.csv",

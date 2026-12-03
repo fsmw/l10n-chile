@@ -1,4 +1,4 @@
 cryptography
-pycurl
+pycurl>=7.45.3
 python-stdnum
 requests

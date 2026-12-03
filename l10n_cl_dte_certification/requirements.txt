@@ -1,2 +1,2 @@
 cryptography
-pycurl
+pycurl>=7.45.3

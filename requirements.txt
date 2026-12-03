@@ -4,7 +4,7 @@ cryptography
 dkimpy
 dnspython
 pdf417gen
-pycurl
+pycurl>=7.45.3
 pypdf
 python-stdnum
 requests
