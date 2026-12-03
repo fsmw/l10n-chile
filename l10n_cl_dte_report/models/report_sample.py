@@ -12,9 +12,6 @@ from pypdf import PdfReader
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from odoo.addons.l10n_cl_dte_boleta.services.boleta_xml_composer import (
-    BoletaXmlComposer,
-)
 from odoo.addons.l10n_cl_dte_core.tools.xml_safety import safe_fromstring
 from odoo.addons.l10n_cl_dte_note.services.note_xml_composer import NoteXmlComposer
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import DteXmlComposer
@@ -164,7 +161,9 @@ class DteReportSample(models.Model):
         except (ValueError, TypeError) as error:
             raise ValidationError(_("The signed XML artifact is invalid.")) from error
         if self.document_code in {"39", "41"}:
-            composer = BoletaXmlComposer()
+            composer = self.env["l10n_cl.electronic.submission"]._get_document_validator(
+                self.document_code
+            )
         elif self.document_code in {"61", "56"}:
             composer = NoteXmlComposer()
         else:

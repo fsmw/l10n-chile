@@ -12,16 +12,20 @@ from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
-from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
-    BoletaSnapshotService,
-)
-
 from .common import DteReportTestCase
 
 
 @tagged("post_install", "-at_install")
 class TestBoletaReceipt(DteReportTestCase, HttpCase):
     def _create_boleta_sample(self, code, line_count=1):
+        if not self.env["ir.module.module"].search_count(
+            [("name", "=", "l10n_cl_dte_boleta"), ("state", "=", "installed")]
+        ):
+            self.skipTest("Boleta issuance is not installed")
+        from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
+            BoletaSnapshotService,
+        )
+
         invoice = self.make_invoice(code=code, taxable=code == "39", post=False)
         line = invoice.invoice_line_ids[0]
         invoice.write(
@@ -47,7 +51,7 @@ class TestBoletaReceipt(DteReportTestCase, HttpCase):
         with patch.object(
             BoletaSnapshotService,
             "_annual_135_uf_limit_for",
-            return_value=Decimal("999999999"),
+            return_value=Decimal(999999999),
         ):
             document = invoice.with_user(self.dte_manager).issue_dte()
         return self.create_sample(document)
@@ -82,7 +86,7 @@ class TestBoletaReceipt(DteReportTestCase, HttpCase):
         self.assertAlmostEqual(
             float(receipt.pages[0].mediabox.width) * 25.4 / 72, 80, delta=1
         )
-        text = " ".join(page.extract_text() for page in receipt.pages)
+        text = " ".join(" ".join(page.extract_text().split()) for page in receipt.pages)
         self.assertIn("Total CLP", text)
         self.assertIn(values["total"], text)
         self.assertIn("exenta" if code == "41" else "electrónica", text)

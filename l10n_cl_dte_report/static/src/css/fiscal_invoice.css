@@ -1,0 +1,198 @@
+/* Scoped to this report; wkhtmltopdf uses table layout for pagination. */
+.dte-fiscal-copy {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #111;
+  background: white;
+  page-break-after: always;
+}
+.dte-fiscal-copy:last-child {
+  page-break-after: auto;
+}
+.dte-fiscal-copy table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+}
+.dte-fiscal-copy td,
+.dte-fiscal-copy th {
+  border: none;
+  vertical-align: top;
+  padding: 3px 4px;
+}
+.dte-fiscal-copy .number {
+  text-align: right;
+  white-space: nowrap;
+}
+.dte-fiscal-copy .description {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.dte-fiscal-copy .line_section {
+  font-weight: bold;
+}
+.dte-fiscal-copy .line_note {
+  font-style: italic;
+}
+.dte-fiscal-copy thead {
+  display: table-header-group;
+}
+.dte-fiscal-copy tr {
+  page-break-inside: avoid;
+}
+.dte-fiscal-copy .dte-fiscal-heading-cell {
+  padding: 0;
+}
+.dte-fiscal-copy .dte-fiscal-header {
+  margin-bottom: 5mm;
+}
+.dte-fiscal-copy .dte-fiscal-logo {
+  width: 18%;
+}
+.dte-fiscal-copy .dte-fiscal-logo img {
+  max-width: 30mm;
+  max-height: 34mm;
+}
+.dte-fiscal-copy .dte-fiscal-company {
+  width: 46%;
+  font-size: 13px;
+}
+.dte-fiscal-copy .dte-fiscal-company strong {
+  display: block;
+  margin-bottom: 3mm;
+}
+.dte-fiscal-copy .dte-fiscal-box-cell {
+  width: 36%;
+  text-align: center;
+}
+.dte-fiscal-copy .dte-fiscal-box {
+  border: 2px solid red;
+  color: red;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 4mm 1mm;
+}
+.dte-fiscal-copy .dte-fiscal-box div {
+  margin-bottom: 2mm;
+}
+.dte-fiscal-copy .dte-fiscal-office {
+  color: red;
+  font-weight: bold;
+  margin-top: 2mm;
+}
+.dte-fiscal-copy .dte-fiscal-recipient {
+  border-top: 1px solid #555;
+  margin-bottom: 2mm;
+}
+.dte-fiscal-copy .dte-fiscal-recipient-main {
+  width: 64%;
+}
+.dte-fiscal-copy .dte-fiscal-recipient strong {
+  display: inline-block;
+  min-width: 24mm;
+}
+.dte-fiscal-copy .dte-fiscal-column-head {
+  border-top: 1px solid #555;
+  border-bottom: 1px solid #555;
+}
+.dte-fiscal-copy .dte-fiscal-column-head th:first-child {
+  text-align: left;
+  width: 48%;
+}
+.dte-fiscal-copy .dte-fiscal-detail-original {
+  height: 225mm;
+  min-height: 225mm;
+}
+.dte-fiscal-copy .dte-fiscal-detail-cedible {
+  height: 200mm;
+  min-height: 200mm;
+}
+.dte-fiscal-copy .dte-fiscal-references {
+  margin: 2mm 0;
+  font-size: 11px;
+}
+.dte-fiscal-copy .dte-fiscal-references th {
+  text-align: left;
+  border-bottom: 1px solid #888;
+}
+.dte-fiscal-copy .dte-fiscal-export {
+  margin: 2mm 0;
+}
+.dte-fiscal-copy .dte-fiscal-closing {
+  border-top: 1px solid #555;
+  page-break-inside: avoid;
+}
+.dte-fiscal-copy .dte-fiscal-note {
+  padding-top: 2mm;
+  white-space: pre-line;
+}
+.dte-fiscal-copy .dte-fiscal-words {
+  margin: 5mm 0;
+}
+.dte-fiscal-copy .dte-fiscal-stamp-cell {
+  width: 55%;
+}
+.dte-fiscal-copy .dte-fiscal-stamp {
+  min-height: 35mm;
+  text-align: center;
+  font-size: 10px;
+}
+.dte-fiscal-copy .dte-fiscal-stamp img {
+  width: 90mm;
+  max-height: 30mm;
+}
+.dte-fiscal-copy .dte-fiscal-total-cell {
+  width: 45%;
+}
+.dte-fiscal-copy .dte-fiscal-totals {
+  border: 1px solid #666;
+  padding: 2mm;
+}
+.dte-fiscal-copy .dte-fiscal-totals th {
+  text-align: right;
+}
+.dte-fiscal-copy .dte-fiscal-copy-label {
+  color: red;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 2mm;
+}
+.dte-fiscal-copy .dte-fiscal-receipt {
+  border: 1px solid #666;
+  padding: 2mm;
+  margin-top: 3mm;
+  font-size: 11px;
+}
+.dte-fiscal-copy .dte-fiscal-receipt p {
+  text-align: center;
+  margin: 2mm 0 0;
+}
+.dte-fiscal-copy .dte-fiscal-draft {
+  text-align: center;
+  font-weight: bold;
+  color: #777;
+}
+
+.dte-fiscal-copy tbody,
+.dte-fiscal-copy thead,
+.dte-fiscal-copy tfoot,
+.dte-fiscal-copy tr {
+  border: none;
+}
+.dte-fiscal-copy .dte-fiscal-column-head {
+  border-top: 1px solid #555;
+  border-bottom: 1px solid #555;
+}
+
+.dte-fiscal-copy .dte-fiscal-document-title {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0 0 2mm;
+  padding: 0;
+}
+
+.dte-fiscal-copy.dte-fiscal-compact .dte-fiscal-closing {
+  margin-top: 55mm;
+}

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="paperformat_fiscal_invoice" model="report.paperformat">
+        <field name="name">DTE fiscal chileno A4</field>
+        <field name="default" eval="False" />
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_fiscal_invoice_pdf" model="ir.actions.report">
+        <field name="name">Impresión fiscal DTE</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_cl_dte_report.fiscal_invoice_pdf</field>
+        <field name="report_file">l10n_cl_dte_report.fiscal_invoice_pdf</field>
+        <field name="paperformat_id" ref="paperformat_fiscal_invoice" />
+        <field name="print_report_name">'DTE-%s' % object.name</field>
+    </record>
+
+    <template id="fiscal_invoice_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="data" t-value="o._get_dte_fiscal_report_data()" />
+                <div
+                    class="article"
+                    t-att-data-oe-model="o._name"
+                    t-att-data-oe-id="o.id"
+                    data-oe-lang="es_CL"
+                >
+                    <div
+                        t-foreach="data['copies']"
+                        t-as="copy"
+                        t-att-class="'page dte-fiscal-copy dte-fiscal-compact' if data['compact'] else 'page dte-fiscal-copy'"
+                        t-att-data-copy="copy"
+                    >
+                        <div class="dte-fiscal-detail" t-att-class="'dte-fiscal-detail dte-fiscal-detail-' + copy">
+                            <table name="invoice_line_table" class="dte-fiscal-lines">
+                                <thead>
+                                    <tr>
+                                        <td t-att-colspan="6 if data['has_discount'] else 4" class="dte-fiscal-heading-cell">
+                                            <t t-call="l10n_cl_dte_report.fiscal_invoice_header" />
+                                            <t t-call="l10n_cl_dte_report.fiscal_invoice_recipient" />
+                                        </td>
+                                    </tr>
+                                    <tr class="dte-fiscal-column-head">
+                                        <th>ÍTEM</th>
+                                        <th class="number">VALOR UNITARIO</th>
+                                        <th class="number">CANTIDAD</th>
+                                        <th t-if="data['has_discount']" class="number">DESC. %</th>
+                                        <th t-if="data['has_discount']" class="number">DESCUENTO</th>
+                                        <th class="number">SUBTOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data['lines']" t-as="line">
+                                        <t t-if="line['kind'] == 'product'">
+                                            <td class="description" t-out="line['description']" />
+                                            <td class="number" t-out="line['unit_price']" />
+                                            <td class="number" t-out="line['quantity']" />
+                                            <td t-if="data['has_discount']" class="number" t-out="line['discount_percent']" />
+                                            <td t-if="data['has_discount']" class="number" t-out="line['discount']" />
+                                            <td class="number" t-out="line['subtotal']" />
+                                        </t>
+                                        <td
+                                            t-else=""
+                                            t-att-colspan="6 if data['has_discount'] else 4"
+                                            t-att-class="'description ' + line['kind']"
+                                            t-out="line['description']"
+                                        />
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <table t-if="data['references']" name="invoice_references" class="dte-fiscal-references">
+                            <thead>
+                                <tr>
+                                    <th>Documento de referencia</th>
+                                    <th>Folio</th>
+                                    <th>Fecha</th>
+                                    <th>Código</th>
+                                    <th>Motivo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="data['references']" t-as="reference">
+                                    <td t-out="reference['type']" />
+                                    <td t-out="reference['folio']" />
+                                    <td t-out="reference['date']" />
+                                    <td t-out="reference['code']" />
+                                    <td t-out="reference['reason']" />
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="data['export_data']" class="dte-fiscal-export">
+                            <span t-foreach="data['export_data']" t-as="item">
+                                <strong t-out="item[0]" />: <span t-out="item[1]" /> ·
+                            </span>
+                        </div>
+                        <div class="dte-fiscal-closing">
+                            <div class="dte-fiscal-note">Nota: <span t-out="data['note']" /></div>
+                            <div class="dte-fiscal-words">Son: <span t-out="data['words']" /></div>
+                            <table class="dte-fiscal-bottom">
+                                <tr>
+                                    <td class="dte-fiscal-stamp-cell">
+                                        <div name="dte_stamp" class="dte-fiscal-stamp">
+                                            <t t-if="data['stamp']">
+                                                <img
+                                                    t-att-src="'data:image/png;base64,' + data['stamp']"
+                                                    alt="Timbre electrónico SII"
+                                                />
+                                                <div>Timbre Electrónico S.I.I.</div>
+                                                <div>
+                                                    Res. <span t-out="data['resolution']" />
+                                                    de <span t-out="data['resolution_date']" />.
+                                                    Verifique documento: www.sii.cl
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </td>
+                                    <td class="dte-fiscal-total-cell">
+                                        <div name="dte_totals" class="dte-fiscal-totals">
+                                            <table>
+                                                <tr t-foreach="data['totals']" t-as="total">
+                                                    <th t-out="total[0]" />
+                                                    <td class="number" t-out="total[1]" />
+                                                </tr>
+                                            </table>
+                                        </div>
+                                        <div class="dte-fiscal-copy-label" t-out="copy.upper()" />
+                                    </td>
+                                </tr>
+                            </table>
+                            <div t-if="copy == 'cedible'" class="dte-fiscal-receipt">
+                                <div>
+                                    Nombre: __________________________ RUT: __________________
+                                    Fecha: ______________ Recinto: ______________
+                                </div>
+                                <div>Firma: __________________________</div>
+                                <p>
+                                    El acuse de recibo que se declara en este acto, de acuerdo a lo dispuesto
+                                    en la letra b) del Art. 4° y la letra c) del Art. 5° de la Ley 19.983,
+                                    acredita que la entrega de mercadería(s) o servicio(s) prestado(s)
+                                    ha(n) sido recibido(s).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="fiscal_invoice_header">
+        <table class="dte-fiscal-header">
+            <tr>
+                <td class="dte-fiscal-logo">
+                    <img
+                        t-if="data['logo']"
+                        t-att-src="image_data_uri(data['logo'].encode('ascii'))"
+                        alt="Logotipo del emisor"
+                    />
+                </td>
+                <td class="dte-fiscal-company">
+                    <strong t-out="data['company']" />
+                    <div t-out="data['activity']" />
+                    <div t-out="data['address']" />
+                    <div t-if="data['email']">Correo: <span t-out="data['email']" /></div>
+                    <div t-if="data['phone']">Teléfono: <span t-out="data['phone']" /></div>
+                </td>
+                <td class="dte-fiscal-box-cell">
+                    <div class="dte-fiscal-box">
+                        <div>RUT: <span t-out="data['rut']" /></div>
+                        <h1 t-if="copy == 'original'" class="dte-fiscal-document-title" t-out="data['title']" />
+                        <div t-else="" t-out="data['title']" />
+                        <div>N° <span t-out="data['folio']" /></div>
+                    </div>
+                    <div t-if="data['office']" class="dte-fiscal-office">
+                        S.I.I. – <span t-out="data['office'].upper()" />
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </template>
+
+    <template id="fiscal_invoice_recipient">
+        <table class="dte-fiscal-recipient">
+            <tr>
+                <td class="dte-fiscal-recipient-main">
+                    <div t-if="data['show_customer'] and (data['customer'] or data['code'] not in ('39', '41'))">
+                        <strong>SEÑOR:</strong> <span t-out="data['customer']" />
+                    </div>
+                    <div t-if="data['show_customer'] and (data['customer_rut'] or data['code'] not in ('39', '41'))">
+                        <strong>RUT:</strong> <span t-out="data['customer_rut']" />
+                    </div>
+                    <div t-if="data['show_customer'] and (data['customer_activity'] or data['code'] not in ('39', '41'))">
+                        <strong>GIRO:</strong> <span t-out="data['customer_activity']" />
+                    </div>
+                    <div t-if="data['show_customer'] and (data['customer_address'] or data['code'] not in ('39', '41'))">
+                        <strong>DIRECCIÓN:</strong> <span t-out="data['customer_address']" />
+                    </div>
+                    <div t-if="data['show_customer'] and (data['customer_city'] or data['code'] not in ('39', '41'))">
+                        <strong>COMUNA:</strong> <span t-out="data['customer_city']" />
+                    </div>
+                    <div t-if="data['seller']" name="receipt_seller">
+                        <strong>Vendedor:</strong> <span t-out="data['seller']" />
+                    </div>
+                    <div t-if="data['origin']">Pedido: <span t-out="data['origin']" /></div>
+                </td>
+                <td>
+                    <div>
+                        <strong t-if="data['is_receipt']">Fecha de la venta:</strong>
+                        <strong t-else="">FECHA EMISIÓN:</strong>
+                        <span t-out="data['date']" />
+                    </div>
+                    <div t-if="data['due_date'] and not data['is_receipt']">
+                        <strong>FECHA VENCIMIENTO:</strong> <span t-out="data['due_date']" />
+                    </div>
+                    <div t-if="data['show_customer'] and (data['customer_city'] or data['code'] not in ('39', '41'))">
+                        <strong>CIUDAD:</strong> <span t-out="data['customer_city']" />
+                    </div>
+                    <div t-if="data['payment']" name="preferred_payment_method">
+                        <strong t-out="data['payment_label'] + ':'" />
+                        <span t-out="data['payment']" />
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </template>
+</odoo>

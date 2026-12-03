@@ -123,7 +123,7 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
         self.assertAlmostEqual(
             float(pdf.pages[0].mediabox.width) * 25.4 / 72, 210, delta=1
         )
-        text = pdf.pages[0].extract_text()
+        text = " ".join(pdf.pages[0].extract_text().split())
         self.assertNotIn(note.name, text)
         for expected in (
             label,

@@ -4,7 +4,7 @@
 {
     "name": "Chile - DTE Reports",
     "summary": "Render Chilean DTE prints with the SII electronic stamp",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.12.0",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",
@@ -13,7 +13,6 @@
     "depends": [
         "l10n_cl_dte_core",
         "l10n_cl_dte_xml",
-        "l10n_cl_dte_boleta",
         "l10n_cl_dte_note",
     ],
     "external_dependencies": {"python": ["Pillow", "pdf417gen", "pypdf"]},
@@ -22,12 +21,19 @@
         "security/ir.model.access.csv",
         "views/report_sample_views.xml",
         "views/electronic_document_views.xml",
+        "views/account_move_views.xml",
         "views/menus.xml",
         "report/dte_document_templates.xml",
         "report/boleta_receipt_templates.xml",
         "report/certification_sample_templates.xml",
         "report/invoice_report_templates.xml",
+        "report/fiscal_invoice_templates.xml",
     ],
+    "assets": {
+        "web.report_assets_common": [
+            "l10n_cl_dte_report/static/src/css/fiscal_invoice.css",
+        ],
+    },
     "installable": True,
     "application": False,
     "maintainers": ["fsmw"],

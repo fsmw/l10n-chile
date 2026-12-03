@@ -11,6 +11,32 @@
             />
             <t t-if="dte_print" t-set="report_number" t-value="dte_print['folio']" />
         </xpath>
+        <xpath expr="//img[@t-if='o.company_id.logo']" position="attributes">
+            <attribute name="t-if">o.company_id.logo and (not dte_fiscal_pdf or not o.company_id.uses_default_logo)</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='o.company_id.report_header']" position="replace">
+            <span t-if="dte_fiscal_pdf and dte_print" t-out="dte_print['issuer_activity']" />
+            <span t-else="" t-field="o.company_id.report_header" />
+        </xpath>
+        <xpath expr="//div[@name='regional-office']" position="inside">
+            <strong t-if="dte_print and dte_print['regional_office']">
+                S.I.I. – <span t-out="dte_print['regional_office'].upper()" />
+            </strong>
+        </xpath>
+    </template>
+    <template id="fiscal_invoice_information" inherit_id="l10n_cl.informations">
+        <xpath expr="//div[@id='informations']" position="before">
+            <t t-set="fiscal_print_values" t-value="dte_fiscal_pdf and o._get_dte_print_values() or {}" />
+        </xpath>
+        <xpath expr="//t[@id='inv_tax_id_label']" position="attributes">
+            <attribute name="t-out">'RUT' if fiscal_print_values else (o.partner_id.l10n_latam_identification_type_id.name or o.company_id.account_fiscal_country_id.vat_label)</attribute>
+        </xpath>
+        <xpath expr="//span[@t-out='o.partner_id.vat']" position="attributes">
+            <attribute name="t-out">fiscal_print_values.get('receiver_vat') or o.partner_id.vat</attribute>
+        </xpath>
+        <xpath expr="//span[@t-out=&quot;o.partner_id.industry_id.name or ''&quot;]" position="attributes">
+            <attribute name="t-out">fiscal_print_values.get('receiver_activity') or o.partner_id.industry_id.name or ''</attribute>
+        </xpath>
     </template>
     <!-- The Chilean invoice layout inherits this template, so both get it. -->
     <template

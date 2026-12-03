@@ -3,3 +3,4 @@
 
 from . import dte_document_report
 from . import boleta_receipt_report
+from . import fiscal_invoice_report
