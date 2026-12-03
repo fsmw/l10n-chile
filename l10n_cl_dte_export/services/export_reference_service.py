@@ -31,6 +31,20 @@ class ExportReferenceService:
         root = move.dte_export_target_id.sudo()
         if not root:
             raise ValidationError(env._("Export notes need the accepted export 110."))
+        if root.document_code == "112":
+            if (
+                move.dte_document_type_code != "111"
+                or move.dte_export_correction != CANCEL
+                or root.fiscal_state != "accepted"
+                or root.company_id != move.company_id
+                or root.sii_environment != move.company_id.dte_sii_environment
+            ):
+                raise ValidationError(
+                    env._(
+                        "Only a cancellation debit can reverse an accepted export credit note."
+                    )
+                )
+            root = root.export_root_document_id
         if root.document_code != ROOT_CODE or root.fiscal_state != "accepted":
             raise ValidationError(
                 env._("Export notes can only refer to an accepted export 110.")
@@ -58,7 +72,26 @@ class ExportReferenceService:
             raise ValidationError(
                 env._("Export notes need a correction code and a reason.")
             )
-        if code == "111" and correction != AMOUNTS:
+        target = move.dte_export_target_id
+        if target.document_code == "112":
+            credit = self.root_snapshot(target)
+            if move.currency_id.compare_amounts(
+                move.amount_total, float(credit["totals"]["total"])
+            ):
+                raise ValidationError(
+                    env._("The debit must reverse the full credit note amount.")
+                )
+            if any(
+                note.document_code == "111"
+                and note.fiscal_state != "rejected"
+                and previous.get("adjustment", {}).get("cancelled_credit_id")
+                == target.id
+                for note, previous in self._notes(root)
+            ):
+                raise ValidationError(
+                    env._("This export credit note already has a cancellation debit.")
+                )
+        elif code == "111" and correction != AMOUNTS:
             raise ValidationError(
                 env._("An export debit note can only correct amounts.")
             )
@@ -107,8 +140,11 @@ class ExportReferenceService:
 
     def reference(self, move, root_snapshot):
         """The fiscal reference to the root, always the first Referencia."""
+        target = move.dte_export_target_id
+        if target.document_code == "112":
+            root_snapshot = self.root_snapshot(target)
         return {
-            "document_type": ROOT_CODE,
+            "document_type": target.document_code,
             "folio": str(root_snapshot["folio"]),
             "date": root_snapshot["issue_date"],
             "code": move.dte_export_correction,

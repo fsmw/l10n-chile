@@ -145,7 +145,10 @@ class AccountMove(models.Model):
         index=True,
         check_company=True,
         ondelete="restrict",
-        domain=[("document_code", "=", "110"), ("fiscal_state", "=", "accepted")],
+        domain=[
+            ("document_code", "in", ("110", "112")),
+            ("fiscal_state", "=", "accepted"),
+        ],
     )
     dte_export_correction = fields.Selection(
         [("1", "Cancel export"), ("2", "Correct text"), ("3", "Correct amounts")],

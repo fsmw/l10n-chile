@@ -40,8 +40,10 @@ class ExportAdjustmentWizard(models.TransientModel):
     def _compute_target_document_id(self):
         for wizard in self:
             wizard.target_document_id = wizard.move_id.sudo().dte_document_ids.filtered(
-                lambda document: document.document_code == "110"
-                and document.fiscal_state == "accepted"
+                lambda document: (
+                    document.document_code in ("110", "112")
+                    and document.fiscal_state == "accepted"
+                )
             )[-1:]
 
     def action_create_note(self):
@@ -56,7 +58,14 @@ class ExportAdjustmentWizard(models.TransientModel):
             raise UserError(
                 self.env._("Export notes need an export 110 accepted by the SII.")
             )
-        if self.document_code == "111" and self.correction != "3":
+        if self.target_document_id.document_code == "112":
+            if self.document_code != "111" or self.correction != "1":
+                raise UserError(
+                    self.env._(
+                        "Only a cancellation debit can reverse an accepted export credit note."
+                    )
+                )
+        elif self.document_code == "111" and self.correction != "3":
             raise UserError(
                 self.env._("An export debit note can only correct amounts.")
             )
@@ -88,6 +97,15 @@ class ExportAdjustmentWizard(models.TransientModel):
             "dte_export_target_id": self.target_document_id.id,
             "dte_export_correction": self.correction,
             "dte_export_reason": self.reason,
+            **(
+                {
+                    "dte_export_rate": move.dte_export_rate,
+                    "dte_export_rate_date": move.dte_export_rate_date,
+                    "dte_export_rate_source": move.dte_export_rate_source,
+                }
+                if self.target_document_id.document_code == "112"
+                else {}
+            ),
             "invoice_line_ids": [
                 (
                     0,

@@ -12,7 +12,8 @@
                     name="%(action_export_adjustment_wizard)d"
                     type="action"
                     string="Export Note"
-                    invisible="state != 'posted' or dte_document_type_code != '110'"
+                    invisible="state != 'posted' or dte_document_type_code not in ['110', '112']"
+                    context="{'default_document_code': '111' if dte_document_type_code == '112' else '112', 'default_correction': '1' if dte_document_type_code == '112' else '3'}"
                     groups="l10n_cl_dte_core.group_dte_manager"
                 />
             </xpath>

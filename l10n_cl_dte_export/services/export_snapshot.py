@@ -148,6 +148,11 @@ class ExportSnapshotService:
             + self._references(move),
             "adjustment": {
                 "root_document_id": root.id,
+                "cancelled_credit_id": (
+                    move.dte_export_target_id.id
+                    if move.dte_export_target_id.document_code == "112"
+                    else None
+                ),
                 "root_snapshot_sha256": root.payload_digest,
                 "correction": move.dte_export_correction,
                 "reason": move.dte_export_reason.strip(),

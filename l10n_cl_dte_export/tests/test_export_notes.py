@@ -59,6 +59,21 @@ class TestExportNotes(ExportNoteCase):
         self._accept(debit)
         self.assertTrue(self._issue(self._note("112", 2500)))
 
+    def test_debit_cancels_accepted_credit_once(self):
+        credit = self._accept(self._issue(self._note("112", 1000)))
+        options = {"correction": "1", "dte_export_target_id": credit.id}
+        with self.assertRaisesRegex(ValidationError, "full credit"):
+            self._issue(self._note("111", 100, **options))
+        debit = self._accept(self._issue(self._note("111", 1000, **options)))
+        snapshot = ExportReferenceService(self.env).root_snapshot(debit)
+        (reference,) = snapshot["references"]
+        self.assertEqual(reference["document_type"], "112")
+        self.assertEqual(reference["folio"], str(credit.folio))
+        self.assertEqual(reference["code"], "1")
+        self.assertEqual(debit.export_root_document_id, self.root)
+        with self.assertRaisesRegex(ValidationError, "already has"):
+            self._issue(self._note("111", 1000, **options))
+
     def test_root_link_is_immutable(self):
         note = self._issue(self._note("112", 10))
         with self.assertRaises(ValidationError):
