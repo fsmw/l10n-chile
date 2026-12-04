@@ -13,6 +13,7 @@
         "security/dte_security.xml",
         "security/ir.model.access.csv",
         "views/electronic_document_views.xml",
+        "views/electronic_event_views.xml",
         "views/electronic_artifact_views.xml",
         "views/res_company_views.xml",
         "views/menus.xml",
