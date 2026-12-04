@@ -1,12 +1,20 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_rcv
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_rcv
 #. odoo-python
@@ -85,8 +93,18 @@ msgid "A manual decision that the automatic reconciliation respects."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__accounting_date
+msgid "Accounting Date"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__accounting_period_mismatch
 msgid "Accounting period differs"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__active
+msgid "Active"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -102,6 +120,12 @@ msgstr ""
 #. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__fiscal_amount_mismatch
 msgid "Amounts differ"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Archived"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -138,6 +162,14 @@ msgid "CSV File"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_year_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__candidate_move_ids
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
 msgid "Candidate Entries"
@@ -159,8 +191,42 @@ msgid "Comma-separated document type codes reported by the SII."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__common_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__common_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__common_vat
+msgid "Common Use VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
 msgid "Company:"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__success
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__complete
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__success
+msgid "Complete"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -193,6 +259,48 @@ msgstr ""
 #. module: l10n_cl_dte_rcv
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
 msgid "Coverage by Section"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__currency_id
+msgid "Currency"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -229,6 +337,11 @@ msgid "Daily SII RCV Read"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Date"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__day
 msgid "Day"
 msgstr ""
@@ -255,8 +368,44 @@ msgid "Different"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__document_ids
+msgid "Document"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__document_count
+msgid "Document Count"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__document_date
 msgid "Document Date"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Document Type"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -278,13 +427,57 @@ msgid "Document Type Name"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_documents
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_kanban
+msgid "Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__duplicate
 msgid "Duplicate in Accounting"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__error_message
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
 msgid "Errors"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__event_type
+msgid "Event Type"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Exempt"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__exempt_amount
+msgid "Exempt Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -305,6 +498,23 @@ msgid "Export invoice not posted"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__finished_at
+msgid "Finished At"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__fiscal_vat_amount
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
 msgid "Fiscal VAT"
@@ -316,8 +526,42 @@ msgid "Fiscal match"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__folio
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
 msgid "History"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+msgid "Import"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -338,13 +582,39 @@ msgid "Incomplete RCV section"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__indeterminate
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Indeterminate"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__invalid_fiscal_identity
 msgid "Invalid fiscal identity"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__issuer_name
+msgid "Issuer Name"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__issuer_vat
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Issuer RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
 msgid "Issuer and Counterpart"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_account_move
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__move_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -363,6 +633,38 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__last_sync_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__last_sync_at
 msgid "Last Read"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -439,9 +741,38 @@ msgid "Manually unlinked"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__matched
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_allocation_state__matched
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_comparison_state__matched
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Matched"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__missing
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
 msgid "Missing in Accounting"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__period_month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__month
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Month"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__name
+msgid "Name"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -449,6 +780,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
 msgid "Net"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__net_amount
+msgid "Net Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -474,6 +813,18 @@ msgstr ""
 msgid ""
 "No journal entry was found, but the RCV section that reported this document "
 "is incomplete: nothing is concluded."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__vat_not_recoverable
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__vat_not_recoverable
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__vat_not_recoverable
+msgid "Non-Recoverable VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__not_checked
+msgid "Not Checked"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -571,8 +922,34 @@ msgid "Open RCV Fiscal Year"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__operation
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Operation"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__partial
+msgid "Partial"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__payload_hash
 msgid "Payload Hash"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__pending
+msgid "Pending"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -622,6 +999,16 @@ msgid "Queue Read"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_move_form_dte_rcv
+msgid "RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.actions.report,name:l10n_cl_dte_rcv.action_report_rcv_period
 msgid "RCV Book"
 msgstr ""
@@ -640,6 +1027,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_document_count
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_document_count
 msgid "RCV Document Count"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_document
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_document_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_document_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "RCV Documents"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -740,6 +1136,12 @@ msgid "Reads"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__reason
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reason
+msgid "Reason"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reconciliation_reason_code
 msgid "Reason Code"
 msgstr ""
@@ -756,6 +1158,13 @@ msgstr ""
 msgid ""
 "Receipt sales (boletas) cannot be read from the SII yet: there is no "
 "validated SII service for them."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.server,name:l10n_cl_dte_rcv.action_rcv_document_reconcile
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Reconcile"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -782,6 +1191,12 @@ msgid "Reconciliation Reason"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__reconciliation_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reconciliation_state
+msgid "Reconciliation State"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__internal_error
 msgid "Reconciliation failed"
 msgstr ""
@@ -798,6 +1213,11 @@ msgid "Reported in the RCV"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__response_hash
 msgid "Response Hash"
 msgstr ""
@@ -808,8 +1228,19 @@ msgid "Rule Version"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__running
+msgid "Running"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__response_hash
 msgid "SHA-256 of the SII response or of the imported file."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__source__sii
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__source__sii
+msgid "SII"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -824,6 +1255,11 @@ msgid "SII RCV Daily Receipt Totals"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_document
+msgid "SII RCV Document"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_observation
 msgid "SII RCV Document Observation"
 msgstr ""
@@ -834,8 +1270,18 @@ msgid "SII RCV Period"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_sync
+msgid "SII RCV Read"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_section
 msgid "SII RCV Read Section"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_match_log
+msgid "SII RCV Reconciliation Log"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -879,6 +1325,11 @@ msgid "Scheduled For"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__section_ids
+msgid "Section"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv/models/res_company.py:0
 msgid ""
@@ -906,8 +1357,38 @@ msgid "Several journal entries match"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__source
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__source
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__source
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Source"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__source_file_id
+msgid "Source File"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__rcv_source_inconsistency_resolved
 msgid "Source document confirms the VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Status"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -942,6 +1423,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__sync_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__sync_id
 msgid "Sync"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_period
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__tax_period
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__tax_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Tax Period"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -1274,6 +1763,26 @@ msgid "This section already exists in the read."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Total"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__total_amount
+msgid "Total Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Type"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__unexplained_tax_residual
 msgid "Unexplained tax residual"
 msgstr ""
@@ -1303,6 +1812,18 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__user_id
+msgid "User"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_allocation_state
 msgid "VAT Allocation"
 msgstr ""
@@ -1310,6 +1831,14 @@ msgstr ""
 #. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_allocation_note
 msgid "VAT Allocation Note"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__vat_amount
+msgid "VAT Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
@@ -1341,6 +1870,21 @@ msgstr ""
 msgid ""
 "Whether the last read of the RCV period reports this document. It is only "
 "reported as absent when every SII state of the period was read completely."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_period
+msgid "YYYYMM"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__period_year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__year
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Year"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv

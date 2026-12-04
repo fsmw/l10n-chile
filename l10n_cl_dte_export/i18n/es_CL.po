@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -44,6 +41,11 @@ msgstr "AEREO"
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__target_document_id
 msgid "Accepted Export DTE"
 msgstr "Exportación aceptada DTE"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__active
+msgid "Active"
+msgstr "Activo"
 
 #. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_loading_extra
@@ -121,6 +123,11 @@ msgstr ""
 "Una exportación con notas de cantidad no se puede cancelar en su totalidad."
 
 #. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_catalog_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_booking
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_booking
 msgid "Booking"
@@ -168,6 +175,11 @@ msgid "CPT"
 msgstr "CPT"
 
 #. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_adjustment_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_correction__1
 #: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__correction__1
 msgid "Cancel export"
@@ -198,6 +210,11 @@ msgid "Category"
 msgstr "Categoría"
 
 #. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr "Documento tributario electrónico chileno"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,help:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_carrier_vat
 #: model:ir.model.fields,help:l10n_cl_dte_export.field_account_move__dte_export_carrier_vat
 msgid "Chilean RUT without dots, as in the XML: 76086428-5."
@@ -210,10 +227,41 @@ msgid "Choose a customs package type."
 msgstr "Elija un tipo de paquete aduanero."
 
 #. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_child_mixin__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Company: enter a valid Chilean RUT."
+msgstr "Compañía: indique un RUT chileno válido."
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Company: enter a valid SII activity code."
+msgstr "Compañía: indique un código de actividad del SII válido."
+
+#. module: l10n_cl_dte_export
 #. odoo-python
 #: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
 msgid "Company: enter the DTE origin address and commune."
 msgstr "Empresa: introduzca la dirección de origen y comuna de la DTE."
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Company: enter the SII economic activity."
+msgstr "Compañía: indique la actividad económica del SII."
 
 #. module: l10n_cl_dte_export
 #: model_terms:ir.actions.act_window,help:l10n_cl_dte_export.action_export_catalog
@@ -226,6 +274,18 @@ msgid "Container"
 msgstr "Contenedor"
 
 #. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_correction__3
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__correction__3
+msgid "Correct amounts"
+msgstr "Corregir montos"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_correction__2
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__correction__2
+msgid "Correct text"
+msgstr "Corregir texto"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__correction
 msgid "Correction"
 msgstr "Corrección"
@@ -234,6 +294,22 @@ msgstr "Corrección"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_adjustment_wizard_form
 msgid "Create Draft Note"
 msgstr "Crear una nota de borrador"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__create_date
+msgid "Created on"
+msgstr "Creado el"
 
 #. module: l10n_cl_dte_export
 #: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__document_code__112
@@ -312,9 +388,37 @@ msgid "DTE Export Customs Code"
 msgstr "DTE Código aduanero de exportación"
 
 #. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_electronic_submission
+msgid "DTE SII Submission"
+msgstr "Envío de DTE al SII"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__document_code__111
 msgid "Debit note (111)"
 msgstr "Nota de débito (111)"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__document_code
+msgid "Document Code"
+msgstr "Código del documento"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
 
 #. module: l10n_cl_dte_export
 #. odoo-python
@@ -607,6 +711,11 @@ msgid "FOB"
 msgstr "FOB"
 
 #. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__folio
+msgid "Folio"
+msgstr "Folio"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_receiver_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_receiver_id
 msgid "Foreign Recipient ID"
@@ -636,9 +745,22 @@ msgid "Gross Weight Unit"
 msgstr "Unidad de peso bruto"
 
 #. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_catalog_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_service__4
 msgid "Hotel Services"
 msgstr "Servicios hoteleros"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__id
+msgid "ID"
+msgstr "ID"
 
 #. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_insurance
@@ -652,6 +774,11 @@ msgid "International Land Transport"
 msgstr "Transporte terrestre internacional"
 
 #. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_cl_dte_export
 #: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_18
 msgid "KNFC"
 msgstr "KNFC"
@@ -660,6 +787,27 @@ msgstr "KNFC"
 #: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_20
 msgid "KWH"
 msgstr "kWh"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
 
 #. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_loading_port_id
@@ -696,6 +844,18 @@ msgstr "MU"
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__marks
 msgid "Marks"
 msgstr "Marcas"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_child_mixin__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__move_id
+msgid "Move"
+msgstr "Documento"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__name
+msgid "Name"
+msgstr "Nombre"
 
 #. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_net_weight
@@ -755,6 +915,11 @@ msgstr ""
 "exportación."
 
 #. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Operation"
+msgstr "Operación"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_operator
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_operator
 msgid "Operator"
@@ -790,6 +955,17 @@ msgstr "Puertos"
 #: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_2
 msgid "QMB"
 msgstr "QMB"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__quantity
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__reason
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__reason
+msgid "Reason"
+msgstr "Motivo"
 
 #. module: l10n_cl_dte_export
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
@@ -855,6 +1031,13 @@ msgid "Select an active customs code of the required category."
 msgstr "Seleccione un código aduanero activo de la categoría requerida."
 
 #. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_child_mixin__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_reference__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_cl_dte_export
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_transport_name
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_transport_name
 msgid "Ship or Vehicle"
@@ -864,6 +1047,11 @@ msgstr "Buque o vehículo"
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__source_date
 msgid "Source Date"
 msgstr "Fecha de origen"
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__source_url
+msgid "Source Url"
+msgstr "URL de origen"
 
 #. module: l10n_cl_dte_export
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
@@ -899,6 +1087,12 @@ msgstr "Tara"
 #: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_tare_unit_id
 msgid "Tare Unit"
 msgstr "Unidad de tara"
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The CAF belongs to another company."
+msgstr "El CAF pertenece a otra compañía."
 
 #. module: l10n_cl_dte_export
 #. odoo-python

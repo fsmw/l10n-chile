@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -53,10 +50,37 @@ msgid "A valid Chilean RUT is required."
 msgstr "Se requiere un RUT chileno válido."
 
 #. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__active
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "An electronic book must contain one unsigned EnvioLibro."
 msgstr "Un libro electrónico debe contener un EnvioLibro sin firmar."
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__certificate_id
+msgid "Certificate"
+msgstr "Certificado"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__certification
+msgid "Certification"
+msgstr "Certificación"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model,name:l10n_cl_dte_signing.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
+msgid "Company"
+msgstr "Compañía"
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
@@ -88,6 +112,16 @@ msgid "Configure one non-synthetic signing profile for this SII environment."
 msgstr "Configure un perfil de firma no sintético para este entorno del SII."
 
 #. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_cl_dte_signing
 #: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_res_company__dte_certificate_id
 msgid "DTE Signing Certificate"
 msgstr "Certificado de firma DTE"
@@ -110,10 +144,25 @@ msgstr ""
 "Desactive el perfil de firma antes de cambiar su identidad o certificado."
 
 #. module: l10n_cl_dte_signing
+#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__demo
+msgid "Demo / Simulated"
+msgstr "Demo / Simulado"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "EnvioLibro must have a unique ID."
 msgstr "EnvioLibro debe tener un ID único."
+
+#. module: l10n_cl_dte_signing
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
+msgid "Environment"
+msgstr "Entorno"
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
@@ -122,11 +171,36 @@ msgid "Expected one signed payload in the SII envelope."
 msgstr "Se esperaba una carga firmada en el sobre del SII."
 
 #. module: l10n_cl_dte_signing
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cl_dte_signing
 #: model:ir.model.fields,help:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__is_synthetic
 msgid ""
 "Identifies a certificate generated locally for the simulated Demo mode."
 msgstr ""
 "Identifica un certificado generado localmente para el modo Demo simulado."
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__name
+msgid "Name"
+msgstr "Nombre"
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
@@ -153,6 +227,11 @@ msgid "Only an active CAF can sign a TED."
 msgstr "Solo un CAF activo puede firmar un TED."
 
 #. module: l10n_cl_dte_signing
+#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__production
+msgid "Production"
+msgstr "Producción"
+
+#. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "Select exactly one active signing profile for this environment."
@@ -176,6 +255,21 @@ msgid "Signing profiles are retained as configuration evidence."
 msgstr "Los perfiles de firma se conservan como evidencia de configuración."
 
 #. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__sii_environment
+msgid "Sii Environment"
+msgstr "Entorno del SII"
+
+#. module: l10n_cl_dte_signing
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
+msgid "Synthetic Demo"
+msgstr "Demo sintético"
+
+#. module: l10n_cl_dte_signing
+#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__is_synthetic
+msgid "Synthetic Demo Data"
+msgstr "Datos Demo sintéticos"
+
+#. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
 msgid "Synthetic signing profiles can only use Demo environment."
@@ -186,6 +280,12 @@ msgstr "Los perfiles de firma sintéticos solo pueden usar el entorno Demo."
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "TED CAF key or FRMT is malformed."
 msgstr "La clave CAF o la FRMT del TED está mal formada."
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The CAF belongs to another company."
+msgstr "El CAF pertenece a otra compañía."
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
@@ -228,6 +328,12 @@ msgstr "La clave pública del CAF debe ser RSA."
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "The DTE already contains an XML signature."
 msgstr "El DTE ya contiene una firma XML."
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The DTE fiscal payload is invalid or ambiguous."
+msgstr "La carga tributaria del DTE es inválida o ambigua."
 
 #. module: l10n_cl_dte_signing
 #. odoo-python

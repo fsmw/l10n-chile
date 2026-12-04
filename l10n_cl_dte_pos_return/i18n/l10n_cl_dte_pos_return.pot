@@ -135,6 +135,12 @@ msgid "A summarized POS return cannot create an individual accounting credit."
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos_return/static/src/xml/return_status.xml:0
+msgid "Accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
 #: model:ir.model.fields,help:l10n_cl_dte_pos_return.field_res_company__dte_pos_returns_enabled
 #: model:ir.model.fields,help:l10n_cl_dte_pos_return.field_res_config_settings__dte_pos_returns_enabled
 msgid "Allow referenced online POS goods returns within this company."
@@ -192,6 +198,11 @@ msgid "Chile POS Returns"
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
+#: model:ir.model,name:l10n_cl_dte_pos_return.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
 #: model:ir.model.fields,field_description:l10n_cl_dte_pos_return.field_pos_session__dte_pos_returns_enabled
 msgid "Chilean POS Returns Enabled"
 msgstr ""
@@ -215,11 +226,21 @@ msgid "Combo, reward and tip returns are outside this POS return flow."
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
+#: model:ir.model,name:l10n_cl_dte_pos_return.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos_return/models/pos_order.py:0
 msgid ""
 "Complete Chilean POS returns online; server-side refund drafts are not "
 "supported."
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
+#: model:ir.model,name:l10n_cl_dte_pos_return.model_res_config_settings
+msgid "Config Settings"
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
@@ -256,6 +277,11 @@ msgstr ""
 #: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
 msgid ""
 "Current native tax settings no longer reproduce the frozen original sale."
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos_return.field_pos_order__dte_document_code
+msgid "DTE Type"
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
@@ -409,6 +435,11 @@ msgstr ""
 #. module: l10n_cl_dte_pos_return
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos_return.selection__pos_order__dte_return_accounting_mode__per_order_invoice
 msgid "Invoice per order"
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
+#: model:ir.model,name:l10n_cl_dte_pos_return.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
@@ -709,6 +740,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
 msgid "Revalidate the return: the original adjustment capacity changed."
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos_return.field_l10n_cl_electronic_artifact__role
+msgid "Role"
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return
@@ -1047,6 +1083,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
 msgid "The return reason must use ISO-8859-1 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_pos_return
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
+msgid "The returned quantity exceeds the remaining original quantity."
 msgstr ""
 
 #. module: l10n_cl_dte_pos_return

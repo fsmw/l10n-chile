@@ -131,6 +131,11 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_website_sale
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_website_sale.dte_document
+msgid "RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_website_sale
 #: model:ir.model,name:l10n_cl_dte_website_sale.model_sale_order
 msgid "Sales Order"
 msgstr ""

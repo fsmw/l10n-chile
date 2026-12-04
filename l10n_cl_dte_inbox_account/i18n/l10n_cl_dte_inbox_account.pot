@@ -34,6 +34,22 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__account_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__account_id
+msgid "Account"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__accounting_date
+msgid "Accounting Date"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
 msgid ""
@@ -42,8 +58,19 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_mapping_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_mapping_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__move_state
 msgid "Bill Status"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_bill_wizard_view_form
+msgid "Cancel"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -55,6 +82,11 @@ msgstr ""
 #. module: l10n_cl_dte_inbox_account
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_binding_view_search
 msgid "Cancelled Bills"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox_account.selection__l10n_cl_incoming_dte_account_binding__sii_environment__certification
+msgid "Certification"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -81,6 +113,25 @@ msgid "Commercial Supplier"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_binding_view_search
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
 msgid ""
@@ -95,8 +146,18 @@ msgid "Configure incoming DTE bills in the active company."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_bill_wizard_view_form
+msgid "Confirm Draft"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model,name:l10n_cl_dte_inbox_account.model_res_partner
 msgid "Contact"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox_account.selection__l10n_cl_incoming_dte_bill_wizard__mode__create
+msgid "Create Draft"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -112,9 +173,55 @@ msgid "Created Draft"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox_account.selection__l10n_cl_incoming_dte_account_binding__sii_environment__demo
+msgid "Demo"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__description
+msgid "Description"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__diagnostic_text
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__diagnostic_text
 msgid "Diagnostic Text"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__document_code
+msgid "Document Code"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -178,13 +285,43 @@ msgid "Fiscal Snapshot"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__folio
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__folio
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_binding_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__has_blockers
 msgid "Has Blockers"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.res_config_settings_view_form
 msgid "Incoming Chilean DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.account_move_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_account_binding_view_form
+msgid "Incoming DTE"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -233,8 +370,18 @@ msgid "Incoming DTE Purchase VAT"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_l10n_cl_incoming_dte_account_binding
+msgid "Incoming DTE Vendor Bill Binding"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:res.groups,name:l10n_cl_dte_inbox_account.group_inbox_account_manager
 msgid "Incoming DTE Vendor Bill Configuration"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_l10n_cl_incoming_dte_bill_wizard
+msgid "Incoming DTE Vendor Bill Preview"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -269,13 +416,61 @@ msgid "Incoming DTE provenance is server-owned."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__incoming_document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__incoming_document_id
+msgid "Incoming Document"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__uom_id
 msgid "Invoice Unit"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__issue_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__issue_date
+msgid "Issue Date"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__issuer_vat
+msgid "Issuer Vat"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox_account.selection__l10n_cl_incoming_dte_account_mapping__match_kind__code
 msgid "Item Code"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model,name:l10n_cl_dte_inbox_account.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -327,9 +522,46 @@ msgid "Match Kind"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
 msgid "More than one commercial supplier matches the issuer RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__move_id
+msgid "Move"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox_account/services/binding_service.py:0
+msgid "Only the preview owner can confirm this operation."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__operation
+msgid "Operation"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__parser_version
+msgid "Parser Version"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__partner_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard__partner_id
+msgid "Partner"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -337,6 +569,16 @@ msgstr ""
 #: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
 msgid ""
 "Payment metadata in the XML will not create payments or reduce this bill."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox_account/models/incoming_document.py:0
+#: code:addons/l10n_cl_dte_inbox_account/tests/test_functional.py:0
+#: code:addons/l10n_cl_dte_inbox_account/wizards/incoming_bill_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_bill_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_document_view_form
+msgid "Prepare Vendor Bill"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -356,8 +598,24 @@ msgid "Preview Digest"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__product_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox_account.selection__l10n_cl_incoming_dte_account_binding__sii_environment__production
+msgid "Production"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.ui.menu,name:l10n_cl_dte_inbox_account.incoming_account_mapping_menu
 msgid "Purchase Mappings"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox_account.incoming_bill_wizard_view_form
+msgid "Refresh Preview"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -371,6 +629,16 @@ msgstr ""
 #: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
 msgid ""
 "Select a matching draft and associate every fiscal detail exactly once."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__sii_environment
+msgid "Sii Environment"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -402,6 +670,11 @@ msgstr ""
 #. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__source_quantity
 msgid "Source Quantity"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__source_snapshot
+msgid "Source Snapshot"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
@@ -590,6 +863,11 @@ msgid "This vendor bill already has an incoming DTE link."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__uom_id
+msgid "Uom"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/services/policy_service.py:0
 msgid "Use the source company as your active allowed company."
@@ -624,6 +902,11 @@ msgid "Vendor bill bindings can only be created through confirmation."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_bill_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__source_code_type
 msgid "XML Code Type"
 msgstr ""
@@ -636,4 +919,9 @@ msgstr ""
 #. module: l10n_cl_dte_inbox_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_mapping__source_uom
 msgid "XML Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox_account.field_l10n_cl_incoming_dte_account_binding__xml_sha256
+msgid "Xml Sha256"
 msgstr ""

@@ -1,12 +1,20 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_purchase_received
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_purchase_received
 #. odoo-python
@@ -36,9 +44,24 @@ msgid "Buyer"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
 msgid "Choose an active revenue account belonging to this company."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_res_config_settings
+msgid "Config Settings"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
@@ -57,6 +80,11 @@ msgid ""
 "Configure the DTE 46 sale journal, the sales VAT 19% (SII code 14) and the "
 "'VAT retained by the buyer' sale tax (-19%, SII code 15, with a tax account)"
 " in the Accounting settings first."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Confirm Draft"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
@@ -79,6 +107,11 @@ msgid "Dedicated sale journal for purchase invoices our buyers issue to us."
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_l10n_cl_incoming_dte_account_binding__document_code
+msgid "Document Code"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
 msgid ""
@@ -93,8 +126,23 @@ msgid "Electronic Purchase Invoice"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
 #: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte_account_binding
 msgid "Incoming DTE Vendor Bill Binding"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte_bill_wizard
+msgid "Incoming DTE Vendor Bill Preview"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
@@ -116,6 +164,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase_received/models/incoming_document.py:0
 msgid "Only a received purchase invoice (DTE 46) is our sale."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/received_service.py:0
+msgid "Only the preview owner can confirm this operation."
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received
@@ -152,6 +206,11 @@ msgstr ""
 #. module: l10n_cl_dte_purchase_received
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.res_config_settings_view_form
 msgid "Received purchase invoices (DTE 46)"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Refresh Preview"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase_received

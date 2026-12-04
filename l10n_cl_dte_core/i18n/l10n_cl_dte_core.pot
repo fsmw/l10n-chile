@@ -97,6 +97,21 @@ msgid "A valid company is required for a DTE."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__accepted
+msgid "Accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__actor_id
+msgid "Actor"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_alt
 msgid "Alto Hospicio"
 msgstr ""
@@ -138,6 +153,11 @@ msgid "Artifact Details"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_form
+msgid "Audit Events"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_event.py:0
 msgid "Audit events can only be created by DTE actions."
@@ -151,6 +171,11 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_buin
 msgid "Buin"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__byte_count
+msgid "Byte Count"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -179,6 +204,17 @@ msgid "Cauquenes"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__sii_environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_environment__certification
+msgid "Certification"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid "Certification Resolution Date"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_cha
 msgid "Chaitén"
 msgstr ""
@@ -194,6 +230,16 @@ msgid "Chile Chico"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_company_form_dte_environment
+msgid "Chilean DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model,name:l10n_cl_dte_core.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_chi
 msgid "Chillán"
 msgstr ""
@@ -201,6 +247,19 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_coc
 msgid "Cochrane"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model,name:l10n_cl_dte_core.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Company"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -216,6 +275,11 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_cos
 msgid "Constitución"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__content
+msgid "Content"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -236,6 +300,25 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_coy
 msgid "Coyhaique"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__created_at
+msgid "Created At"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__create_date
+msgid "Created on"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -312,10 +395,63 @@ msgid "DTE with transmission evidence cannot be regenerated."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Demo"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__sii_environment__demo
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_environment__demo
+msgid "Demo / Simulated"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_company_form_dte_environment
 msgid ""
 "Demo runs a local simulation. Certification and Production\n"
 "                            require their own SII credentials and connection setup."
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__document_id
+msgid "Document"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__document_code
+msgid "Document Code"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Document Type"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.actions.act_window,name:l10n_cl_dte_core.action_customer_documents
+#: model:ir.actions.act_window,name:l10n_cl_dte_core.action_vendor_documents
+#: model:ir.ui.menu,name:l10n_cl_dte_core.menu_customer_documents
+#: model:ir.ui.menu,name:l10n_cl_dte_core.menu_vendor_documents
+msgid "Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__preparation_state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.actions.act_window,name:l10n_cl_dte_core.action_electronic_document
+#: model:ir.ui.menu,name:l10n_cl_dte_core.menu_electronic_documents
+msgid "Electronic Documents"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -336,6 +472,21 @@ msgid "Encoding"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__event_ids
+msgid "Event"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__event_code
+msgid "Event Code"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_document.py:0
 #: code:addons/l10n_cl_dte_core/models/electronic_event.py:0
@@ -343,8 +494,26 @@ msgid "Event codes must use lowercase letters, digits and underscores."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__artifact_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_form
+msgid "Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_artifact_form
 msgid "Evidence Content"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#. odoo-python
+#: code:addons/l10n_cl_dte_core/models/electronic_artifact.py:0
+msgid "Evidence content is required."
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#. odoo-python
+#: code:addons/l10n_cl_dte_core/models/electronic_artifact.py:0
+msgid "Evidence must be valid base64 content."
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -358,13 +527,40 @@ msgid "Fiscal State"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__folio
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__preparation_state__numbered
 msgid "Folio Reserved"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__from_state
+msgid "From State"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_ill
 msgid "Illapel"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model,name:l10n_cl_dte_core.model_l10n_cl_electronic_artifact
+msgid "Immutable DTE Evidence Artifact"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -375,6 +571,11 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_iqu
 msgid "Iquique"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__is_simulated
+msgid "Is Simulated"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -400,6 +601,20 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_lan
 msgid "Lanco"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -438,6 +653,37 @@ msgid "Melipilla"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__message
+msgid "Message"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__mimetype
+msgid "Mimetype"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "Needs Attention"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__occurred_at
+msgid "Occurred At"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#. odoo-python
+#: code:addons/l10n_cl_dte_core/models/electronic_artifact.py:0
+msgid "Only a DTE manager can add evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_document.py:0
 msgid "Only a DTE manager can change document state."
@@ -453,6 +699,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_document.py:0
 msgid "Only a DTE manager can regenerate signatures."
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#. odoo-python
+#: code:addons/l10n_cl_dte_core/models/electronic_artifact.py:0
+msgid "Only a DTE manager can verify evidence content."
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -478,6 +730,11 @@ msgid "Osorno"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__outcome_unknown
+msgid "Outcome Unknown"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_ova
 msgid "Ovalle"
 msgstr ""
@@ -490,6 +747,11 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_par
 msgid "Parral"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__payload_digest
+msgid "Payload Digest"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -514,13 +776,29 @@ msgid "Preparation Pending"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__preparation_state
+msgid "Preparation State"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__supersedes_id
 msgid "Previous Signature"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__processing
+msgid "Processing"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__producer_version
 msgid "Producer Version"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__sii_environment__production
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_environment__production
+msgid "Production"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -544,8 +822,18 @@ msgid "Punta Arenas"
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__preparation_state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_qui
 msgid "Quillota"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,help:l10n_cl_dte_core.field_res_company__dte_sii_sender_vat
+msgid "RUT authorized by SII to transmit the company's electronic documents."
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -560,9 +848,24 @@ msgid "Regenerate signatures through the document workflow."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields,help:l10n_cl_dte_core.field_res_company__dte_sii_resolution_number
 msgid ""
 "Resolution number authorizing the company to issue electronic tax documents."
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__role
+msgid "Role"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_sii_sender_vat
+msgid "SII Authorized Sender RUT"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -583,6 +886,21 @@ msgstr ""
 #. module: l10n_cl_dte_core
 #: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_sii_resolution_date
 msgid "SII Resolution Date"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_res_company__dte_sii_resolution_number
+msgid "SII Resolution Number"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_artifact__role__sii_response
+msgid "SII Response"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_document_search
+msgid "SII Status"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -659,6 +977,41 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_artifact__sha256
+msgid "Sha256"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__preparation_state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_artifact__role__signed_xml
+msgid "Signed XML"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__sii_environment
+msgid "Sii Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_core.view_electronic_artifact_list
+msgid "Simulated"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_document__source_key
+msgid "Source Key"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_artifact__role__source_snapshot
+msgid "Source Snapshot"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__state_domain
 msgid "State Domain"
 msgstr ""
@@ -678,6 +1031,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_artifact.py:0
 msgid "Stored evidence is not valid base64 content."
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__submitted
+msgid "Submitted"
 msgstr ""
 
 #. module: l10n_cl_dte_core
@@ -743,6 +1101,11 @@ msgid "The source snapshot must be evidence for this electronic document."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields,field_description:l10n_cl_dte_core.field_l10n_cl_electronic_event__to_state
+msgid "To State"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__res_company__dte_sii_regional_office__ur_toc
 msgid "Tocopilla"
 msgstr ""
@@ -760,6 +1123,11 @@ msgid "Transition to %(state)s requires %(role)s evidence."
 msgstr ""
 
 #. module: l10n_cl_dte_core
+#: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_document__fiscal_state__unknown
+msgid "Unknown"
+msgstr ""
+
+#. module: l10n_cl_dte_core
 #: model:ir.model.fields.selection,name:l10n_cl_dte_core.selection__l10n_cl_electronic_artifact__role__unsigned_xml
 msgid "Unsigned XML"
 msgstr ""
@@ -768,6 +1136,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_core/models/electronic_document.py:0
 msgid "Unsupported DTE state: %s"
+msgstr ""
+
+#. module: l10n_cl_dte_core
+#: model:ir.model.fields,help:l10n_cl_dte_core.field_res_company__dte_certification_resolution_date
+msgid ""
+"Use the date published for this company in the SII Certification registry. "
+"It is independent of the Production resolution date."
 msgstr ""
 
 #. module: l10n_cl_dte_core

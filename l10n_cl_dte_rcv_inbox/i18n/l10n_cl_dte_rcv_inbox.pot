@@ -1,12 +1,20 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_rcv_inbox
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
@@ -17,9 +25,19 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__account_id
+msgid "Account"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
 msgid "Add the lines of the draft."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__price_unit
+msgid "Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -40,6 +58,11 @@ msgid "Automatic draft from the signed XML of the received DTE."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
 msgid "Choose the VAT of the line %s."
@@ -52,9 +75,30 @@ msgid "Choose the account of the line %s."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__common_vat
+msgid "Common Use VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
 msgid "Configure a purchase journal that uses documents."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid "Create Draft"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -63,10 +107,44 @@ msgid "Create the Supplier"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_draft_user_id
 msgid ""
 "DTE manager, with the incoming DTE vendor bill role, on whose behalf and "
 "with whose access rights the automatic drafts are created."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__name
+msgid "Description"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__document_id
+msgid "Document"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -105,12 +183,27 @@ msgid "Enter the name of the new supplier."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_match_log__event_type
+msgid "Event Type"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_auto_draft
 msgid ""
 "Every day, prepare a vendor bill draft for each registered RCV purchase "
 "missing in accounting: from the signed XML of its received DTE when the "
 "inbox holds it, otherwise from the RCV amounts. Drafts are never posted and "
 "suppliers are never created."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__exempt
+msgid "Exempt"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__exempt_amount
+msgid "Exempt Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -130,8 +223,56 @@ msgid "Find Received DTEs"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_incoming_dte_bill_wizard
 msgid "Incoming DTE Vendor Bill Preview"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__issuer_name
+msgid "Issuer Name"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__issuer_vat
+msgid "Issuer RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__line_ids
+msgid "Lines"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__net_amount
+msgid "Net Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -190,6 +331,11 @@ msgid "No supplier has the RUT of the document: create it with this name."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__vat_not_recoverable
+msgid "Non-Recoverable VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/models/rcv_document.py:0
 msgid "Only a DTE manager can link received DTEs."
@@ -226,6 +372,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/wizard/rcv_draft_wizard.py:0
+msgid "Prepare Vendor Bill"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/models/rcv_document.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
 msgid "Prepare Vendor Bill Draft"
@@ -237,8 +389,18 @@ msgid "Prepare from the Received DTE"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.incoming_document_view_form_rcv
+msgid "RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__component
 msgid "RCV Component"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_incoming_dte__rcv_document_ids
+msgid "RCV Documents"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -304,6 +466,11 @@ msgid "Select the company of the RCV document."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
 msgid "Several suppliers have the RUT %s; select one."
@@ -317,6 +484,11 @@ msgstr ""
 #. module: l10n_cl_dte_rcv_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
 msgid "Supplier and Journal"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__tax_period
+msgid "Tax Period"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -386,8 +558,18 @@ msgid "The supplier with the RUT %s is archived."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__total_amount
+msgid "Total Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__net
 msgid "Unclassified Net Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__vat_amount
+msgid "VAT Amount"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox
@@ -398,6 +580,16 @@ msgstr ""
 #. module: l10n_cl_dte_rcv_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_search_inbox
 msgid "Without Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__tax_period
+msgid "YYYYMM"
 msgstr ""
 
 #. module: l10n_cl_dte_rcv_inbox

@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -82,6 +79,17 @@ msgid "An expired CAF cannot reserve a folio."
 msgstr "Un CAF vencido no puede reservar un folio."
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__authorization_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_form
+msgid "Authorization"
+msgstr "Autorización"
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_folio_search
+msgid "CAF"
+msgstr "CAF"
+
+#. module: l10n_cl_dte_caf
 #: model:ir.actions.act_window,name:l10n_cl_dte_caf.action_caf_authorization
 #: model:ir.ui.menu,name:l10n_cl_dte_caf.menu_caf_authorizations
 msgid "CAF Authorizations"
@@ -146,15 +154,115 @@ msgid "CAF verification"
 msgstr "Verificación del CAF"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__caf_digest
+msgid "Caf Digest"
+msgstr "Resumen del CAF"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__caf_file
+msgid "Caf File"
+msgstr "Archivo del CAF"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__caf_filename
+msgid "Caf Filename"
+msgstr "Nombre del archivo del CAF"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_environment__certification
+msgid "Certification"
+msgstr "Certificación"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "DTD and entity declarations are not allowed in CAF."
 msgstr "No se admiten declaraciones DTD ni entidades en el CAF."
 
 #. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_folio_search
+msgid "DTE"
+msgstr "DTE"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__date_from
+msgid "Date From"
+msgstr "Fecha desde"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__date_to
+msgid "Date To"
+msgstr "Fecha hasta"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_trust_key__scope__demo
+msgid "Demo"
+msgstr "Demo"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_environment__demo
+msgid "Demo / Simulated"
+msgstr "Demo / Simulado"
+
+#. module: l10n_cl_dte_caf
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_trust_key_search
 msgid "Demo Keys"
 msgstr "Llaves Demo"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__document_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__document_code
+msgid "Document Code"
+msgstr "Código del documento"
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+msgid "Environment"
+msgstr "Entorno"
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__state__exhausted
@@ -167,6 +275,16 @@ msgid "Fingerprint"
 msgstr "Huella digital"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__folio_ids
+msgid "Folio"
+msgstr "Folio"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__folio_end
+msgid "Folio End"
+msgstr "Folio final"
+
+#. module: l10n_cl_dte_caf
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_folio_form
 msgid "Folio Identity"
 msgstr "Identidad del folio"
@@ -177,10 +295,29 @@ msgid "Folio Range and Validity"
 msgstr "Rango y vigencia del folio"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__folio_start
+msgid "Folio Start"
+msgstr "Folio inicial"
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_folio.py:0
 msgid "Folios can only be created by the reservation action."
 msgstr "Los folios solo pueden crearse mediante la acción de reserva."
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_folio_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_trust_key_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__id
+msgid "ID"
+msgstr "ID"
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields,help:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__is_synthetic
@@ -210,6 +347,11 @@ msgid "Issued At"
 msgstr "Emitido el"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__issuer_vat
+msgid "Issuer Vat"
+msgstr "RUT del emisor"
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__key_id
 msgid "Key"
 msgstr "Llave"
@@ -220,6 +362,26 @@ msgid "Key Identity"
 msgstr "Identidad de la llave"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_trust_key.py:0
 msgid "No SII trust key for IDK %(key_id)s covers CAF date %(date)s."
@@ -228,9 +390,19 @@ msgstr ""
 "CAF %(date)s."
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_signature_status__not_checked
+msgid "Not checked"
+msgstr "Sin verificar"
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_signature_status__key_unavailable
 msgid "Not checked: SII trust key unavailable"
 msgstr "Sin verificar: llave de confianza del SII no disponible"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__number
+msgid "Number"
+msgstr "Número"
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_trust_key__scope__official
@@ -290,6 +462,11 @@ msgstr "Solo un CAF validado puede revocarse."
 #: code:addons/l10n_cl_dte_caf/models/caf_folio.py:0
 msgid "Only a validated CAF can reserve folios."
 msgstr "Solo un CAF validado puede reservar folios."
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf.selection__l10n_cl_caf_authorization__sii_environment__production
+msgid "Production"
+msgstr "Producción"
 
 #. module: l10n_cl_dte_caf
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_trust_key_form
@@ -397,10 +574,44 @@ msgid "Signature verified"
 msgstr "Firma verificada"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__sii_environment
+msgid "Sii Environment"
+msgstr "Entorno del SII"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__source_url
+msgid "Source Url"
+msgstr "URL de origen"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_folio_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_caf
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "Synthetic CAF authorizations can only use Demo environment."
 msgstr "Las autorizaciones CAF sintéticas solo pueden usar el entorno Demo."
+
+#. module: l10n_cl_dte_caf
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_trust_key_search
+msgid "Synthetic Demo"
+msgstr "Demo sintético"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__is_synthetic
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__is_synthetic
+msgid "Synthetic Demo Data"
+msgstr "Datos Demo sintéticos"
 
 #. module: l10n_cl_dte_caf
 #. odoo-python
@@ -486,6 +697,12 @@ msgstr "El archivo CAF no es XML bien formado."
 #: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
 msgid "The CAF folio range does not match its DA."
 msgstr "El rango de folios del CAF no coincide con su DA."
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid "The CAF folio range is invalid."
+msgstr "El rango de folios del CAF es inválido."
 
 #. module: l10n_cl_dte_caf
 #. odoo-python
@@ -657,6 +874,11 @@ msgstr "Validar CAF"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf.view_caf_authorization_search
 msgid "Validated"
 msgstr "Validado"
+
+#. module: l10n_cl_dte_caf
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__validated_at
+msgid "Validated At"
+msgstr "Validado el"
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__validated_by

@@ -9,9 +9,75 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__110
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__110
+msgid "110 - Electronic export invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__111
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__111
+msgid "111 - Electronic export debit note"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__112
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__112
+msgid "112 - Electronic export credit note"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__33
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__33
+msgid "33 - Electronic invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__34
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__34
+msgid "34 - Exempt electronic invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__39
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__39
+msgid "39 - Electronic receipt"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__41
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__41
+msgid "41 - Exempt electronic receipt"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__43
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__43
+msgid "43 - Electronic settlement invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__46
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__46
+msgid "46 - Electronic purchase invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__52
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__52
 msgid "52 - Electronic dispatch guide"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__56
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__56
+msgid "56 - Electronic debit note"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__61
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__61
+msgid "61 - Electronic credit note"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -29,6 +95,11 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_needaction
 msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__active
+msgid "Active"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -96,8 +167,35 @@ msgid "Approved By"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_replenishment_rule_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_replenishment_rule_search
+msgid "Archived"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__attempt_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__attempt_id
+msgid "Attempt"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__attempt_count
+msgid "Attempt Count"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Attempts"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__authorization_id
+msgid "Authorization"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -144,6 +242,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__failure_phase__pre_dispatch
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__failure_phase__pre_dispatch
 msgid "Before SII dispatch"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__authorization_id
+msgid "CAF"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -201,6 +304,16 @@ msgid "Caf Existing Production Rules"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__caf_file
+msgid "Caf File"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__caf_filename
+msgid "Caf Filename"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_production_operator_id
 msgid "Caf Production Operator"
 msgstr ""
@@ -221,9 +334,45 @@ msgid "Can Retry"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_evidence__environment__certification
+msgid "Certification"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
 msgid "Choose Certification or Production first."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__completed_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__completed_at
+msgid "Completed At"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -249,6 +398,34 @@ msgid "Could not read the SII registry (%s)."
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_l10n_cl_dte_signing_profile
+msgid "DTE Signing Profile"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__document_code
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "DTE Type"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__execution_user_id
 msgid ""
 "DTE manager whose signing identity the scheduled job uses for automatic "
@@ -261,9 +438,34 @@ msgid "Dispatch Started"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__endpoint
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__endpoint
 msgid "Endpoint"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__environment
+msgid "Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__error_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__error_message
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__error_message
+msgid "Error Message"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -277,6 +479,13 @@ msgid "Evaluation Error"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__evidence_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__evidence_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__execution_user_id
 msgid "Execute As"
 msgstr ""
@@ -284,6 +493,17 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__executed_by
 msgid "Executed By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_replenishment_rule_form
+msgid "Execution"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__failed
+msgid "Failed"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -313,6 +533,11 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__has_message
 msgid "Has Message"
 msgstr ""
@@ -323,6 +548,14 @@ msgid "Http Status"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_icon
 msgid "Icon"
 msgstr ""
@@ -330,6 +563,11 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_icon
 msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__idempotency_key
+msgid "Idempotency Key"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -378,6 +616,22 @@ msgid "Last Scan State"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__sii_registry_checked_at
 msgid "Last successful SII registry check"
 msgstr ""
@@ -410,6 +664,16 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__my_activity_date_deadline
 msgid "My Activity Deadline"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "Needs Attention"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -449,6 +713,21 @@ msgstr ""
 msgid ""
 "No usable signing certificate with its private key is configured for this "
 "SII environment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__note
+msgid "Note"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Notes"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__number
+msgid "Number"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -547,9 +826,22 @@ msgid "Outstanding Request"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__partial
+msgid "Partial"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__pending
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
 msgid "Pending Approval"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__environment__production
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__environment__production
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_evidence__environment__production
+msgid "Production"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -563,6 +855,26 @@ msgid "Ratings"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Reconcile"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__reconciled
+msgid "Reconciled"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__reconciled_at
+msgid "Reconciled At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__reconciled_by
+msgid "Reconciled By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
 msgid "Reconciled with CAF %(caf)s."
@@ -571,6 +883,11 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
 msgid "Recover CAF from SII"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__recovery_error_code
+msgid "Recovery Error Code"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -605,6 +922,13 @@ msgid "Replenishment Rule"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__request_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__request_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__request_id
+msgid "Request"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
 msgid "Request CAF from SII"
 msgstr ""
@@ -617,6 +941,16 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__queued
 msgid "Request Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__requested_quantity
+msgid "Requested Quantity"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -634,6 +968,11 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__response_file
 msgid "Response File"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__response_filename
+msgid "Response Filename"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -660,6 +999,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
 msgid "Review CAF request %(name)s"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__running
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__running
+msgid "Running"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -738,6 +1083,22 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "Status"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_state
 msgid ""
 "Status based on activities\n"
@@ -749,6 +1110,12 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__stopped
 msgid "Stopped After Failure"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__success
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__success
+msgid "Success"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -949,6 +1316,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_caf_request
 #. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_acquisition.py:0
+msgid "This CAF request is already being processed."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
 #: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
 msgid "Threshold and cooldown cannot be negative."
 msgstr ""
@@ -956,6 +1329,13 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_decoration
 msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__uncertain
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__uncertain
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "Uncertain"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request

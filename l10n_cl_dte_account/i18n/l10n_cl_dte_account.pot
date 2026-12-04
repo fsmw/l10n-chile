@@ -42,13 +42,39 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_dte_demo_setup_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #: model:ir.model.fields.selection,name:l10n_cl_dte_account.selection__account_payment_term__l10n_cl_sii_code__1
 msgid "Cash payment"
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #: model:ir.model.fields,help:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__folio
 msgid "Cited document number."
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_account_bank_statement_line__dte_document_type_code
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_account_move__dte_document_type_code
+msgid "Code used by different localizations"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__company_id
+msgid "Company"
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -63,6 +89,28 @@ msgid "Create Synthetic Demo Configuration"
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_account.selection__account_payment_term__l10n_cl_sii_code__2
+msgid "Credit"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_move_form_dte_issuance
+msgid "DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
 msgid "DTE Demo Configuration"
@@ -72,6 +120,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_document_type_code
 #: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_document_type_code
 msgid "DTE Document Type Code"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_document_count
+msgid "DTE Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_l10n_cl_dte_invoice_reference
+msgid "DTE Invoice Reference"
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -93,6 +152,22 @@ msgid "DTE types for synthetic CAFs"
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__date
+msgid "Date"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__document_type_id
+msgid "Document Type"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #: model:ir.model.fields,help:l10n_cl_dte_account.field_account_bank_statement_line__dte_reference_ids
 #: model:ir.model.fields,help:l10n_cl_dte_account.field_account_move__dte_reference_ids
 msgid "Documents cited in the DTE, such as a purchase order or HES."
@@ -105,8 +180,47 @@ msgid "Dte Issuance Available"
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_document_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_document_ids
+msgid "Electronic Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__folio
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__confirm_synthetic_data
 msgid "I understand these are synthetic Demo-only fiscal materials"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_move_form_dte_issuance
+msgid "Issue DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -116,10 +230,21 @@ msgid "Load a current validated CAF for DTE type %(code)s before issuance."
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__move_id
+msgid "Move"
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #. odoo-python
 #: code:addons/l10n_cl_dte_account/models/res_company.py:0
 #: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
 msgid "Only a DTE manager can prepare Demo configuration."
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "Only a DTE user can issue electronic documents."
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -154,6 +279,11 @@ msgstr ""
 #: code:addons/l10n_cl_dte_account/models/res_company.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_dte_demo_setup_wizard_form
 msgid "Prepare Synthetic DTE Demo Configuration"
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__reason
+msgid "Reason"
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -220,6 +350,11 @@ msgstr ""
 msgid ""
 "Select the Chilean DTE types for which Demo CAF authorizations are "
 "generated."
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__sequence
+msgid "Sequence"
 msgstr ""
 
 #. module: l10n_cl_dte_account
@@ -291,6 +426,11 @@ msgstr ""
 msgid ""
 "This document has an issued DTE: its partner, date, type, lines and state "
 "cannot change. Issue a credit or debit note instead."
+msgstr ""
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_l10n_cl_dte_source_registry
+msgid "Typed DTE source registry"
 msgstr ""
 
 #. module: l10n_cl_dte_account

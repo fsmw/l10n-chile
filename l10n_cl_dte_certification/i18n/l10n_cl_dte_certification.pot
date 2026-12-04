@@ -1,12 +1,20 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_certification
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_certification
 #. odoo-python
@@ -305,8 +313,31 @@ msgid "Acceptance Evidence"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_manual_result_wizard__result__accepted
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__state__accepted
+msgid "Accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__accepted_count
+msgid "Accepted Count"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__accepted
 msgid "Accepted by SII"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__active
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__actor_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__actor_id
+msgid "Actor"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -425,6 +456,11 @@ msgid "Applicable"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__state__archived
+msgid "Archived"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__current_stage_code__assigned_set
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__code__assigned_set
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_requirement_template__stage_code__assigned_set
@@ -492,6 +528,11 @@ msgid "Attachment"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__attempt_count
+msgid "Attempt Count"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__attention_number
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__attention_number
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__attention_number
@@ -528,6 +569,16 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__available_document_type_ids
 msgid "Available Document Type"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__state__blocked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__state__blocked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__blocked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__blocked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__state__blocked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__parse_state__blocked
+msgid "Blocked"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -645,6 +696,22 @@ msgid "Caf"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__caf_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__caf_digest
+msgid "Caf Digest"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__caf_file
+msgid "Caf File"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__caf_filename
+msgid "Caf Filename"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__caf_line_ids
 msgid "Caf Line"
 msgstr ""
@@ -706,6 +773,14 @@ msgid "Can Record Existing Sii Result"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_case__note_operation__cancel
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_generation_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_run_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/certification_note_adapter.py:0
 msgid "Cancellation of text-correction note"
@@ -715,6 +790,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/case_generation_service.py:0
 msgid "Cancellation of zero-value text correction (no monetary effect)"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__cancelled
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__cancelled
+msgid "Cancelled"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -902,6 +983,12 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__certificate_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__certificate_id
+msgid "Certificate"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__certificate_file
 msgid "Certificate File (.pfx / .p12)"
 msgstr ""
@@ -924,6 +1011,13 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__signing_certificate_valid
 msgid "Certificate Valid"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__sii_environment__certification
+msgid "Certification"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -978,6 +1072,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__process_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__process_id
 msgid "Certification Process"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__resolution_date
+msgid "Certification Resolution Date"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1185,6 +1284,11 @@ msgid "Check Case Coverage"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model,name:l10n_cl_dte_certification.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__process_mode
 msgid ""
 "Choose SII Assigned Test Set when the SII has already granted Certification "
@@ -1253,14 +1357,63 @@ msgid "Classification"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__document_code
+msgid "Code used by different localizations"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__authorized_document_types
 msgid ""
 "Comma-separated DTE codes shown in the SII issuer registration resolution."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model,name:l10n_cl_dte_certification.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_completion_line__source__company_configuration
 msgid "Company Configuration"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__case_coverage_state__complete
+msgid "Complete"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1289,6 +1442,18 @@ msgstr ""
 msgid ""
 "Complete the receiver name, address, commune and activity within DTE text "
 "limits."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__state__completed
+msgid "Completed"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__completed_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__completed_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__completed_at
+msgid "Completed At"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1426,6 +1591,11 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__correlation_id
+msgid "Correlation"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__evidence_type__counterparty_acknowledgement
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__evidence_type__counterparty_acknowledgement
 msgid "Counterparty Acknowledgement"
@@ -1481,6 +1651,92 @@ msgid "Created By"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_process.py:0
 msgid "Current Certification Stage"
@@ -1513,6 +1769,16 @@ msgid "DTE Prepared"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__date_from
+msgid "Date From"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__date_to
+msgid "Date To"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__decided_at
 msgid "Decided At"
 msgstr ""
@@ -1525,6 +1791,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.constraint,message:l10n_cl_dte_certification.constraint_l10n_cl_dte_certification_case_line_case_line_sequence_uniq
 msgid "Detail sequence must be unique within a case."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__details
+msgid "Details"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1557,6 +1828,13 @@ msgid "Diagnostic Message"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__diagnostics
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__diagnostics
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__diagnostics
+msgid "Diagnostics"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/certification_note_adapter.py:0
 msgid "Dice: %(old)s. Debe decir: %(new)s."
@@ -1584,6 +1862,62 @@ msgid "Dispatching"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__document_id
+msgid "Document"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__document_code
+msgid "Document Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__state__generated
 msgid "Document Generated"
 msgstr ""
@@ -1591,6 +1925,13 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__document_summary
 msgid "Document Summary"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__document_type_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__document_type_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__document_type
+msgid "Document Type"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1620,6 +1961,12 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__state__generated
 msgid "Documents Generated"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__state__draft
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__state__draft
+msgid "Draft"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1746,6 +2093,32 @@ msgid "Envelope Submission Count"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__environment
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__environment
+msgid "Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__event_ids
+msgid "Event"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__event_code
+msgid "Event Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/set_parser.py:0
 msgid "Every case requires one DOCUMENTO line."
@@ -1761,6 +2134,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_run.py:0
 msgid "Every selected case must belong to this SET."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__evidence_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__evidence_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__evidence_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__evidence_ids
+msgid "Evidence"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1807,6 +2188,11 @@ msgid "Exactly one execution must be linked."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__execution_ids
+msgid "Execution"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_run.py:0
 msgid "Execution case snapshots are created by the SET service."
@@ -1832,6 +2218,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_set_form
 msgid "Executions"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__exempt
+msgid "Exempt"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1871,6 +2262,11 @@ msgid "Existing-authorization evidence must be recorded before starting."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__expected_count
+msgid "Expected Count"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__expected_totals
 msgid "Expected Totals"
 msgstr ""
@@ -1899,6 +2295,16 @@ msgid "Export the complete signed envelope before submitting it."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__external_reference
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__external_reference
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__external_reference
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__external_reference
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__external_reference
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__external_reference
+msgid "External Reference"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__external_result
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__external_result
 msgid "External Result"
@@ -1909,6 +2315,31 @@ msgstr ""
 #: code:addons/l10n_cl_dte_certification/models/certification_requirement.py:0
 msgid ""
 "External-result requirements must be satisfied from verified SII evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__control_result__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__generation_state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__preparation_state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__certificate_filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__filename
+msgid "File Name"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__filename
+msgid "Filename"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1930,8 +2361,25 @@ msgid "Fiscal snapshots cannot contain floats."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__folio
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__folio_end
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__folio_end
+msgid "Folio End"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__folio_shortage_message
 msgid "Folio Shortage Message"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__folio_start
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__folio_start
+msgid "Folio Start"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -1953,6 +2401,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__from_interpreter_version
 msgid "From Interpreter Version"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__from_state
+msgid "From State"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2076,14 +2529,67 @@ msgid "I uploaded this exact signed envelope to the SII portal"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_import_wizard__source_encoding__iso-8859-1
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__source_encoding__iso-8859-1
 msgid "ISO-8859-1"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__idempotency_key
+msgid "Idempotency Key"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_case__interpretation_state__identified
 msgid "Identified"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_import_wizard_form
+msgid "Import"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2122,9 +2628,46 @@ msgid "Import the SII result XML from the transmission before reconciling."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__imported_by
+msgid "Imported By"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__origin__operator_imported
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__origin__operator_imported
 msgid "Imported by Operator"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__state__in_progress
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__in_progress
+msgid "In Progress"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model,name:l10n_cl_dte_certification.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__evidence_type__incoming_dte
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__evidence_type__incoming_dte
+msgid "Incoming DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__incoming_document_ids
+msgid "Incoming Document"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_result_line__state__indeterminate
+msgid "Indeterminate"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__indeterminate_count
+msgid "Indeterminate Count"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2386,6 +2929,11 @@ msgid "Is Supplemental"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__issue_date
+msgid "Issue Date"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__issuer_street
 msgid "Issuer Address"
 msgstr ""
@@ -2407,6 +2955,16 @@ msgid "Item Name"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__journal_id
+msgid "Journal"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model,name:l10n_cl_dte_certification.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__last_recovery_at
 msgid "Last Recovery At"
 msgstr ""
@@ -2414,6 +2972,109 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__last_review_date
 msgid "Last Review Date"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_response_code
+msgid "Last SII Response Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_certificate_upload_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_signature_regeneration__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__line_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_wizard__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__line_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__line_ids
+msgid "Line"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2511,8 +3172,32 @@ msgid "Mapping must include every TXT case."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__mimetype
+msgid "Mimetype"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__move_id
+msgid "Move"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__move_digest
 msgid "Move Digest"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__name
+msgid "Name"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2608,14 +3293,41 @@ msgid "Not Applicable"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__not_checked
+msgid "Not Checked"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_process_entry.py:0
 msgid "Not applicable for the selected certification entry mode."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_reconcile_wizard__note
+msgid "Note"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__note_operation
 msgid "Note Operation"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_postulation_wizard__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__notes
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__notes
+msgid "Notes"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__occurred_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__occurred_at
+msgid "Occurred At"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -2874,6 +3586,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_certification
 #. odoo-python
+#: code:addons/l10n_cl_dte_certification/models/electronic_document.py:0
+msgid "Only a verified envelope rejection can be corrected."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_set_caf.py:0
 msgid "Only additional CAFs can be added to a new revision."
 msgstr ""
@@ -3018,6 +3736,17 @@ msgid "Original Assigned Set"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_response_detail
+msgid "Original SII Message"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__evidence_type__other
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__evidence_type__other
+msgid "Other"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__parse_message
 msgid "Parse Message"
 msgstr ""
@@ -3044,13 +3773,48 @@ msgid "Parser Profile"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__parser_version
+msgid "Parser Version"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__partial
+msgid "Partial"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__state__partial
 msgid "Partially Generated"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__partner_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__partner_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__partner_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__partner_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__control_result__passed
 msgid "Passed"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__payload_digest
+msgid "Payload Digest"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__generation_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__preparation_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__case_coverage_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_set__parse_state__pending
+msgid "Pending"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3087,6 +3851,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__preparation_message
 msgid "Preparation Message"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__preparation_state
+msgid "Preparation State"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3204,6 +3973,12 @@ msgid "Process state and identity are assigned by the workflow."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__product_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_requirement.py:0
 msgid "Provide a specific reason for this exclusion."
@@ -3228,13 +4003,29 @@ msgid "PycURL is not installed in the Odoo runtime."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__quantity_text
 msgid "Quantity Text"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__queued
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__queued
 msgid "Queued for SII"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__sender_vat
+msgid "RUT authorized by SII to transmit the company's electronic documents."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3248,6 +4039,12 @@ msgid "Readiness Diagnostics"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__state__ready
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__ready
+msgid "Ready"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_case__readiness__ready
 msgid "Ready to Generate"
 msgstr ""
@@ -3255,6 +4052,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__ready
 msgid "Ready to Report"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_reopen_stage_wizard__reason
+msgid "Reason"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3331,6 +4133,24 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_run_form
 msgid "Reconcile Imported SII Result"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__reconciled
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__reconciled
+msgid "Reconciled"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__reconciled_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__reconciled_at
+msgid "Reconciled At"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__reconciled_by
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__reconciled_by_id
+msgid "Reconciled By"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3423,6 +4243,11 @@ msgid "Recovery Attempt Count"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__recovery_error_code
+msgid "Recovery Error Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__recovery_message
 msgid "Recovery Message"
 msgstr ""
@@ -3430,6 +4255,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__reference_case_identifier
 msgid "Reference Case Identifier"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__reference_code
+msgid "Reference Code"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3509,6 +4339,18 @@ msgid "Reinterpret this SET with parser v2 before generating activities."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__verification_state__rejected
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_manual_result_wizard__result__rejected
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_requirement__state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__rejected_count
+msgid "Rejected Count"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__rejected
 msgid "Rejected by SII"
 msgstr ""
@@ -3532,6 +4374,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model,name:l10n_cl_dte_certification.model_l10n_cl_dte_certification_reopen_stage_wizard
 msgid "Reopen SII DTE Certification Stage"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__repair_count
+msgid "Repair Count"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3561,6 +4408,26 @@ msgid "Reported Totals"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_result_line__state__accepted
+msgid "Reported accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_result_line__state__rejected
+msgid "Reported rejected"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_result_line__state__accepted_with_observations
+msgid "Reported with observations"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__request_id
+msgid "Request"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model,name:l10n_cl_dte_certification.model_l10n_cl_dte_certification_caf_request_wizard
 msgid "Request Certification CAFs"
 msgstr ""
@@ -3568,6 +4435,17 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__requested_at
 msgid "Requested At"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__requested_quantity
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__requested_quantity
+msgid "Requested Quantity"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3627,6 +4505,27 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/synthetic_receiver_activity_service.py:0
 msgid "Resolve the earlier case reference before generating activities."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_response_received_at
+msgid "Response Received At"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_response_warning
+msgid "Response Verification"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__result
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__result_id
+msgid "Result"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__result_import_id
+msgid "Result Import"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3752,6 +4651,11 @@ msgid "Revision"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__role
+msgid "Role"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard__run_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__run_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__run_id
@@ -3771,6 +4675,11 @@ msgstr ""
 #: code:addons/l10n_cl_dte_certification/models/certification_stage.py:0
 #: code:addons/l10n_cl_dte_certification/wizards/certification_stage_submission_wizard.py:0
 msgid "Run and pass the stage preflight before submitting."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__running
+msgid "Running"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3798,6 +4707,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__process_mode__assigned_test_set
 msgid "SII Assigned Test Set"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__sender_vat
+msgid "SII Authorized Sender RUT"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3919,8 +4833,21 @@ msgid "SII Maximum"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model,name:l10n_cl_dte_certification.model_l10n_cl_sii_envelope_submission
+msgid "SII Multi-DTE Envelope Submission"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__outcome_unknown
 msgid "SII Outcome Unknown"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__origin__sii_portal
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__origin__sii_portal
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_manual_result_wizard__source__sii_portal
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__submission_channel__sii_portal
+msgid "SII Portal"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -3954,6 +4881,16 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_authorization_wizard__external_reference
 msgid "SII Reference"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__resolution_number
+msgid "SII Resolution Number"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_response_notice
+msgid "SII Response Summary"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4002,6 +4939,13 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__reportability_diagnostics
 msgid "SII Validation Results"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence__origin__sii_webservice
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_evidence_wizard__origin__sii_webservice
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__submission_channel__sii_webservice
+msgid "SII Web Service"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4257,6 +5201,22 @@ msgid "Sending to SII"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_interpretation_event__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_requirement_template__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__sequence
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_import_wizard__set_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__set_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard__set_id
@@ -4279,6 +5239,11 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__severity
 msgid "Severity"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__sha256
+msgid "Sha256"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4343,8 +5308,18 @@ msgid "Signing Profile Active"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__sii_detail
+msgid "Sii Detail"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__sii_envelope_submission_ids
 msgid "Sii Envelope Submission"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__sii_environment
+msgid "Sii Environment"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4363,6 +5338,16 @@ msgid "Sii Reported Rejection"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__sii_state
+msgid "Sii State"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__sii_state_code
+msgid "Sii State Code"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__sii_status
 msgid "Sii Status"
 msgstr ""
@@ -4375,8 +5360,34 @@ msgid "Simulation Set"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__snapshot
+msgid "Snapshot"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__snapshot_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__snapshot_digest
+msgid "Snapshot Digest"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__source
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_manual_result_wizard__source
+msgid "Source"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__source_byte_count
 msgid "Source Byte Count"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__source_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__source_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__source_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__source_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__source_digest
+msgid "Source Digest"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4396,6 +5407,18 @@ msgid "Source End Line"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__source_file
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__source_file
+msgid "Source File"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard__source_filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__source_filename
+msgid "Source Filename"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__source_line
 msgid "Source Line"
 msgstr ""
@@ -4408,6 +5431,13 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case__source_start_line
 msgid "Source Start Line"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__source_url
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence_wizard__source_url
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__source_url
+msgid "Source Url"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4463,8 +5493,35 @@ msgid "Start the certification process first."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__started_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__started_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__started_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_line__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_requirement__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_line__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result_line__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set_caf__caf_state
+msgid "State"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_certification.view_certification_set_form
 msgid "Structural analysis"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__submission_id
+msgid "Submission"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4481,6 +5538,18 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__submitted
+msgid "Submitted"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__submitted_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_stage_submission_wizard__submitted_at
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_submission_wizard__submitted_at
+msgid "Submitted At"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_stage__submitted_payload_digest
 msgid "Submitted Payload Digest"
 msgstr ""
@@ -4488,6 +5557,12 @@ msgstr ""
 #. module: l10n_cl_dte_certification
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run__reportability_state__submitted
 msgid "Submitted to SII"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__success
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__success
+msgid "Success"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -4602,6 +5677,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_set_caf.py:0
 msgid "The CAF document type must be supported by a case in the set."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#. odoo-python
+#: code:addons/l10n_cl_dte_certification/wizards/certification_caf_import_wizard.py:0
+msgid "The CAF folio range is invalid."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -5514,6 +6595,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_certification
 #. odoo-python
+#: code:addons/l10n_cl_dte_certification/services/certification_caf_service.py:0
+msgid "This CAF request is already being processed."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_set.py:0
 msgid ""
 "This SET contains older interpretations. Use the explicit reinterpretation "
@@ -5669,6 +6756,16 @@ msgid "To Interpreter Version"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__to_state
+msgid "To State"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run__sii_track_id
+msgid "TrackID"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/services/case_generation_snapshot.py:0
 msgid "Type-56 cancellation case %(case)s has inconsistent reference data."
@@ -5728,13 +6825,31 @@ msgid "UTF-8"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request__state__uncertain
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_caf_request_line__state__uncertain
+msgid "Uncertain"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__unit_of_measure
 msgid "Unit Of Measure"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__unit_price
+msgid "Unit Price"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_case_line__unit_price_text
 msgid "Unit Price Text"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_case__interpretation_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__generation_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_run_line__state__unsupported
+msgid "Unsupported"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -5800,11 +6915,23 @@ msgid "Use requirement actions to change checklist status."
 msgstr ""
 
 #. module: l10n_cl_dte_certification
+#: model:ir.model.fields,help:l10n_cl_dte_certification.field_l10n_cl_dte_certification_set__resolution_date
+msgid ""
+"Use the date published for this company in the SII Certification registry. "
+"It is independent of the Production resolution date."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
 #. odoo-python
 #: code:addons/l10n_cl_dte_certification/models/certification_run.py:0
 #: code:addons/l10n_cl_dte_certification/models/certification_run_submission.py:0
 #: code:addons/l10n_cl_dte_certification/services/case_generation_service.py:0
 msgid "Use the execution company as the active company."
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_process_event__user_id
+msgid "User"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -5826,6 +6953,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_activity_wizard__verification_reference
 #: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_receiver_confirmation_wizard__verification_reference
 msgid "Verification Reference"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_evidence__verification_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_run_result__verification_state
+msgid "Verification State"
 msgstr ""
 
 #. module: l10n_cl_dte_certification
@@ -5853,6 +6986,14 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process__state__waiting_sii
 #: model:ir.model.fields.selection,name:l10n_cl_dte_certification.selection__l10n_cl_dte_certification_process_stage__state__waiting_sii
 msgid "Waiting for SII"
+msgstr ""
+
+#. module: l10n_cl_dte_certification
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_caf_request_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_completion_line__wizard_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_generation_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_certification.field_l10n_cl_dte_certification_import_wizard_section__wizard_id
+msgid "Wizard"
 msgstr ""
 
 #. module: l10n_cl_dte_certification

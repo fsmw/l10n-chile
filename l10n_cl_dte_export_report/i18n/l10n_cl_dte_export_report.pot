@@ -21,8 +21,18 @@ msgid "<strong>Datos de exportación</strong>"
 msgstr ""
 
 #. module: l10n_cl_dte_export_report
+#: model:ir.model,name:l10n_cl_dte_export_report.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
 msgid "Moneda"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "N°"
 msgstr ""
 
 #. module: l10n_cl_dte_export_report

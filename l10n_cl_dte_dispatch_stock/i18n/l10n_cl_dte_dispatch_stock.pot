@@ -9,6 +9,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model,name:l10n_cl_dte_dispatch_stock.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_stock
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_stock.view_picking_form_dte_dispatch
 msgid "Create Dispatch Guide"
 msgstr ""
@@ -17,6 +22,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_stock.field_l10n_cl_dte_dispatch__picking_id
 #: model:ir.model.fields.selection,name:l10n_cl_dte_dispatch_stock.selection__l10n_cl_dte_dispatch__source_kind__stock_picking
 msgid "Delivery"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_stock.view_picking_form_dte_dispatch
+msgid "Dispatch Guide"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_stock.field_stock_picking__dte_dispatch_ids
+msgid "Dispatch Guides"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_stock

@@ -24,14 +24,46 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_bank_statement_line__dte_delivery_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_move__dte_delivery_state
+msgid "DTE Delivery"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
 #: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_partner__l10n_cl_dte_email
 #: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_users__l10n_cl_dte_email
 msgid "DTE Exchange Email"
 msgstr ""
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_l10n_cl_electronic_submission
+msgid "DTE SII Submission"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
 #: model:mail.template,name:l10n_cl_dte_delivery.mail_template_dte_delivery
 msgid "DTE: Customer Delivery"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_bank_statement_line__dte_delivery_message
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_move__dte_delivery_message
+msgid "Dte Delivery Message"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_cl_dte_delivery
@@ -43,14 +75,36 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__not_sent
+msgid "Not Sent"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
 #. odoo-python
 #: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
 msgid "Only a DTE accepted by SII can be delivered."
 msgstr ""
 
 #. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Only a DTE user can deliver electronic documents."
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Queued for %(email)s"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_delivery.view_move_form_dte_delivery
 msgid "Send DTE to Customer"
+msgstr ""
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__sent
+msgid "Sent"
 msgstr ""
 
 #. module: l10n_cl_dte_delivery

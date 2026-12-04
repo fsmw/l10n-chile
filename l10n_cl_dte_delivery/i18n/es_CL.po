@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -37,15 +34,47 @@ msgstr ""
 "        "
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_bank_statement_line__dte_delivery_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_move__dte_delivery_state
+msgid "DTE Delivery"
+msgstr "Entrega de DTE"
+
+#. module: l10n_cl_dte_delivery
 #: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_partner__l10n_cl_dte_email
 #: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_users__l10n_cl_dte_email
 msgid "DTE Exchange Email"
 msgstr "Correo de intercambio de DTE"
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_l10n_cl_electronic_submission
+msgid "DTE SII Submission"
+msgstr "Envío de DTE al SII"
+
+#. module: l10n_cl_dte_delivery
 #: model:mail.template,name:l10n_cl_dte_delivery.mail_template_dte_delivery
 msgid "DTE: Customer Delivery"
 msgstr "DTE: entrega al cliente"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_bank_statement_line__dte_delivery_message
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_account_move__dte_delivery_message
+msgid "Dte Delivery Message"
+msgstr "Mensaje de entrega de DTE"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__failed
+msgid "Failed"
+msgstr "Fallida"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model,name:l10n_cl_dte_delivery.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
 
 #. module: l10n_cl_dte_delivery
 #: model:ir.model.fields,help:l10n_cl_dte_delivery.field_res_partner__l10n_cl_dte_email
@@ -58,15 +87,37 @@ msgstr ""
 " electrónicos. Se usa el correo del socio cuando está vacío."
 
 #. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__not_sent
+msgid "Not Sent"
+msgstr "No enviado"
+
+#. module: l10n_cl_dte_delivery
 #. odoo-python
 #: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
 msgid "Only a DTE accepted by SII can be delivered."
 msgstr "Solo un DTE aceptado por el SII puede entregarse."
 
 #. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Only a DTE user can deliver electronic documents."
+msgstr "Solo un usuario de DTE puede entregar documentos electrónicos."
+
+#. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Queued for %(email)s"
+msgstr "En cola para %(email)s"
+
+#. module: l10n_cl_dte_delivery
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_delivery.view_move_form_dte_delivery
 msgid "Send DTE to Customer"
 msgstr "Enviar DTE al cliente"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields.selection,name:l10n_cl_dte_delivery.selection__account_move__dte_delivery_state__sent
+msgid "Sent"
+msgstr "Enviado"
 
 #. module: l10n_cl_dte_delivery
 #. odoo-python

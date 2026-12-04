@@ -39,6 +39,16 @@ msgid "- VAT:"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model:ir.model,name:l10n_cl_dte_dispatch_report.model_l10n_cl_dte_report_sample
+msgid "Chilean DTE Print Sample"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
 #: model:ir.model,name:l10n_cl_dte_dispatch_report.model_report_l10n_cl_dte_dispatch_report_dispatch_guide
 msgid "DTE 52 dispatch guide"
 msgstr ""
@@ -46,6 +56,11 @@ msgstr ""
 #. module: l10n_cl_dte_dispatch_report
 #: model:ir.model,name:l10n_cl_dte_dispatch_report.model_report_l10n_cl_dte_dispatch_report_dispatch_print
 msgid "DTE 52 dispatch guide print"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model:ir.actions.report,name:l10n_cl_dte_dispatch_report.action_dispatch_guide
+msgid "Dispatch Guide"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
@@ -76,6 +91,17 @@ msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
+msgid "N°"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_report/report/dispatch_print.py:0
+msgid "One or more print samples no longer exist."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "PDF417"
 msgstr ""
 
@@ -87,6 +113,16 @@ msgstr ""
 #. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "Price"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
+msgid "Quantity"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
+msgid "RUT"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report

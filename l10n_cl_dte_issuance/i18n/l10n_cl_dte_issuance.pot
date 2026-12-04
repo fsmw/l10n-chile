@@ -29,6 +29,12 @@ msgstr ""
 #. module: l10n_cl_dte_issuance
 #. odoo-python
 #: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "Only a DTE user can issue electronic documents."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
 msgid "Only a signed DTE can be queued for submission."
 msgstr ""
 
@@ -74,4 +80,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
 msgid "Two source models cannot share one electronic document relation."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#: model:ir.model,name:l10n_cl_dte_issuance.model_l10n_cl_dte_source_registry
+msgid "Typed DTE source registry"
 msgstr ""

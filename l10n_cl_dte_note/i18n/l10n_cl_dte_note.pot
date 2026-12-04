@@ -279,9 +279,26 @@ msgid "Cancel document"
 msgstr ""
 
 #. module: l10n_cl_dte_note
+#: model:ir.model,name:l10n_cl_dte_note.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
 msgid "Choose a valid DTE note operation."
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_debit_note__dte_note_operation__amount
+#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_move__dte_note_operation__amount
+#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_move_reversal__dte_note_operation__amount
+msgid "Correct amounts"
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_move__dte_note_operation__text
+msgid "Correct text"
 msgstr ""
 
 #. module: l10n_cl_dte_note
@@ -372,6 +389,12 @@ msgid "Debit cancellation amounts must match the referenced credit note."
 msgstr ""
 
 #. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "Discount"
+msgstr ""
+
+#. module: l10n_cl_dte_note
 #: model:ir.model.fields,field_description:l10n_cl_dte_note.field_account_debit_note__dte_note_enabled
 #: model:ir.model.fields,field_description:l10n_cl_dte_note.field_account_move_reversal__dte_note_enabled
 msgid "Dte Note Enabled"
@@ -458,6 +481,16 @@ msgstr ""
 msgid ""
 "Issue this published note to create its folio, signed XML, durable Demo "
 "submission and retained evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#: model:ir.model,name:l10n_cl_dte_note.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#: model:ir.model,name:l10n_cl_dte_note.model_account_move_line
+msgid "Journal Item"
 msgstr ""
 
 #. module: l10n_cl_dte_note
@@ -945,6 +978,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "The returned quantity exceeds the remaining original quantity."
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
 msgid "The reversed accounting details do not match the DTE snapshot."
 msgstr ""
@@ -996,6 +1035,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
 msgid "additional tax"
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "discount"
 msgstr ""
 
 #. module: l10n_cl_dte_note

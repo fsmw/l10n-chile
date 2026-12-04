@@ -19,6 +19,16 @@ msgid "32 - Exempt invoice"
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__33
+msgid "33 - Electronic invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__34
+msgid "34 - Exempt electronic invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
 #: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__35
 msgid "35 - Receipt"
 msgstr ""
@@ -29,8 +39,28 @@ msgid "38 - Exempt receipt"
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__39
+msgid "39 - Electronic receipt"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__41
+msgid "41 - Exempt electronic receipt"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__46
+msgid "46 - Electronic purchase invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
 #: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__55
 msgid "55 - Debit note"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__56
+msgid "56 - Electronic debit note"
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
@@ -48,6 +78,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
 msgid "A DTE 43 needs between one and 60 detail lines."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "A DTE supports at most 40 references."
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
@@ -112,6 +148,25 @@ msgstr ""
 #. module: l10n_cl_dte_liquidation
 #. odoo-python
 #: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"Complete the required fiscal data before issuing the DTE:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model,name:l10n_cl_dte_liquidation.model_l10n_cl_electronic_submission
+msgid "DTE SII Submission"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "DTE type %(code)s is not supported by this issuance flow."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
 msgid "Each commission or other charge needs a description."
 msgstr ""
 
@@ -119,6 +174,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
 msgid "Each settled operation needs its settled document type."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model,name:l10n_cl_dte_liquidation.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model,name:l10n_cl_dte_liquidation.model_account_move_line
+msgid "Journal Item"
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
@@ -206,7 +271,25 @@ msgstr ""
 #. module: l10n_cl_dte_liquidation
 #. odoo-python
 #: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The TED is missing DD, CAF, or FRMT."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
 msgid "The XML must be a SII settlement invoice DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "The invoice must have an issue date."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "The issuing company must be registered in Chile."
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation
@@ -215,6 +298,12 @@ msgstr ""
 msgid ""
 "The posted commission VAT differs from 19% of each commission line; round "
 "taxes per line."
+msgstr ""
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "The selected DTE type does not match the accounting document."
 msgstr ""
 
 #. module: l10n_cl_dte_liquidation

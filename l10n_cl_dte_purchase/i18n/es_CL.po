@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -72,11 +69,38 @@ msgstr "Una línea de factura admite una retención de IVA."
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
 msgid ""
+"Complete the required fiscal data before issuing the DTE:\n"
+"%s"
+msgstr ""
+"Complete los datos tributarios obligatorios antes de emitir el DTE:\n"
+"%s"
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "DTE type %(code)s is not supported by this issuance flow."
+msgstr "El tipo de DTE %(code)s no está admitido por este flujo de emisión."
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
 "Each taxable line of a purchase invoice must carry the total VAT retention "
 "(SII code 15 at 19%) or one supported partial VAT retention."
 msgstr ""
 "Cada línea afecta de una factura de compra debe llevar la retención total de"
 " IVA (código SII 15 al 19%) o una retención parcial de IVA admitida."
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Invoice lines do not reconcile to the posted untaxed amount."
+msgstr "Las líneas de la factura no cuadran con el monto neto registrado."
+
+#. module: l10n_cl_dte_purchase
+#: model:ir.model,name:l10n_cl_dte_purchase.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
 
 #. module: l10n_cl_dte_purchase
 #. odoo-python
@@ -142,6 +166,18 @@ msgstr ""
 #. module: l10n_cl_dte_purchase
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The invoice must have an issue date."
+msgstr "La factura debe tener fecha de emisión."
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The issuing company must be registered in Chile."
+msgstr "La compañía emisora debe estar registrada en Chile."
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
 msgid "The posted VAT retentions do not match the invoice lines."
 msgstr ""
 "Las retenciones de IVA registradas no coinciden con las líneas de la "
@@ -167,6 +203,12 @@ msgid ""
 msgstr ""
 "El IVA retenido del código SII %(code)s no coincide con su tasa de "
 "%(rate)s%%."
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The selected DTE type does not match the accounting document."
+msgstr "El tipo de DTE seleccionado no coincide con el documento contable."
 
 #. module: l10n_cl_dte_purchase
 #. odoo-python

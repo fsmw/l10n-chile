@@ -30,6 +30,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "A DTE supports at most 40 references."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "A DTE supports at most 60 detail lines."
@@ -81,6 +87,18 @@ msgstr ""
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter a valid Chilean RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter a valid SII activity code."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 msgid "Company: enter the DTE origin address."
 msgstr ""
 
@@ -93,7 +111,21 @@ msgstr ""
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter the SII economic activity."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 msgid "Company: enter the legal name."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"Complete the required fiscal data before issuing the DTE:\n"
+"%s"
 msgstr ""
 
 #. module: l10n_cl_dte_xml
@@ -147,6 +179,12 @@ msgstr ""
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "DTE type %(code)s is not supported by this issuance flow."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 msgid "DTE type %(code)s must contain only exempt lines."
 msgstr ""
 
@@ -156,6 +194,12 @@ msgstr ""
 msgid ""
 "DTE types 33 and 34 require an identified recipient; use the applicable "
 "boleta type for an anonymous final consumer."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Discount"
 msgstr ""
 
 #. module: l10n_cl_dte_xml
@@ -174,6 +218,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 msgid "Invoice line descriptions cannot exceed 1000 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Invoice lines do not reconcile to the posted untaxed amount."
 msgstr ""
 
 #. module: l10n_cl_dte_xml
@@ -317,6 +367,12 @@ msgstr ""
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The TED is missing DD, CAF, or FRMT."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "The XML root element must be a SII DTE."
 msgstr ""
 
@@ -324,6 +380,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
 msgid "The company RUT no longer matches the selected CAF issuer."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+#: code:addons/l10n_cl_dte_xml/services/ted_composer.py:0
+msgid "The folio is outside the CAF range."
 msgstr ""
 
 #. module: l10n_cl_dte_xml
@@ -340,8 +403,32 @@ msgstr ""
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The invoice must have an issue date."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The invoice needs at least one product line."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "The invoice snapshot must be a mapping."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The issuing company must be registered in Chile."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The selected DTE type does not match the accounting document."
 msgstr ""
 
 #. module: l10n_cl_dte_xml
@@ -354,6 +441,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "The serialized DTE TED placeholder is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/ted_composer.py:0
+msgid "The snapshot and CAF companies do not match."
 msgstr ""
 
 #. module: l10n_cl_dte_xml

@@ -1,12 +1,20 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_receiver_responses
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_receiver_responses
 #: model:mail.template,body_html:l10n_cl_dte_receiver_responses.mail_template_exchange_response
@@ -22,6 +30,16 @@ msgid ""
 "    </p>\n"
 "            </div>\n"
 "        "
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange_wizard__result_state__0
+msgid "Accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange_wizard__result_state__1
+msgid "Accepted with Objections"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -44,6 +62,16 @@ msgid "Automatic After SII Registry"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.exchange_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__environment__certification
+msgid "Certification"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #. odoo-python
 #: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
 msgid "Choose a commercial result or a receipt of goods."
@@ -62,6 +90,31 @@ msgid "Commercial Result (ResultadoDTE)"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #. odoo-python
 #: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
 msgid "DTE type %(code)s has no exchange response format."
@@ -77,6 +130,28 @@ msgstr ""
 msgid ""
 "Default place (Recinto) declared in Law 19.983 receipts. The company address"
 " is used when it is empty."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__environment__demo
+msgid "Demo"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid "Details"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__document_code
+msgid "Document Code"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -132,6 +207,11 @@ msgstr ""
 #. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__kind__reception
 msgid "Envelope Reception (RecepcionEnvio)"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__environment
+msgid "Environment"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -203,6 +283,12 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__state__failed
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__send_error
 msgid "Failure Reason"
 msgstr ""
@@ -215,6 +301,16 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__filename
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__folio
+msgid "Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__gloss
 msgid "Gloss"
 msgstr ""
@@ -222,6 +318,18 @@ msgstr ""
 #. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_res_company__l10n_cl_dte_exchange_site
 msgid "Goods Receipt Place"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__id
+msgid "ID"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -245,6 +353,39 @@ msgid "Incoming DTE Import Evidence"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte_response
+msgid "Incoming DTE Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__document_ids
+msgid "Incoming DTEs"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__incoming_document_id
+msgid "Incoming Document"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__issue_date
+msgid "Issue Date"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__issuer_vat
+msgid "Issuer RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__kind
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__kind
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__kind
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_search
+msgid "Kind"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__mail_id
 msgid "Last Email"
 msgstr ""
@@ -252,6 +393,40 @@ msgstr ""
 #. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__last_sent_at
 msgid "Last Sent At"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__trigger__manual
+msgid "Manual"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__name
+msgid "Name"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_search
+msgid "Not Sent"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -277,6 +452,21 @@ msgstr ""
 #. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__site
 msgid "Place (Recinto) where the goods or services were received."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__environment__production
+msgid "Production"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__state__queued
+msgid "Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__gloss
+msgid "Reason"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -316,8 +506,18 @@ msgid "Registry Response"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange_wizard__result_state__2
+msgid "Rejected"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
 msgid "Resend"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__responder_vat
+msgid "Responder RUT"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -344,6 +544,11 @@ msgid "Select the incoming DTEs to answer."
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid "Send"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__send_count
 msgid "Send Count"
 msgstr ""
@@ -357,6 +562,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
 msgid "Send the response before resending it."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__state__sent
+msgid "Sent"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -378,8 +588,24 @@ msgid "Set the supplier's DTE exchange email before sending the response."
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.exchange_wizard_view_form
+msgid "Sign"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__state__signed
+msgid "Signed"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__signed_at
 msgid "Signed At"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__signed_xml
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid "Signed XML"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -399,6 +625,12 @@ msgid ""
 "Since Law 20.956 the legal acceptance or claim of a DTE is the SII registry "
 "action. This signed XML is the commercial exchange response emailed to the "
 "supplier."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__exchange_state
+msgid "State"
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
@@ -508,8 +740,19 @@ msgid "This response was already emailed. Use Resend to send it again."
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__total_amount
+msgid "Total Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
 #: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__trigger
 msgid "Trigger"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "Use a RespuestaDTE or EnvioRecibos root."
 msgstr ""
 
 #. module: l10n_cl_dte_receiver_responses

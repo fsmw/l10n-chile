@@ -1,17 +1,39 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_issued_events
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:52+0000\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_cl_dte_issued_events
 #. odoo-python
 #: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
 msgid "A receiver response cannot exceed 2000 DTEs."
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__accepted
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__accepted
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__accepted
+msgid "Accepted"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__accepted_objections
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__accepted_objections
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__accepted_objections
+msgid "Accepted with Objections"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -26,10 +48,27 @@ msgid "Answer of the receiver to the latest issued DTE of this invoice."
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__assigned
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__assigned
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__assigned
+msgid "Assigned"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__pending
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__pending
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__pending
 msgid "Awaiting Receiver"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__byte_count
+msgid "Byte Count"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__channel
+msgid "Channel"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -38,8 +77,24 @@ msgid "Check Receiver Response"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_deadline
 msgid "Claim Deadline"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__company_id
+msgid "Company"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__content
+msgid "Content"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -47,6 +102,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__claimed_content
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__claimed_content
 msgid "Content Claimed"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__create_date
+msgid "Created on"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -61,8 +128,35 @@ msgid "DTE: Check Receiver Responses in the SII Registry"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__description
+msgid "Description"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__diagnostics
+msgid "Diagnostics"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__document_ids
+msgid "Document"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_deadline
 msgid "Eight calendar days after SII reception."
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__channel__email
+msgid "Email"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -77,6 +171,21 @@ msgid "EnvioRecibos (Goods Receipt)"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__event_ids
+msgid "Event"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_code
+msgid "Event Code"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_date
+msgid "Event Date"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_date_key
 msgid "Event Date (as Received)"
 msgstr ""
@@ -84,6 +193,11 @@ msgstr ""
 #. module: l10n_cl_dte_issued_events
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_form
 msgid "Events"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__name
+msgid "File Name"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -96,6 +210,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__goods_received
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__goods_received
 msgid "Goods Received"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__id
+msgid "ID"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -114,6 +234,17 @@ msgid "Issued DTEs"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__kind
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_search
+msgid "Kind"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_check_message
 msgid "Last Registry Answer"
 msgstr ""
@@ -124,8 +255,25 @@ msgid "Last Registry Check"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__match_state
 msgid "Match State"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__match_state__matched
+msgid "Matched"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -193,6 +341,11 @@ msgstr ""
 #. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__match_state__partial
 msgid "Partially Matched"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_list
+msgid "Received"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -295,6 +448,11 @@ msgid "Rejected by Email"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__responder_vat
+msgid "Responder RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__kind__respuesta_dte
 msgid "RespuestaDTE"
 msgstr ""
@@ -310,8 +468,18 @@ msgid "SII Registry"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__sha256
+msgid "Sha256"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__signed_at
 msgid "Signature Timestamp"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__source
+msgid "Source"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
@@ -413,6 +581,12 @@ msgstr ""
 #. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__channel__upload
 msgid "Upload"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "Use a RespuestaDTE or EnvioRecibos root."
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events

@@ -2,9 +2,6 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"PO-Revision-Date: 2026-12-04 09:00+0000\n"
-"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
-"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,14 +20,54 @@ msgid "ACD - Accept the document content"
 msgstr "ACD - Aceptar el contenido del documento"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__accepted
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__response_code
 msgid "Action registered in the SII registry of received DTEs."
 msgstr "Acción registrada en el registro del SII de DTE recibidos."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__actor_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__actor_id
+msgid "Actor"
+msgstr "Actor"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__attempt_ids
+msgid "Attempt"
+msgstr "Intento"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
+msgid "Audit Events"
+msgstr "Eventos de auditoría"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__result__blocked
 msgid "Blocked by File Errors"
 msgstr "Bloqueado por errores de archivo"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_response_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__sii_environment__certification
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__environment__certification
+msgid "Certification"
+msgstr "Certificación"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__channel
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__channel
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__channel
+msgid "Channel"
+msgstr "Canal"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_intake
@@ -44,9 +81,25 @@ msgid "Choose ACD, RCD, ERM, RFP or RFT."
 msgstr "Elija ACD, RCD, ERM, RFP o RFT."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_search
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_company_id
 msgid "Company that receives the DTEs sent to this mailbox."
 msgstr "Compañía que recibe los DTE enviados a este buzón."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_attempt__state__completed
+msgid "Completed"
+msgstr "Completado"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -61,10 +114,39 @@ msgid "Contract Reference"
 msgstr "Referencia de contrato"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__correlation_id
+msgid "Correlation"
+msgstr "Correlación"
+
+#. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/fetchmail_server.py:0
 msgid "Could not read DTE messages from %(server)s: %(error)s"
 msgstr "No se pudieron leer los mensajes de DTE desde %(server)s: %(error)s"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_user_id
@@ -96,6 +178,48 @@ msgid "DTE manager recorded as the importer of the received DTEs."
 msgstr "Administrador de DTE registrado como importador de los DTE recibidos."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__sii_environment__demo
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__environment__demo
+msgid "Demo"
+msgstr "Demo"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__diagnostics
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__diagnostics
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__diagnostics
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__diagnostics
+msgid "Diagnostics"
+msgstr "Diagnósticos"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__document_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__document_code
+msgid "Document Code"
+msgstr "Código del documento"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__document_count
+msgid "Document Count"
+msgstr "Cantidad de documentos"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__result__duplicate
 msgid "Duplicate"
 msgstr "Duplicado"
@@ -111,6 +235,13 @@ msgid "ERM - Acknowledge receipt of goods or services"
 msgstr "ERM - Acusar recibo de bienes o servicios"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__email
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__channel__email
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__email
+msgid "Email"
+msgstr "Correo"
+
+#. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_response_wizard_view_form
 msgid ""
 "Enter response values from the current official contract. Preparing this "
@@ -120,9 +251,34 @@ msgstr ""
 " registro no lo envía al SII."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__environment
+msgid "Environment"
+msgstr "Entorno"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__error
 msgid "Error"
 msgstr "Error"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__event_ids
+msgid "Event"
+msgstr "Evento"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__event_code
+msgid "Event Code"
+msgstr "Código del evento"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__external_reference
+msgid "External Reference"
+msgstr "Referencia externa"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_attempt__state__failed
+msgid "Failed"
+msgstr "Fallida"
 
 #. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
@@ -130,9 +286,54 @@ msgid "File Diagnostics"
 msgstr "Diagnósticos de archivo"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__filename
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__finished_at
+msgid "Finished At"
+msgstr "Finalizado el"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__folio
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__folio
+msgid "Folio"
+msgstr "Folio"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__from_state
+msgid "From State"
+msgstr "Estado inicial"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_last_uid
 msgid "IMAP UID of the last message read for DTE intake."
 msgstr "UID IMAP del último mensaje leído para la recepción de DTE."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__idempotency_key
+msgid "Idempotency Key"
+msgstr "Clave de idempotencia"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__contract_reference
@@ -146,6 +347,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__xml_validation_state__parsed
 msgid "Identity Parsed"
 msgstr "Identidad analizada"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__import_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_wizard_view_form
+msgid "Import"
+msgstr "Importar"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.ui.menu,name:l10n_cl_dte_inbox.menu_incoming_import_history
@@ -196,6 +403,11 @@ msgid "Imported"
 msgstr "Importado"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__imported_at
+msgid "Imported At"
+msgstr "Importado el"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__imported_count
 msgid "Imported Count"
 msgstr "Cantidad importada"
@@ -211,6 +423,17 @@ msgid "In Demo mode the response is simulated and not sent to SII."
 msgstr "En modo Demo la respuesta se simula y no se envía al SII."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model,name:l10n_cl_dte_inbox.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr "Documento tributario electrónico chileno recibido"
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
+msgid "Incoming DTE"
+msgstr "DTE recibido"
+
+#. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Incoming DTE %(code)s / %(folio)s"
@@ -222,9 +445,21 @@ msgid "Incoming DTE Audit Event"
 msgstr "Evento de auditoría de DTE recibido"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model,name:l10n_cl_dte_inbox.model_l10n_cl_incoming_dte_import
+msgid "Incoming DTE Import Evidence"
+msgstr "Evidencia de importación de DTE recibidos"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model,name:l10n_cl_dte_inbox.model_l10n_cl_incoming_dte_import_line
 msgid "Incoming DTE Import Result"
 msgstr "Resultado de importación de DTE recibido"
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import_wizard.py:0
+#: model:ir.model,name:l10n_cl_dte_inbox.model_l10n_cl_incoming_dte_response
+msgid "Incoming DTE Response"
+msgstr "Respuesta de DTE recibido"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model,name:l10n_cl_dte_inbox.model_l10n_cl_incoming_dte_response_attempt
@@ -295,10 +530,29 @@ msgstr ""
 "Las respuestas de DTE recibido se crean a partir de un documento revisado."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.actions.act_window,name:l10n_cl_dte_inbox.incoming_document_action
+#: model:ir.ui.menu,name:l10n_cl_dte_inbox.menu_incoming_dte
+msgid "Incoming DTEs"
+msgstr "DTE recibidos"
+
+#. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Incoming DTEs are registered through the XML import action."
 msgstr "Los DTE recibidos se registran mediante la acción de importación XML."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__incoming_document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__incoming_document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__incoming_document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__incoming_document_id
+msgid "Incoming Document"
+msgstr "Documento recibido"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model,name:l10n_cl_dte_inbox.model_fetchmail_server
+msgid "Incoming Mail Server"
+msgstr "Servidor de correo entrante"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -362,9 +616,49 @@ msgid "Invalid Files"
 msgstr "Archivos inválidos"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__issue_date
+msgid "Issue Date"
+msgstr "Fecha de emisión"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__issuer_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__issuer_vat
+msgid "Issuer Vat"
+msgstr "RUT del emisor"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_last_uid
 msgid "Last DTE Message UID"
 msgstr "UID del último mensaje de DTE"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__line_ids
+msgid "Line"
+msgstr "Línea"
 
 #. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
@@ -397,6 +691,12 @@ msgid "Mark Reviewed"
 msgstr "Marcar como revisado"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
 msgid ""
 "No DTE was imported from this file. Review the file and document diagnostics"
@@ -404,6 +704,23 @@ msgid ""
 msgstr ""
 "No se importó ningún DTE de este archivo. Revise el archivo y los "
 "diagnósticos de documentos abajo."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__schema_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__signature_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__ted_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__schema_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__signature_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__schema_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__signature_state__not_checked
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__ted_state__not_checked
+msgid "Not Checked"
+msgstr "Sin verificar"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__occurred_at
+msgid "Occurred At"
+msgstr "Ocurrido el"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -475,6 +792,11 @@ msgid "Only received DTEs can be marked as reviewed."
 msgstr "Solo los DTE recibidos pueden marcarse como revisados."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__operator_imported
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__channel__operator_imported
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__operator_imported
@@ -490,6 +812,21 @@ msgstr "Archivo original"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Original XML"
 msgstr "XML original"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__outcome_unknown
+msgid "Outcome Unknown"
+msgstr "Resultado desconocido"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__payload_digest
+msgid "Payload Digest"
+msgstr "Resumen de la carga"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__pending
+msgid "Pending"
+msgstr "Pendiente"
 
 #. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_response_wizard_view_form
@@ -508,6 +845,17 @@ msgstr "Preparar respuesta a DTE recibido"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Prepare Response"
 msgstr "Preparar respuesta"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__sii_environment__production
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__environment__production
+msgid "Production"
+msgstr "Producción"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_response_view_form
+msgid "Query Status"
+msgstr "Consultar estado"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_wizard__response_code__rcd
@@ -536,9 +884,30 @@ msgid "Raw Xml"
 msgstr "XML sin procesar"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__state__received
+msgid "Received"
+msgstr "Recibido"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__received_at
 msgid "Received At"
 msgstr "Recibido el"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__receiver_vat
+msgid "Receiver Vat"
+msgstr "RUT del receptor"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__request_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__request_digest
+msgid "Request Digest"
+msgstr "Resumen de la solicitud"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__response_ids
@@ -551,6 +920,12 @@ msgstr "Respuesta"
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__response_code
 msgid "Response Code"
 msgstr "Código de respuesta"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__response_digest
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__response_digest
+msgid "Response Digest"
+msgstr "Resumen de la respuesta"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__response_text
@@ -578,10 +953,42 @@ msgid "Responses"
 msgstr "Respuestas"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Review the incoming DTE before preparing a response."
 msgstr "Revise el DTE recibido antes de preparar una respuesta."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__state__reviewed
+msgid "Reviewed"
+msgstr "Revisado"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_attempt__state__running
+msgid "Running"
+msgstr "En ejecución"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__sii_message
+msgid "SII Message"
+msgstr "Mensaje del SII"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__sii_portal
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__channel__sii_portal
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__sii_portal
+msgid "SII Portal"
+msgstr "Portal del SII"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__sii_webservice
+msgid "SII Web Service"
+msgstr "Servicio web del SII"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__schema_name
@@ -601,6 +1008,16 @@ msgstr "Estado del esquema"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_response_view_form
 msgid "Send Response"
 msgstr "Enviar respuesta"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__sending
+msgid "Sending"
+msgstr "Enviando"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__signature_state
@@ -625,9 +1042,38 @@ msgid "Signer Trust State"
 msgstr "Estado de confianza del firmante"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__sii_environment
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__environment
+msgid "Sii Environment"
+msgstr "Entorno del SII"
+
+#. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Source Imports"
 msgstr "Importaciones de origen"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__started_at
+msgid "Started At"
+msgstr "Iniciada el"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__submitted
+msgid "Submitted"
+msgstr "Enviado"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__ted_state
@@ -847,6 +1293,11 @@ msgid ""
 msgstr "Este XML entrante ya está registrado para la compañía y el entorno."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_event__to_state
+msgid "To State"
+msgstr "Estado final"
+
+#. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid "TpoTranCompra and TpoTranVenta may appear once each, in that order."
@@ -864,9 +1315,31 @@ msgstr ""
 " en IdDoc."
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__transport_code
+msgid "Transport Code"
+msgstr "Código de transporte"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__signer_trust_state__unverified
 msgid "Trust Not Verified"
 msgstr "Confianza no verificada"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_attempt__state__unknown
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__schema_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__signature_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__ted_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__schema_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__signature_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__schema_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__signature_state__unsupported
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_line__ted_state__unsupported
+msgid "Unsupported"
+msgstr "No admitido"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -892,6 +1365,11 @@ msgid "Validate XML"
 msgstr "Validar XML"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__validated_at
+msgid "Validated At"
+msgstr "Validado el"
+
+#. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Validation Diagnostics"
 msgstr "Diagnósticos de validación"
@@ -900,6 +1378,12 @@ msgstr "Diagnósticos de validación"
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__xml_file
 msgid "Xml File"
 msgstr "Archivo XML"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__xml_sha256
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__xml_sha256
+msgid "Xml Sha256"
+msgstr "SHA-256 del XML"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__xml_validation_state

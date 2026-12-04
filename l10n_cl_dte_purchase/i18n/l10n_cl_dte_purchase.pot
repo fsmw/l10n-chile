@@ -63,8 +63,33 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
 msgid ""
+"Complete the required fiscal data before issuing the DTE:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "DTE type %(code)s is not supported by this issuance flow."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
 "Each taxable line of a purchase invoice must carry the total VAT retention "
 "(SII code 15 at 19%) or one supported partial VAT retention."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Invoice lines do not reconcile to the posted untaxed amount."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#: model:ir.model,name:l10n_cl_dte_purchase.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_cl_dte_purchase
@@ -124,6 +149,18 @@ msgstr ""
 #. module: l10n_cl_dte_purchase
 #. odoo-python
 #: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The invoice must have an issue date."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The issuing company must be registered in Chile."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
 msgid "The posted VAT retentions do not match the invoice lines."
 msgstr ""
 
@@ -144,6 +181,12 @@ msgstr ""
 #: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
 msgid ""
 "The retained VAT of SII code %(code)s does not match its %(rate)s%% rate."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The selected DTE type does not match the accounting document."
 msgstr ""
 
 #. module: l10n_cl_dte_purchase
