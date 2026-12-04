@@ -204,7 +204,6 @@ class DteProductionReadinessWizard(models.TransientModel):
                 )
             )
             available = False
-            available_caf = None
             for caf in cafs:
                 if caf.date_from > today or (caf.date_to and caf.date_to < today):
                     continue
@@ -214,7 +213,6 @@ class DteProductionReadinessWizard(models.TransientModel):
                 except (UserError, ValidationError):
                     continue
                 available = True
-                available_caf = caf
                 break
             level = "ok" if available else "blocker"
             message = (
@@ -228,18 +226,6 @@ class DteProductionReadinessWizard(models.TransientModel):
                 % {"code": code}
             )
             findings.append(self._finding(f"caf_{code}", level, message))
-            if available_caf and available_caf.sii_signature_status != "verified":
-                findings.append(
-                    self._finding(
-                        f"caf_signature_{code}",
-                        "warning",
-                        _(
-                            "The CAF is locally valid, but its SII signature could "
-                            "not be verified because the applicable SII trust key "
-                            "is unavailable."
-                        ),
-                    )
-                )
         return findings
 
     @api.model

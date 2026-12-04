@@ -15,7 +15,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 _MAX_CAF_BYTES = 1024 * 1024
-_CAF_SIGNED_DATA_WHITESPACE = re.compile(rb">[\r\n\t ]+<")
 
 
 class CafAuthorization(models.Model):
@@ -70,10 +69,12 @@ class CafAuthorization(models.Model):
     sii_signature_status = fields.Selection(
         [
             ("not_checked", "Not checked"),
-            ("verified", "Verified"),
+            ("verified", "Signature verified"),
+            ("local_checks", "CAF structure and RSA key pair"),
+            ("sii_download", "Verified by direct SII download"),
             ("key_unavailable", "Not checked: SII trust key unavailable"),
         ],
-        string="SII Signature Status",
+        string="Verification method",
         readonly=True,
         copy=False,
         groups="l10n_cl_dte_core.group_dte_manager",
@@ -108,6 +109,7 @@ class CafAuthorization(models.Model):
             if vals.get("state", "draft") != "draft":
                 raise ValidationError(_("A CAF must be created in draft state."))
             vals["state"] = "draft"
+            vals["sii_signature_status"] = "not_checked"
             vals["caf_digest"] = hashlib.sha256(content).hexdigest()
             normalized_vals_list.append(vals)
         return super().create(normalized_vals_list)
@@ -140,7 +142,7 @@ class CafAuthorization(models.Model):
         raise AccessError(_("CAF authorizations cannot be deleted."))
 
     def action_validate_authorization(self):
-        """Validate CAF metadata and key pair; verify FRMA when a trust key exists."""
+        """Validate CAF metadata and key pair without authenticating FRMA."""
         self.ensure_one()
         self._check_manager()
         if self.state == "validated":
@@ -162,7 +164,7 @@ class CafAuthorization(models.Model):
                     "validated_at": fields.Datetime.now(),
                     "validated_by": self.env.uid,
                     "caf_key_id": metadata["key_id"],
-                    "sii_signature_status": metadata["sii_signature_status"],
+                    "sii_signature_status": "local_checks",
                 }
             )
         return True
@@ -224,7 +226,7 @@ class CafAuthorization(models.Model):
                 _("Unsupported CAF signature algorithm: %s") % signature_algorithm
             )
         try:
-            signature_bytes = base64.b64decode(signature.text or "", validate=True)
+            base64.b64decode(signature.text or "", validate=True)
             modulus_bytes = base64.b64decode(required["modulus"], validate=True)
             exponent_bytes = base64.b64decode(required["exponent"], validate=True)
             private_key = serialization.load_pem_private_key(
@@ -250,33 +252,13 @@ class CafAuthorization(models.Model):
             private_public_numbers.e,
         ) or caf_numbers != (public_numbers.n, public_numbers.e):
             raise ValidationError(_("The CAF RSA key pair does not match its DA."))
-        try:
-            signed_data = ElementTree.tostring(
-                data, encoding="ISO-8859-1", short_empty_elements=True
-            )
-        except (LookupError, UnicodeEncodeError) as error:
-            raise ValidationError(
-                _("The CAF DA cannot be encoded as ISO-8859-1.")
-            ) from error
-        signed_data = _CAF_SIGNED_DATA_WHITESPACE.sub(b"><", signed_data)
-        authorization_date = self._parse_date(required["date_from"])
-        trust_key = self.env[
-            "l10n_cl.caf.trust.key"
-        ].action_check_caf_signature_if_key_available(
-            required["key_id"].strip(),
-            signed_data,
-            signature_bytes,
-            authorization_date,
-            "demo" if self.sii_environment == "demo" else "official",
-        )
         return {
             "issuer_vat": self._normalize_vat(required["issuer_vat"]),
             "document_code": required["document_code"].strip(),
             "folio_start": self._parse_positive_int(required["folio_start"]),
             "folio_end": self._parse_positive_int(required["folio_end"]),
-            "date_from": authorization_date,
+            "date_from": self._parse_date(required["date_from"]),
             "key_id": required["key_id"].strip(),
-            "sii_signature_status": "verified" if trust_key else "key_unavailable",
         }
 
     def _check_caf_integrity(self, content=None):

@@ -99,7 +99,7 @@
                             <field name="date_to" />
                         </group>
                         <group
-                            string="SII Signature Verification"
+                            string="CAF verification"
                             groups="l10n_cl_dte_core.group_dte_manager"
                         >
                             <field name="caf_key_id" />

@@ -3,7 +3,7 @@
 {
     "name": "Chile - Solicitud automática de CAF al SII",
     "summary": "Solicita CAF al SII con evidencia auditable y reglas de reposición.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

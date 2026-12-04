@@ -58,6 +58,7 @@ def activate_caf(env, request, result):
         }
     )
     authorization.action_validate_authorization()
+    authorization._write_internal({"sii_signature_status": "sii_download"})
     return authorization
 
 

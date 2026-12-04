@@ -45,6 +45,7 @@ class TestCafRequest(CafRequestTestCase):
         self.assertEqual(response, responses[-1].body)
         self.assertEqual(evidence.response_digest, hashlib.sha256(response).hexdigest())
         self.assertEqual(authorization.caf_digest, evidence.caf_digest)
+        self.assertEqual(authorization.sii_signature_status, "sii_download")
         self.assertEqual(
             available_folios(self.env, self.company, "33", "certification"), 10
         )

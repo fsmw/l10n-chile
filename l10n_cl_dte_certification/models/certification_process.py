@@ -382,8 +382,6 @@ class DteCertificationProcess(models.Model):
         )
         if not cafs:
             diagnostics.append("certification_caf_missing")
-        elif any(caf.sii_signature_status != "verified" for caf in cafs):
-            diagnostics.append("caf_sii_signature_not_verified")
         return diagnostics
 
     def _create_stage_checklists(self):
