@@ -76,3 +76,46 @@ msgstr "Primero configure un perfil de firma real para este entorno."
 #: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
 msgid "Could not read the SII registry (%s)."
 msgstr "No se pudo consultar el registro del SII (%s)."
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_auto_replenish
+msgid "Automatically replenish folios"
+msgstr "Reposición automática de folios"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_res_company__caf_auto_replenish
+msgid "Applies only to this company and the selected SII environment. Turning it off stops future automatic requests; existing folios remain valid."
+msgstr "Se aplica solo a esta empresa y al entorno del SII seleccionado. Al desactivarla se detienen las próximas solicitudes automáticas; los folios existentes siguen vigentes."
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__paused
+msgid "Automatic replenishment is off"
+msgstr "Reposición automática desactivada"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__no_maximum
+msgid "No confirmed SII maximum"
+msgstr "Sin máximo confirmado por el SII"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__use_sii_maximum
+msgid "Use current SII maximum"
+msgstr "Usar el máximo vigente del SII"
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Only a DTE manager of this company may change replenishment."
+msgstr "Solo un administrador de DTE de esta empresa puede cambiar la reposición."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Choose Certification or Production first."
+msgstr "Primero seleccione Certificación o Producción."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Use the automatic replenishment switch."
+msgstr "Use el interruptor de reposición automática."

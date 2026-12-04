@@ -187,6 +187,59 @@ class SiiCafClient:
                     folio_end=error.folio_end,
                 ) from None
 
+    def offered_quantity(self, company, document_code):
+        """Read the type-specific quantity form. Never confirm or allocate folios."""
+        from odoo.addons.l10n_cl_dte_gateway.services.sii_caf_web_helpers import (
+            _parse_form,
+        )
+
+        code = self._document_code(document_code)
+        vat = self._vat(company)
+        rut, dv = vat.split("-")
+        with self._session(company) as (client, login):
+            base = client.portal_url + "/cvc_cgi/dte/"
+            entry = base + "of_solicita_folios"
+            select = base + "of_solicita_folios_dcto"
+            session = login["session"]
+            form = _parse_form(
+                client._assistant_request(session, "GET", entry, None, entry)
+            )
+            if form["action"] not in (
+                "of_solicita_folios_dcto",
+                "/cvc_cgi/dte/of_solicita_folios_dcto",
+            ):
+                raise SiiCafError("SII_MAXIMUM_UNAVAILABLE")
+            form = _parse_form(
+                client._assistant_request(
+                    session,
+                    "POST",
+                    select,
+                    {
+                        **form["inputs"],
+                        "RUT_EMP": rut,
+                        "DV_EMP": dv,
+                        "COD_DOCTO": code,
+                        "FOLIO_INICIAL": "0",
+                        "ACEPTAR": "Continuar",
+                    },
+                    entry,
+                )
+            )
+            data = form["inputs"]
+            maximum = data.get("MAX_AUTOR", "").strip()
+            if (
+                form["action"]
+                not in ("of_confirma_folio", "/cvc_cgi/dte/of_confirma_folio")
+                or data.get("COD_DOCTO") != code
+                or data.get("RUT_EMP") != rut
+                or data.get("DV_EMP", "").upper() != dv
+                or not maximum.isascii()
+                or not maximum.isdecimal()
+                or not 0 < int(maximum) <= MAX_QUANTITY
+            ):
+                raise SiiCafError("SII_MAXIMUM_UNAVAILABLE")
+            return int(maximum)
+
     def recover_caf(self, company, document_code, folio_start, folio_end):
         """Download an already authorized range; this never allocates folios."""
         document_code = self._document_code(document_code)

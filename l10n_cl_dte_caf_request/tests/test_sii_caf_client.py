@@ -17,6 +17,7 @@ from .common import (
     CafRequestTestCase,
     FakeTransport,
     allocation_pages,
+    form,
     login,
     page,
     synthetic_credentials,
@@ -31,6 +32,31 @@ class TestSiiCafClient(CafRequestTestCase):
             transport_factory=lambda: self.transport,
             credentials=synthetic_credentials,
         )
+
+    def test_offered_quantity_stops_before_confirmation(self):
+        rut, dv = self.company.vat.split("-")
+        for maximum in ("12", "", "0"):
+            client = self.client(
+                login(),
+                form("of_solicita_folios_dcto", {}),
+                form(
+                    "of_confirma_folio",
+                    {
+                        "RUT_EMP": rut,
+                        "DV_EMP": dv,
+                        "COD_DOCTO": "33",
+                        "MAX_AUTOR": maximum,
+                    },
+                ),
+            )
+            if maximum == "12":
+                self.assertEqual(client.offered_quantity(self.company, "33"), 12)
+            else:
+                with self.assertRaises(SiiCafError):
+                    client.offered_quantity(self.company, "33")
+            self.assertFalse(
+                any("of_genera_folio" in c["url"] for c in self.transport.calls)
+            )
 
     def request_error(self, client, quantity=10, **kwargs):
         with self.assertRaises(SiiCafError) as caught:

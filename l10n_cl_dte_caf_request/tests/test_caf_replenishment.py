@@ -54,7 +54,30 @@ class TestCafReplenishment(CafRequestTestCase):
             self.assertEqual(rule.last_scan_state, "outstanding")
         self.assertFalse(transport.calls)
 
+    def enable_auto(self):
+        self.company.with_user(self.dte_manager).sudo().write(
+            {"caf_auto_replenish": True}
+        )
+
+    def test_switch_defaults_off_and_is_per_environment(self):
+        rule = self.rule(
+            approval_mode="automatic", execution_user_id=self.dte_manager.id
+        )
+        self.assertFalse(self.Rule._cron_scan_rules())
+        self.assertEqual(rule.last_scan_state, "paused")
+        self.enable_auto()
+        self.assertTrue(self.company.caf_auto_replenish)
+        self.company.sudo().dte_sii_environment = "production"
+        self.assertFalse(self.company.caf_auto_replenish)
+        self.company.sudo().dte_sii_environment = "certification"
+        self.assertTrue(self.company.caf_auto_replenish)
+        self.company.with_user(self.dte_manager).sudo().write(
+            {"caf_auto_replenish": False}
+        )
+        self.assertFalse(self.company.caf_auto_replenish)
+
     def test_no_automatic_request_without_registry_evidence(self):
+        self.enable_auto()
         rule = self.rule(
             approval_mode="automatic", execution_user_id=self.dte_manager.id
         )
@@ -62,6 +85,7 @@ class TestCafReplenishment(CafRequestTestCase):
         self.assertEqual(rule.last_scan_state, "registry_blocked")
 
     def test_automatic_rule_runs_only_from_scheduled_job(self):
+        self.enable_auto()
         patcher = patch.object(
             type(self.company), "_registry_allows", return_value=True
         )
@@ -84,6 +108,7 @@ class TestCafReplenishment(CafRequestTestCase):
         self.assertEqual(rule.last_scan_state, "above_threshold")
 
     def test_scheduled_job_retries_pre_dispatch_failures_only(self):
+        self.enable_auto()
         patcher = patch.object(
             type(self.company), "_registry_allows", return_value=True
         )

@@ -509,8 +509,11 @@ class CafRequest(models.Model):
             limit=limit,
         )
         for request in requests:
-            if not request.company_id._registry_allows(
-                request.document_code, request.environment
+            if (
+                not request.company_id.caf_auto_replenish
+                or not request.company_id._registry_allows(
+                    request.document_code, request.environment
+                )
             ):
                 continue
             user = request.rule_id.execution_user_id

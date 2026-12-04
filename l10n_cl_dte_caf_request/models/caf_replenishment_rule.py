@@ -8,12 +8,20 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 from ..services.caf_availability import available_folios
-from ..services.sii_caf_client import CAF_DOCUMENT_CODES, ENVIRONMENTS, MAX_QUANTITY
+from ..services.caf_errors import SiiCafError
+from ..services.sii_caf_client import (
+    CAF_DOCUMENT_CODES,
+    ENVIRONMENTS,
+    MAX_QUANTITY,
+    SiiCafClient,
+)
 from .caf_request import OUTSTANDING_STATES
 
 _logger = logging.getLogger(__name__)
 
 SCAN_STATES = [
+    ("paused", "Automatic replenishment is off"),
+    ("no_maximum", "No confirmed SII maximum"),
     ("registry_blocked", "No current SII authorization"),
     ("above_threshold", "Above Threshold"),
     ("outstanding", "Outstanding Request"),
@@ -57,6 +65,7 @@ class CafReplenishmentRule(models.Model):
         required=True,
         help="Queue a request when available folios are at or below this value.",
     )
+    use_sii_maximum = fields.Boolean(string="Use current SII maximum", default=False)
     request_quantity = fields.Integer(default=50, required=True)
     approval_mode = fields.Selection(
         [
@@ -180,6 +189,9 @@ class CafReplenishmentRule(models.Model):
         if self.company_id.sudo().dte_sii_environment != self.environment:
             self._record_scan("error", 0)
             return requests
+        if self.approval_mode == "automatic" and not self.company_id.caf_auto_replenish:
+            self._record_scan("paused", 0)
+            return requests
         available = available_folios(
             self.env, self.company_id, self.document_code, self.environment
         )
@@ -209,11 +221,23 @@ class CafReplenishmentRule(models.Model):
         if latest and self.cooldown_hours and latest.create_date >= cutoff:
             self._record_scan("cooldown", available, latest)
             return requests
-        request = self._queue_request(available, latest)
+        quantity = self.request_quantity
+        if self.approval_mode == "automatic" and self.use_sii_maximum:
+            try:
+                company = self.company_id.with_user(
+                    self.execution_user_id
+                ).with_company(self.company_id)
+                quantity = SiiCafClient(self.environment).offered_quantity(
+                    company, self.document_code
+                )
+            except SiiCafError:
+                self._record_scan("no_maximum", available)
+                return requests
+        request = self._queue_request(available, latest, quantity)
         self._record_scan("queued", available, request)
         return request
 
-    def _queue_request(self, available, latest):
+    def _queue_request(self, available, latest, quantity):
         automatic = self.approval_mode == "automatic"
         return (
             self.env["l10n_cl.caf.request"]
@@ -225,7 +249,7 @@ class CafReplenishmentRule(models.Model):
                         "company_id": self.company_id.id,
                         "document_code": self.document_code,
                         "environment": self.environment,
-                        "requested_quantity": self.request_quantity,
+                        "requested_quantity": quantity,
                         "rule_id": self.id,
                         "availability_snapshot": available,
                         "state": "approved" if automatic else "pending",
@@ -246,6 +270,19 @@ class CafReplenishmentRule(models.Model):
         """Scheduled job: evaluate active rules; it makes no SII call."""
         limit = min(max(int(limit or 1), 1), 500)
         created = self.env["l10n_cl.caf.request"].sudo()
+        companies = (
+            self.env["res.company"]
+            .sudo()
+            .search(
+                [
+                    "|",
+                    ("caf_certification_operator_id", "!=", False),
+                    ("caf_production_operator_id", "!=", False),
+                ]
+            )
+        )
+        for company in companies:
+            company._ensure_replenishment_rules()
         for rule in self.sudo().search([], order="id", limit=limit):
             try:
                 with self.env.cr.savepoint():
@@ -257,4 +294,8 @@ class CafReplenishmentRule(models.Model):
                     type(error).__name__,
                 )
                 rule._record_scan("error", 0)
+        if created.filtered(lambda request: request.state == "approved"):
+            self.env.ref(
+                "l10n_cl_dte_caf_request.ir_cron_caf_request_process"
+            ).sudo()._trigger()
         return created

@@ -33,3 +33,13 @@ a DTE manager can refresh on demand. Demo never queries the portal. Automatic
 replenishment requires a matching code checked in the last 24 hours; authorization
 alone does not create a rule or request folios. A failed query preserves the
 last successful result and its timestamp.
+
+Enable **Automatically replenish folios** and save the company to schedule a
+review. Certification and Production have separate switches. New rules use
+the maximum displayed by the SII for that taxpayer and document type before
+confirmation; no confirmed positive maximum means no new request. Explicitly
+enabling the switch also selects that policy for active automatic rules.
+Archived and operator-approved rules are not converted. Disabling the switch
+pauses unattended requests without cancelling a dispatched request or a CAF.
+Upgrades preserve previously active rules without adding types or changing
+quantities until the operator explicitly enables the managed policy.

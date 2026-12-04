@@ -8,6 +8,7 @@
                 <group string="SII taxpayer registry" colspan="2" groups="l10n_cl_dte_core.group_dte_manager" invisible="dte_sii_environment == 'demo'">
                     <field name="sii_authorized_type_ids" widget="many2many_tags" readonly="1" options="{'no_create': True, 'no_open': True}"/>
                     <field name="sii_registry_checked_at" readonly="1"/>
+                    <field name="caf_auto_replenish" widget="boolean_toggle" options="{'autosave': False}"/>
                     <button type="object" name="action_refresh_sii_registry" string="Refresh from SII"/>
                 </group>
             </xpath>
