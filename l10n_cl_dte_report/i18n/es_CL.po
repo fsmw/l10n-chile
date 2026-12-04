@@ -825,21 +825,3 @@ msgstr "— Corrección de montos"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "— Corrección de texto"
 msgstr "— Corrección de texto"
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/account_move.py:0
-msgid "Net commissions and charges"
-msgstr "Comisiones y cargos netos"
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/account_move.py:0
-msgid "Exempt commissions and charges"
-msgstr "Comisiones y cargos exentos"
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/account_move.py:0
-msgid "VAT on commissions and charges"
-msgstr "IVA de comisiones y cargos"
