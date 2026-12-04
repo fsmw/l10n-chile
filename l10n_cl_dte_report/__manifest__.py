@@ -4,7 +4,7 @@
 {
     "name": "Chile - DTE Reports",
     "summary": "Render Chilean DTE prints with the SII electronic stamp",
-    "version": "18.0.1.15.0",
+    "version": "18.0.1.16.0",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

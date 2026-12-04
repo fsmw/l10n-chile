@@ -27,6 +27,20 @@ class TestInvoiceReport(DteReportTestCase):
         self.assertIsInstance(amounts["total_amount"], int)
         self.assertEqual(values["signed_references"][0]["folio"], "11")
 
+    def test_liquidation_separates_gross_sales_from_agent_charges(self):
+        from lxml import etree
+
+        xml = etree.fromstring(b'''<Liquidacion xmlns="http://www.sii.cl/SiiDte">
+          <Encabezado><Totales><MntNeto>120000</MntNeto><TasaIVA>19.00</TasaIVA>
+          <IVA>22800</IVA><Comisiones><ValComNeto>12000</ValComNeto>
+          <ValComIVA>2280</ValComIVA></Comisiones><MntTotal>128520</MntTotal>
+          </Totales></Encabezado></Liquidacion>''')
+        values = self.env['account.move']._liquidation_print_values(xml)
+        self.assertEqual(values['signed_amounts']['subtotal_amount_taxable'], 120000)
+        self.assertEqual(values['signed_amounts']['vat_percent'], '19')
+        self.assertEqual([v for _, v in values['liquidation_charges']], [12000, 0, 2280])
+        self.assertEqual(values['signed_amounts']['total_amount'], 128520)
+
     def _render(self, invoice):
         html, _format = self.env["ir.actions.report"]._render_qweb_html(
             "account.report_invoice", invoice.ids

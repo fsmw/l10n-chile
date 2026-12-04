@@ -275,12 +275,17 @@ class AccountMove(models.Model):
                         ),
                     )
                 )
-        totals.append(
-            (
-                "TOTAL DESCUENTOS",
-                move._dte_report_format_amount(discount_total, currency),
+        if code == "43":
+            for label, amount in values["liquidation_charges"]:
+                if amount:
+                    totals.append((label, move._dte_report_format_amount(-amount, currency)))
+        else:
+            totals.append(
+                (
+                    "TOTAL DESCUENTOS",
+                    move._dte_report_format_amount(discount_total, currency),
+                )
             )
-        )
         totals.append(
             (
                 "TOTAL",
@@ -464,6 +469,24 @@ class AccountMove(models.Model):
             "signed_references": refs,
         }
 
+    @api.model
+    def _liquidation_print_values(self, payload):
+        values = self._purchase_credit_print_values(payload)
+        ns = {"s": "http://www.sii.cl/SiiDte"}
+        totals = payload.find("s:Encabezado/s:Totales", ns)
+        values["signed_amounts"]["vat_percent"] = "%g" % Decimal(
+            totals.findtext("s:TasaIVA", default="0", namespaces=ns)
+        )
+        values["liquidation_charges"] = [
+            (label, int(totals.findtext("s:Comisiones/s:" + tag, default="0", namespaces=ns)))
+            for label, tag in (
+                (self.env._("Net commissions and charges"), "ValComNeto"),
+                (self.env._("Exempt commissions and charges"), "ValComExe"),
+                (self.env._("VAT on commissions and charges"), "ValComIVA"),
+            )
+        ]
+        return values
+
     def _get_dte_print_values(self):
         """Values for the SII stamp block; empty when no DTE was signed."""
         self.ensure_one()
@@ -506,6 +529,7 @@ class AccountMove(models.Model):
         )
         return {
             "folio": document.folio,
+            **(self._liquidation_print_values(header.getparent()) if document.document_code == "43" else {}),
             **(self._purchase_credit_print_values(header.getparent())
                if document.document_code in {"56", "61"}
                and document.note_root_document_id.document_code == "46" else {}),
