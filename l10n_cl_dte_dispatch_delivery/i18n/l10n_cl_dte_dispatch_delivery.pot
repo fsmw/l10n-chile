@@ -1,0 +1,52 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_dispatch_delivery
+#: model:mail.template,body_html:l10n_cl_dte_dispatch_delivery.mail_template_dispatch_delivery
+msgid ""
+"<div>\n"
+"                <p>Dear <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"        Attached is the electronic delivery guide number\n"
+"        <t t-out=\"object._dte_delivery_document().folio or ''\"/>\n"
+"        issued by <t t-out=\"object.company_id.name or ''\"/>, in XML and PDF.\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_delivery
+#: model:mail.template,name:l10n_cl_dte_dispatch_delivery.mail_template_dispatch_delivery
+msgid "DTE: Delivery Guide to Customer"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_delivery/models/dispatch.py:0
+msgid "Only a guide accepted by SII can be delivered."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_delivery
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_delivery.view_dispatch_form_delivery
+msgid "Send to Customer"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_delivery/models/dispatch.py:0
+msgid "Set the customer's DTE exchange email or email."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_delivery
+#: model:mail.template,subject:l10n_cl_dte_dispatch_delivery.mail_template_dispatch_delivery
+msgid ""
+"{{ object.company_id.name }} - Delivery guide {{ "
+"object._dte_delivery_document().folio }}"
+msgstr ""

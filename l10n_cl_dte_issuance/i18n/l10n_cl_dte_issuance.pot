@@ -1,0 +1,77 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "%s is not a registered source of electronic tax documents."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "A DTE already exists for this source and is not ready to resend."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "A signed DTE needs one signed XML artifact."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "Only a signed DTE can be queued for submission."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/tests/test_source_access.py:0
+msgid "Synthetic source policy denial"
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "The DTE adapter returned an invalid source relation."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "The DTE adapter returned invalid document metadata."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid ""
+"The electronic document field %(field)s is not a Many2one relation to "
+"%(model)s."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "The existing DTE has no submission record."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "The existing DTE is not ready to resume."
+msgstr ""
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "Two source models cannot share one electronic document relation."
+msgstr ""

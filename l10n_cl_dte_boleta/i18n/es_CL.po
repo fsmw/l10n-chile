@@ -1,26 +1,45 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_boleta
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 16:22+0000\n"
-"PO-Revision-Date: 2026-11-02 16:22+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Language: es_CL\n"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "A boleta supports at most 1000 detail lines."
-msgstr "La boleta admite un máximo de 1000 líneas de detalle."
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "A DTE manager must prepare the certification set."
+msgstr "Un administrador de DTE debe preparar el set de certificación."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "A report already exists for this date with different folios."
+msgstr "Ya existe un informe para esta fecha con folios distintos."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "An EnvioBOLETA carries boletas 39 or 41."
+msgstr "Un EnvioBOLETA contiene boletas 39 o 41."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "An accepted certification boleta set is required."
+msgstr "Se requiere un set de boletas de certificación aceptado."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "At least one case already belongs to another set."
+msgstr "Al menos un caso ya pertenece a otro set."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -29,23 +48,34 @@ msgid "Boleta 41 must contain exempt detail lines."
 msgstr "La boleta 41 debe contener líneas de detalle exentas."
 
 #. module: l10n_cl_dte_boleta
+#: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_l10n_cl_sii_envelope_submission__boleta_kind
+msgid "Boleta Kind"
+msgstr "Tipo de boleta"
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_l10n_cl_sii_envelope_submission__boleta_move_ids
+msgid "Boleta Move"
+msgstr "Documento de boleta"
+
+#. module: l10n_cl_dte_boleta
 #: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_account_bank_statement_line__dte_boleta_payment_method
 #: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_account_move__dte_boleta_payment_method
 msgid "Boleta Payment Method"
 msgstr "Medio de pago de la boleta"
 
 #. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta issuance is currently available only in Demo mode."
-msgstr "La emisión de boletas está disponible actualmente solo en modo Demo."
+#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__l10n_cl_sii_envelope_submission__boleta_kind__set
+msgid "Boleta certification set"
+msgstr "Set de certificación de boletas"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid ""
 "Boleta product names must be 1-80 and descriptions at most 1000 characters."
-msgstr "Los nombres de productos de la boleta deben tener entre 1 y 80 caracteres, y las descripciones, un máximo de 1000 caracteres."
+msgstr ""
+"Los nombres de productos de la boleta deben tener entre 1 y 80 caracteres, y"
+" las descripciones, un máximo de 1000 caracteres."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -61,15 +91,9 @@ msgstr "El texto de la boleta debe poder representarse en ISO-8859-1."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta type 41 can contain only exempt lines."
-msgstr "La boleta tipo 41 solo puede contener líneas exentas."
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta type 41 requires all lines to be exempt."
-msgstr "La boleta tipo 41 exige que todas las líneas sean exentas."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Boleta totals do not balance."
+msgstr "Los totales de las boletas no cuadran."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -78,15 +102,19 @@ msgid "CLP %s must be an integer amount."
 msgstr "El monto en CLP de %s debe ser un número entero."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__1
-msgid "Cash"
-msgstr "Efectivo"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Cases must be consecutive, unique and issued on one date."
+msgstr ""
+"Los casos deben ser consecutivos, únicos y emitidos en una misma fecha."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "Cash boletas over 135 UF require the receiver email and phone."
-msgstr "Las boletas pagadas en efectivo que superen las 135 UF requieren el correo electrónico y el teléfono del receptor."
+msgstr ""
+"Las boletas pagadas en efectivo que superen las 135 UF requieren el correo "
+"electrónico y el teléfono del receptor."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -95,42 +123,51 @@ msgid "Cash rounding is not supported for boletas yet."
 msgstr "Por ahora, las boletas no admiten redondeo de efectivo."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__4
-msgid "Cheque"
-msgstr "Cheque"
+#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__l10n_cl_sii_envelope_submission__boleta_kind__consumption
+msgid "Certification folio consumption"
+msgstr "Consumo de folios de certificación"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "Choose the payment method for a boleta over the annual 135 UF limit."
-msgstr "Seleccione el medio de pago para una boleta que supere el límite anual de 135 UF."
+msgstr ""
+"Seleccione el medio de pago para una boleta que supere el límite anual de "
+"135 UF."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Complete the following issuer data before issuing: %s"
-msgstr "Complete los siguientes datos del emisor antes de emitir: %s"
-
-#. module: l10n_cl_dte_boleta
-#: model:ir.model,name:l10n_cl_dte_boleta.model_l10n_cl_electronic_submission
-msgid "DTE SII Submission"
-msgstr "Envío de DTE al SII"
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "Configure the resolution date for this environment."
+msgstr "Configure la fecha de resolución para este entorno."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Electronic boletas must be issued in CLP."
-msgstr "Las boletas electrónicas deben emitirse en CLP."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Enter undiscounted VAT-inclusive case prices."
+msgstr "Ingrese precios de caso con IVA incluido y sin descuento."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__2
-msgid "Electronic payment"
-msgstr "Pago electrónico"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Expected distinct type 39 folios."
+msgstr "Se esperaban folios distintos de tipo 39."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__3
-msgid "Electronic transfer"
-msgstr "Transferencia electrónica"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.consumption_result_wizard_form
+msgid "Import SII Result"
+msgstr "Importar resultado del SII"
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.actions.act_window,name:l10n_cl_dte_boleta.import_consumption_result
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Import SII observations"
+msgstr "Importar observaciones del SII"
+
+#. module: l10n_cl_dte_boleta
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Imported SII observations"
+msgstr "Observaciones importadas del SII"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -145,15 +182,26 @@ msgid "Invoice payment balances are not supported."
 msgstr "No se admiten saldos pendientes de pago en la factura."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model,name:l10n_cl_dte_boleta.model_account_move
-msgid "Journal Entry"
-msgstr "Asiento contable"
-
-#. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "Negative invoice lines are not supported."
 msgstr "No se admiten líneas negativas en la factura."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_rest_gateway.py:0
+msgid ""
+"No TrackID was received for this boleta. Check the SII portal before any "
+"manual retry; automatic resend is blocked."
+msgstr ""
+"No se recibió TrackID para esta boleta. Revise el portal del SII antes de "
+"cualquier reintento manual; el reenvío automático está bloqueado."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "One or more selected cases already have an issued DTE."
+msgstr "Uno o más casos seleccionados ya tienen un DTE emitido."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -177,12 +225,25 @@ msgstr "Este serializador solo admite boletas 39 y 41."
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "Only posted customer invoices can be issued as electronic boletas."
-msgstr "Solo se pueden emitir boletas electrónicas a partir de facturas de cliente confirmadas."
+msgstr ""
+"Solo se pueden emitir boletas electrónicas a partir de facturas de cliente "
+"confirmadas."
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__5
-msgid "Other"
-msgstr "Otro"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "Other boletas exist for this date. The set is incomplete."
+msgstr "Existen otras boletas para esta fecha. El set está incompleto."
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.actions.server,name:l10n_cl_dte_boleta.action_prepare_boleta_set
+msgid "Prepare certification boleta set"
+msgstr "Preparar set de certificación de boletas"
+
+#. module: l10n_cl_dte_boleta
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Prepare folio consumption report"
+msgstr "Preparar informe de consumo de folios"
 
 #. module: l10n_cl_dte_boleta
 #: model:ir.model.fields,help:l10n_cl_dte_boleta.field_account_bank_statement_line__dte_boleta_payment_method
@@ -190,19 +251,35 @@ msgstr "Otro"
 msgid ""
 "Required for boletas whose total exceeds the annual 135 UF limit. For cash, "
 "the receiver email and phone are also required."
-msgstr "Obligatorio para las boletas cuyo total supere el límite anual de 135 UF. Si el pago es en efectivo, también se requieren el correo electrónico y el teléfono del receptor."
+msgstr ""
+"Obligatorio para las boletas cuyo total supere el límite anual de 135 UF. Si"
+" el pago es en efectivo, también se requieren el correo electrónico y el "
+"teléfono del receptor."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Set a receiver RUT or use the generic final-consumer RUT."
-msgstr "Indique el RUT del receptor o use el RUT genérico de consumidor final."
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "Select at least one boleta."
+msgstr "Seleccione al menos una boleta."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Select documents of one company in certification."
+msgstr "Seleccione documentos de una compañía en certificación."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Select posted type 39 invoices with CASO-n references."
+msgstr "Seleccione facturas publicadas de tipo 39 con referencias CASO-n."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "Set a receiver name; it is required for sales and services."
-msgstr "Indique el nombre del receptor; es obligatorio para ventas y servicios."
+msgstr ""
+"Indique el nombre del receptor; es obligatorio para ventas y servicios."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -219,12 +296,6 @@ msgstr "El XML del CAF no está bien formado."
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The CAF belongs to another company."
-msgstr "El CAF pertenece a otra empresa."
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "The CAF document type must match the boleta."
 msgstr "El tipo de documento del CAF debe coincidir con el de la boleta."
 
@@ -233,6 +304,12 @@ msgstr "El tipo de documento del CAF debe coincidir con el de la boleta."
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The CAF type must match the boleta type."
 msgstr "El tipo de CAF debe coincidir con el tipo de boleta."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "The EnvioBOLETA does not comply with the SII schema: %(error)s"
+msgstr "El EnvioBOLETA no cumple el esquema del SII: %(error)s"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -290,6 +367,12 @@ msgstr "El campo %s de la boleta es obligatorio."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "The boleta issuer differs from the company."
+msgstr "El emisor de la boleta difiere de la compañía."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The boleta must include its signed TED."
 msgstr "La boleta debe incluir su TED firmado."
@@ -302,21 +385,15 @@ msgstr "La boleta debe ser de tipo 39 o 41 y usar el indicador de servicio 3."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The company must be registered in Chile."
-msgstr "La empresa debe estar registrada en Chile."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "The consumption report requires one issue date."
+msgstr "El informe de consumo requiere una fecha de emisión."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The folio is outside the CAF range."
-msgstr "El folio está fuera del rango autorizado por el CAF."
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The invoice needs at least one product line."
-msgstr "La factura debe tener al menos una línea de producto."
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "The issue date is in the future in Chile."
+msgstr "La fecha de emisión está en el futuro en Chile."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -334,13 +411,8 @@ msgstr "El esquema oficial de boletas no está disponible."
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "The posted invoice totals do not reconcile with its detail lines."
-msgstr "Los totales de la factura confirmada no cuadran con sus líneas de detalle."
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The snapshot and CAF companies do not match."
-msgstr "La empresa de la captura de datos no coincide con la empresa del CAF."
+msgstr ""
+"Los totales de la factura confirmada no cuadran con sus líneas de detalle."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
@@ -350,74 +422,28 @@ msgstr "El CAF validado no contiene un elemento CAF."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "This boleta belongs to a certification set."
+msgstr "Esta boleta pertenece a un set de certificación."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid ""
 "This boleta exceeds the annual 135 UF limit. Identify the person who paid "
 "and issue a new boleta with their RUT."
-msgstr "Esta boleta supera el límite anual de 135 UF. Identifique a la persona que pagó y emita una nueva boleta con su RUT."
+msgstr ""
+"Esta boleta supera el límite anual de 135 UF. Identifique a la persona que "
+"pagó y emita una nueva boleta con su RUT."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "VAT"
-msgstr "IVA"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company RUT"
-msgstr "RUT de la empresa"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company address and commune"
-msgstr "domicilio y comuna de la empresa"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company economic activity"
-msgstr "giro de la empresa"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company legal name"
-msgstr "razón social de la empresa"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "discount"
-msgstr "descuento"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "line subtotal"
-msgstr "subtotal de línea"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "net amount"
-msgstr "monto neto"
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Unexpected SII issuer or sender."
+msgstr "Emisor o remitente del SII inesperado."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "quantity"
 msgstr "cantidad"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "total"
-msgstr "total"
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "valid SII activity code"
-msgstr "código de actividad válido del SII"

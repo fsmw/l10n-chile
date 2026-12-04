@@ -1,25 +1,12 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_signing
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:43+0000\n"
-"PO-Revision-Date: 2026-11-02 00:43+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "A DTE must contain exactly one Documento."
-msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_cl_dte_signing
 #: model:ir.model.constraint,message:l10n_cl_dte_signing.constraint_l10n_cl_dte_signing_profile_certificate_uniq
@@ -29,7 +16,25 @@ msgstr ""
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "A signed DTE needs one Documento and Signature."
+msgid "A numeric SII authentication seed and real environment are required."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "A real SII environment is required."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "A signed DTE needs one XMLDSig Signature."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "A signed electronic book needs one EnvioLibro and one Signature."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -38,28 +43,15 @@ msgid "A signing profile already exists for this company and SII environment."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__active
-msgid "Active"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/certificate_identity.py:0
+msgid "A valid Chilean RUT is required."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__certificate_id
-msgid "Certificate"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__certification
-msgid "Certification"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model,name:l10n_cl_dte_signing.model_res_company
-msgid "Companies"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__company_id
-msgid "Company"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "An electronic book must contain one unsigned EnvioLibro."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -69,13 +61,22 @@ msgid "Configure a signing profile for this company and SII environment."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__create_uid
-msgid "Created by"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid ""
+"Configure a valid certificate with its private key for this SII environment."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__create_date
-msgid "Created on"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "Configure a valid private signing certificate for this environment."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "Configure one non-synthetic signing profile for this SII environment."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -100,51 +101,21 @@ msgid "Deactivate a signing profile before changing its identity or key."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__demo
-msgid "Demo / Simulated"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__display_name
-msgid "Display Name"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "EnvioLibro must have a unique ID."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Documento ID must be unique in the DTE."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Documento must have a unique ID attribute."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__id
-msgid "ID"
+msgid "Expected one signed payload in the SII envelope."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #: model:ir.model.fields,help:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__is_synthetic
 msgid ""
 "Identifies a certificate generated locally for the simulated Demo mode."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__write_uid
-msgid "Last Updated by"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__write_date
-msgid "Last Updated on"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__name
-msgid "Name"
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -172,8 +143,15 @@ msgid "Only an active CAF can sign a TED."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
-#: model:ir.model.fields.selection,name:l10n_cl_dte_signing.selection__l10n_cl_dte_signing_profile__sii_environment__production
-msgid "Production"
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "Select exactly one active signing profile for this environment."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "SetDTE needs a unique ID."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -185,16 +163,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
 msgid "Signing profiles are retained as configuration evidence."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__sii_environment
-msgid "Sii Environment"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model:ir.model.fields,field_description:l10n_cl_dte_signing.field_l10n_cl_dte_signing_profile__is_synthetic
-msgid "Synthetic Demo Data"
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -211,43 +179,37 @@ msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The CAF belongs to another company."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF does not contain an RSA private key."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF does not contain an RSA public key."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF private key is not valid PEM."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF private key must be RSA."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF public key is not valid PEM."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The CAF public key must be RSA."
 msgstr ""
 
@@ -295,7 +257,7 @@ msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The XML cannot be canonicalized."
 msgstr ""
 
@@ -313,20 +275,20 @@ msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The XML input is not well-formed."
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
+msgid "The XML input is not well-formed: %s"
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+#: code:addons/l10n_cl_dte_signing/services/xmldsig_helpers.py:0
 msgid "The XML input must be bytes without a DTD."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The XML root element must be DTE."
+msgid "The XML root element must be an SII envelope."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -344,12 +306,6 @@ msgstr ""
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The XML signature does not reference Documento."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "The XML signature is incomplete."
 msgstr ""
 
@@ -362,6 +318,30 @@ msgstr ""
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The XML signature must reference the fiscal payload."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The XML signature structure is invalid or ambiguous."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The certification signing certificate is not valid."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The configured SII certificate is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "The configured certificate has no private key."
 msgstr ""
 
@@ -369,117 +349,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "The configured signing certificate is not valid."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The generated TED signature did not verify with the CAF key pair."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
-msgid "The signing certificate must belong to the selected company."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
-msgid "The synthetic material marker cannot be changed."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
-msgid "Environment"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
-msgid "Group By"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_signing.view_dte_signing_profile_search
-msgid "Synthetic Demo"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The XML input is not well-formed: %s"
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "A numeric Certification authentication seed is required."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "A signed electronic book needs one EnvioLibro and one Signature."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "An electronic book must contain one unsigned EnvioLibro."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "An envelope needs one SetDTE and one signature."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Configure a valid Certification certificate with its private key."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Configure a valid private signing certificate for this environment."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Configure one non-synthetic Certification signing profile."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "EnvioLibro must have a unique ID."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "Select exactly one active signing profile for this environment."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "SetDTE needs a unique ID."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The XML root must be EnvioDTE or EnvioBOLETA."
-msgstr ""
-
-#. module: l10n_cl_dte_signing
-#. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The certification signing certificate is not valid."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -540,7 +409,7 @@ msgstr ""
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
-msgid "The envelope must have one SetDTE."
+msgid "The envelope needs one signature."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
@@ -570,17 +439,35 @@ msgstr ""
 #. module: l10n_cl_dte_signing
 #. odoo-python
 #: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The generated TED signature did not verify with the CAF key pair."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
+msgid "The invoice XML must end with the DTE element."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/services/signature_service.py:0
 msgid "The signing certificate has no private key."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/certificate_identity.py:18
-msgid "A valid Chilean RUT is required."
+#: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
+msgid "The signing certificate must belong to the selected company."
 msgstr ""
 
 #. module: l10n_cl_dte_signing
 #. odoo-python
-#: code:addons/l10n_cl_dte_signing/services/certificate_identity.py:62
+#: code:addons/l10n_cl_dte_signing/services/certificate_identity.py:0
 msgid "The signing certificate must identify one valid Chilean sender RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_signing
+#. odoo-python
+#: code:addons/l10n_cl_dte_signing/models/signing_profile.py:0
+msgid "The synthetic material marker cannot be changed."
 msgstr ""

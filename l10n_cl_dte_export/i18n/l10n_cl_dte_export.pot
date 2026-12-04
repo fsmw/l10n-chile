@@ -1,0 +1,1069 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "%(field)s needs a %(kind)s customs code."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "A cancellation must credit the whole export total."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/export_children.py:0
+msgid "A package quantity must be positive."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "A supporting reference is repeated."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_04
+msgid "AEREO"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__target_document_id
+msgid "Accepted Export DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_loading_extra
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_loading_extra
+msgid "Additional Loading Port ID"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_receiver_extra_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_receiver_extra_id
+msgid "Additional Recipient ID"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_transport_extra
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_transport_extra
+msgid "Additional Transport ID"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_unloading_extra
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_unloading_extra
+msgid "Additional Unloading Port ID"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "An export carries at most 39 supporting references."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+#: code:addons/l10n_cl_dte_export/wizard/export_adjustment_wizard.py:0
+msgid "An export debit note can only correct amounts."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "An export declares at most ten packages."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "An export needs between one and 60 detail lines."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/electronic_submission.py:0
+msgid "An export note must refer to an export 110."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "An export supports at most 40 references."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "An export total must be positive."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "An export with amount notes cannot be cancelled whole."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_booking
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_booking
+msgid "Booking"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_07
+msgid "CARRETERO TERRESTRE"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_19
+msgid "CARTON"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_2
+msgid "CFR"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_1
+msgid "CIF"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_12
+msgid "CIP"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_rate
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_rate
+msgid "CLP per Transaction Currency Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_11
+msgid "COURIER AEREO"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_11
+msgid "CPT"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_correction__1
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__correction__1
+msgid "Cancel export"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "Cancellations and text corrections carry no other references."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_carrier_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_carrier_name
+msgid "Carrier Name"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_carrier_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_carrier_vat
+msgid "Carrier RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_catalog_search
+msgid "Category"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,help:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_carrier_vat
+#: model:ir.model.fields,help:l10n_cl_dte_export.field_account_move__dte_export_carrier_vat
+msgid "Chilean RUT without dots, as in the XML: 76086428-5."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/export_children.py:0
+msgid "Choose a customs package type."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Company: enter the DTE origin address and commune."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.actions.act_window,help:l10n_cl_dte_export.action_export_catalog
+msgid "Configure a customs code"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__container
+msgid "Container"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__correction
+msgid "Correction"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_adjustment_wizard_form
+msgid "Create Draft Note"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__document_code__112
+msgid "Credit note (112)"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Customer: enter a country with a customs code."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Customer: enter the recipient name."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_catalog_form
+msgid "Customs Code"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__port
+msgid "Customs Port"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__unit
+msgid "Customs Weight Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "Customs amounts and weights cannot be negative."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/export_catalog.py:0
+msgid "Customs codes must be positive ASCII integers of at most %s digits."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_service__3
+msgid "Customs-qualified Services"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_18
+msgid "DAP"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_17
+msgid "DAT"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_9
+msgid "DDP"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_11
+msgid "DOC"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_dte_export_catalog
+msgid "DTE Export Customs Code"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_adjustment_wizard__document_code__111
+msgid "Debit note (111)"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "Document type %(code)s appears at most once."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_service
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_service
+msgid "Dte Export Service"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_3
+msgid "EXW"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Exchange Rate"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Export"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_correction
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_correction
+msgid "Export Correction"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_reason
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_reason
+msgid "Export Correction Reason"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.actions.act_window,name:l10n_cl_dte_export.action_export_catalog
+#: model:ir.ui.menu,name:l10n_cl_dte_export.menu_export_catalog
+msgid "Export Customs Codes"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_destination_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_destination_id
+msgid "Export Destination"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_rate_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_rate_date
+msgid "Export Exchange Rate Date"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_rate_source
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_rate_source
+msgid "Export Exchange Rate Source"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_adjustment_wizard__move_id
+msgid "Export Invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_dte_export_child_mixin
+msgid "Export Invoice Child"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_dte_export_package
+msgid "Export Invoice Package"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_dte_export_reference
+msgid "Export Invoice Supporting Reference"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.actions.act_window,name:l10n_cl_dte_export.action_export_adjustment_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Export Note"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model,name:l10n_cl_dte_export.model_l10n_cl_dte_export_adjustment_wizard
+msgid "Export Note Wizard"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_package_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_package_ids
+msgid "Export Packages"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_payment_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_payment_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__payment
+msgid "Export Payment Method"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_electronic_document__export_revision
+msgid "Export Revision"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_reference_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_reference_ids
+msgid "Export Supporting References"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export amounts must be finite."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export amounts must be numeric."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "Export inputs can only change on a draft source."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "Export inputs cannot change after DTE evidence exists."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "Export inputs require a DTE user, or a manager for notes."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid ""
+"Export lines cannot carry a discount yet; enter the discounted unit price."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export lines cannot carry taxes."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export lines need a positive quantity and price."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "Export notes can only refer to an accepted export 110."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "Export notes need a correction code and a reason."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/wizard/export_adjustment_wizard.py:0
+msgid "Export notes need an export 110 accepted by the SII."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "Export notes need the accepted export 110."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: choose goods or the exported service."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: enter the %(field)s."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: enter the CLP exchange rate of the invoice."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: enter the exchange rate date and its source."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: enter the foreign recipient ID."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: enter the recipient nationality with a customs code."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: every weight needs its customs unit."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: the currency has no SII name."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: the destination needs a customs code."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: the net weight exceeds the gross weight."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Export: this service needs a %(code)s supporting reference."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_4
+msgid "FAS"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_7
+msgid "FCA"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_06
+msgid "FERROVIARIO"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_5
+msgid "FOB"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_receiver_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_receiver_id
+msgid "Foreign Recipient ID"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_freight
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_freight
+msgid "Freight"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_service__goods
+msgid "Goods"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_gross_weight
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_gross_weight
+msgid "Gross Weight"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_gross_unit_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_gross_unit_id
+msgid "Gross Weight Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_service__4
+msgid "Hotel Services"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_insurance
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_insurance
+msgid "Insurance"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__account_move__dte_export_service__5
+msgid "International Land Transport"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_18
+msgid "KNFC"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_20
+msgid "KWH"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_loading_port_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_loading_port_id
+msgid "Loading Port"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_01
+msgid "MARITIMA FLUVIAL Y LACUSTRE"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_16
+msgid "MCUB"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_14
+msgid "MT"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_15
+msgid "MT2"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_13
+msgid "MU"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__marks
+msgid "Marks"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_net_weight
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_net_weight
+msgid "Net Weight"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_net_unit_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_net_unit_id
+msgid "Net Weight Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_08
+msgid "OLEODUCTOS GASODUCTOS"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_8
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_10
+msgid "OTRA"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_export_catalog_form
+msgid "Official Source"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/wizard/export_adjustment_wizard.py:0
+msgid "Only a DTE manager can prepare export notes."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+#: code:addons/l10n_cl_dte_export/wizard/export_adjustment_wizard.py:0
+msgid "Only a cancellation debit can reverse an accepted export credit note."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/electronic_submission.py:0
+msgid "Only export notes 111 and 112 have a root export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "Only the posted customer document can be issued as an export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_operator
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_operator
+msgid "Operator"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_17
+msgid "PAR"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_05
+msgid "POSTAL"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__type_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__package
+msgid "Package Type"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Packages"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Ports"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_2
+msgid "QMB"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Recipient"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_nationality_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_nationality_id
+msgid "Recipient Nationality"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_electronic_document__export_root_document_id
+msgid "Root Export"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_target_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_target_id
+msgid "Root Export DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_sale_clause_6
+msgid "S/CL"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_sale_clause_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_sale_clause_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__sale_clause
+msgid "Sale Clause"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_clause_total
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_clause_total
+msgid "Sale Clause Total"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_sale_mode_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_sale_mode_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__sale_mode
+msgid "Sale Mode"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__seal
+msgid "Seal"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_package__seal_issuer
+msgid "Seal Issuer"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/export_catalog.py:0
+msgid "Select an active customs code of the required category."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_transport_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_transport_name
+msgid "Ship or Vehicle"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_l10n_cl_dte_export_catalog__source_date
+msgid "Source Date"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Supporting References"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/export_children.py:0
+msgid "Supporting export references use document types 801 to 813."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_09
+msgid "TENDIDO ELECTRICO"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_1
+msgid "TMB"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_tare
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_tare
+msgid "Tare"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_tare_unit_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_tare_unit_id
+msgid "Tare Unit"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The CAF type must match the export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The XML must be a SII export DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "The carrier RUT is not a valid Chilean RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "The credit note exceeds the amount left on the export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The currency has more than four decimal places."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.constraint,message:l10n_cl_dte_export.constraint_l10n_cl_dte_export_catalog_kind_code_unique
+msgid "The customs code must be unique per category."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "The debit must reverse the full credit note amount."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "The export 110 belongs to another company or SII mode."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export TED is missing DD, CAF, or FRMT."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export TED placeholder is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export contains characters outside ISO-8859-1."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export document type is not supported."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export does not comply with the SII DTE v10 schema: %s"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/wizard/export_adjustment_wizard.py:0
+msgid "The export note document type is missing."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "The export note must keep the currency of the export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "The export note must keep the recipient of the export."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export snapshot is not supported."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "The export source company must be allowed."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_xml_composer.py:0
+msgid "The export totals differ from the sum of its lines."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The export totals do not reconcile with its lines."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The invoice document type must be the export type."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_snapshot.py:0
+msgid "The issuing company must be Chilean."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "The requested export type must match the source."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/electronic_submission.py:0
+msgid "The root export of a document cannot change."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/models/account_move.py:0
+msgid "The tare has at most seven digits."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "This export credit note already has a cancellation debit."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Transport"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_transport_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_transport_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_export.selection__l10n_cl_dte_export_catalog__kind__transport
+msgid "Transport Mode"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_10
+msgid "U"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_unit_12
+msgid "U(JGO)"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_bank_statement_line__dte_export_unloading_port_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_export.field_account_move__dte_export_unloading_port_id
+msgid "Unloading Port"
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.actions.act_window,help:l10n_cl_dte_export.action_export_catalog
+msgid "Use current official customs tables and record their source and date."
+msgstr ""
+
+#. module: l10n_cl_dte_export
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export.view_move_form_dte_export
+msgid "Weights"
+msgstr ""

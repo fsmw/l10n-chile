@@ -1,24 +1,41 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_boleta
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 16:22+0000\n"
-"PO-Revision-Date: 2026-11-02 16:22+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "A boleta supports at most 1000 detail lines."
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "A DTE manager must prepare the certification set."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "A report already exists for this date with different folios."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "An EnvioBOLETA carries boletas 39 or 41."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "An accepted certification boleta set is required."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "At least one case already belongs to another set."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -28,15 +45,24 @@ msgid "Boleta 41 must contain exempt detail lines."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
+#: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_l10n_cl_sii_envelope_submission__boleta_kind
+msgid "Boleta Kind"
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_l10n_cl_sii_envelope_submission__boleta_move_ids
+msgid "Boleta Move"
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
 #: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_account_bank_statement_line__dte_boleta_payment_method
 #: model:ir.model.fields,field_description:l10n_cl_dte_boleta.field_account_move__dte_boleta_payment_method
 msgid "Boleta Payment Method"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta issuance is currently available only in Demo mode."
+#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__l10n_cl_sii_envelope_submission__boleta_kind__set
+msgid "Boleta certification set"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -60,14 +86,8 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta type 41 can contain only exempt lines."
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Boleta type 41 requires all lines to be exempt."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Boleta totals do not balance."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -77,8 +97,9 @@ msgid "CLP %s must be an integer amount."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__1
-msgid "Cash"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Cases must be consecutive, unique and issued on one date."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -94,8 +115,8 @@ msgid "Cash rounding is not supported for boletas yet."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__4
-msgid "Cheque"
+#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__l10n_cl_sii_envelope_submission__boleta_kind__consumption
+msgid "Certification folio consumption"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -106,29 +127,36 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Complete the following issuer data before issuing: %s"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#: model:ir.model,name:l10n_cl_dte_boleta.model_l10n_cl_electronic_submission
-msgid "DTE SII Submission"
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "Configure the resolution date for this environment."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Electronic boletas must be issued in CLP."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Enter undiscounted VAT-inclusive case prices."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__2
-msgid "Electronic payment"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Expected distinct type 39 folios."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__3
-msgid "Electronic transfer"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.consumption_result_wizard_form
+msgid "Import SII Result"
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.actions.act_window,name:l10n_cl_dte_boleta.import_consumption_result
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Import SII observations"
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Imported SII observations"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -144,14 +172,23 @@ msgid "Invoice payment balances are not supported."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model,name:l10n_cl_dte_boleta.model_account_move
-msgid "Journal Entry"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
+msgid "Negative invoice lines are not supported."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Negative invoice lines are not supported."
+#: code:addons/l10n_cl_dte_boleta/services/boleta_rest_gateway.py:0
+msgid ""
+"No TrackID was received for this boleta. Check the SII portal before any "
+"manual retry; automatic resend is blocked."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "One or more selected cases already have an issued DTE."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -179,8 +216,19 @@ msgid "Only posted customer invoices can be issued as electronic boletas."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
-#: model:ir.model.fields.selection,name:l10n_cl_dte_boleta.selection__account_move__dte_boleta_payment_method__5
-msgid "Other"
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/certification_set.py:0
+msgid "Other boletas exist for this date. The set is incomplete."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#: model:ir.actions.server,name:l10n_cl_dte_boleta.action_prepare_boleta_set
+msgid "Prepare certification boleta set"
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_boleta.envelope_form_boleta_set
+msgid "Prepare folio consumption report"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -193,8 +241,20 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "Set a receiver RUT or use the generic final-consumer RUT."
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "Select at least one boleta."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Select documents of one company in certification."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "Select posted type 39 invoices with CASO-n references."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -218,12 +278,6 @@ msgstr ""
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The CAF belongs to another company."
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "The CAF document type must match the boleta."
 msgstr ""
 
@@ -231,6 +285,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The CAF type must match the boleta type."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "The EnvioBOLETA does not comply with the SII schema: %(error)s"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -289,6 +349,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_envelope_composer.py:0
+msgid "The boleta issuer differs from the company."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The boleta must include its signed TED."
 msgstr ""
@@ -301,20 +367,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The company must be registered in Chile."
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "The consumption report requires one issue date."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The folio is outside the CAF range."
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "The invoice needs at least one product line."
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "The issue date is in the future in Chile."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -338,13 +398,13 @@ msgstr ""
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The snapshot and CAF companies do not match."
+msgid "The validated CAF does not contain a CAF element."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The validated CAF does not contain a CAF element."
+#: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
+msgid "This boleta belongs to a certification set."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
@@ -357,66 +417,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "VAT"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company RUT"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company address and commune"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company economic activity"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "company legal name"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "discount"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "line subtotal"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "net amount"
+#: code:addons/l10n_cl_dte_boleta/services/certification_set.py:0
+msgid "Unexpected SII issuer or sender."
 msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
 msgid "quantity"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "total"
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "valid SII activity code"
 msgstr ""

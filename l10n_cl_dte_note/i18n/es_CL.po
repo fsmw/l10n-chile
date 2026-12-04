@@ -1,15 +1,10 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_note
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 21:00+0000\n"
-"PO-Revision-Date: 2026-11-02 21:00+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,23 +14,42 @@ msgstr ""
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
-msgid "A DTE credit note requires an accepted Demo source."
+msgid "A DTE credit note cannot reference another credit or debit note."
 msgstr ""
-"La nota de crédito DTE requiere un documento de origen aceptado en modo "
-"Demo."
+"Una nota de crédito DTE no puede hacer referencia a otra nota de crédito o "
+"débito."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
+msgid ""
+"A DTE credit note requires a source accepted in the company's current SII "
+"mode."
+msgstr ""
+"Una nota de crédito DTE requiere un origen aceptado en el modo SII vigente "
+"de la compañía."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/wizards/account_debit_note.py:0
-msgid "A DTE debit note requires an accepted Demo source."
+msgid ""
+"A DTE debit note requires a source accepted in the company's current SII "
+"mode."
 msgstr ""
-"La nota de débito DTE requiere un documento de origen aceptado en modo Demo."
+"Una nota de débito DTE requiere un origen aceptado en el modo SII vigente de"
+" la compañía."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "A DTE note line supports one additional SII tax."
+msgstr "Una línea de nota DTE admite un impuesto adicional del SII."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_xml_composer.py:0
-msgid "A DTE note must be type 61/56 and have exactly one reference."
-msgstr "La nota DTE debe ser tipo 61 o 56 y tener una sola referencia."
+msgid "A DTE note must be type 61/56 and have one or two references."
+msgstr "Una nota DTE debe ser de tipo 61/56 y tener una o dos referencias."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -67,6 +81,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
+msgid "A DTE note needs one posted accounting source."
+msgstr "Una nota DTE requiere un origen contable publicado."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/models/account_move.py:0
 msgid "A DTE note operation and reason require a referenced DTE."
 msgstr ""
@@ -77,6 +97,12 @@ msgstr ""
 #: code:addons/l10n_cl_dte_note/models/electronic_submission.py:0
 msgid "A DTE note submission requires exactly one signed XML artifact."
 msgstr "El envío de la nota DTE requiere exactamente un archivo XML firmado."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "A DTE note supports at most 60 details."
+msgstr "Una nota DTE admite como máximo 60 detalles."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -92,6 +118,16 @@ msgstr ""
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "A cancellation must reverse every referenced fiscal detail."
 msgstr "La anulación debe revertir todos los detalles fiscales referenciados."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid ""
+"A certification note must reference an earlier signed DTE from the same "
+"assigned set."
+msgstr ""
+"Una nota de certificación debe referenciar un DTE firmado anterior del mismo"
+" set asignado."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -138,6 +174,13 @@ msgstr "La nota de débito debe aumentar el monto fiscal."
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "A debit note that increases amounts cannot carry a global discount."
+msgstr ""
+"Una nota de débito que aumenta montos no puede llevar descuento global."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid ""
 "A full cancellation is unavailable after another effective adjustment; "
 "create a credit for the remaining amount."
@@ -158,9 +201,22 @@ msgstr ""
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid "A note carries an additional SII tax absent from its root."
+msgstr "Una nota lleva un impuesto adicional del SII ausente en su origen."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
 msgid "A note effect references a missing original fiscal detail."
 msgstr ""
 "El efecto de la nota referencia un detalle fiscal original inexistente."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "A note global discount supports only 19% VAT or no tax."
+msgstr ""
+"El descuento global de una nota solo admite IVA de 19% o ningún impuesto."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -171,6 +227,15 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid ""
+"A note line must carry the same additional SII tax as its original DTE line."
+msgstr ""
+"Una línea de nota debe llevar el mismo impuesto adicional del SII que su "
+"línea original del DTE."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid ""
 "A partial DTE note supports at most 60 detail lines; split this adjustment "
@@ -178,16 +243,6 @@ msgid ""
 msgstr ""
 "La nota DTE parcial admite hasta 60 líneas de detalle; divida el ajuste en "
 "varias notas."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid ""
-"A partial DTE note supports at most 60 details; split this adjustment into "
-"multiple notes."
-msgstr ""
-"La nota DTE parcial admite hasta 60 detalles; divida el ajuste en varias "
-"notas."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -206,6 +261,12 @@ msgid "A posted DTE note requires a reference reason of 1 to 90 characters."
 msgstr ""
 "La nota DTE contabilizada requiere un motivo de referencia de 1 a 90 "
 "caracteres."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "A text correction must not change fiscal amounts."
+msgstr "Una corrección de texto no debe modificar los montos tributarios."
 
 #. module: l10n_cl_dte_note
 #: model:ir.model,name:l10n_cl_dte_note.model_account_move_reversal
@@ -236,7 +297,13 @@ msgstr "Una línea exenta de la nota no puede incluir IVA."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+#: code:addons/l10n_cl_dte_note/models/account_move.py:0
+msgid "An export adjustment requires a posted type 110 invoice."
+msgstr "Un ajuste de exportación requiere una factura publicada de tipo 110."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_adjustment.py:0
 msgid "CLP %(label)s must be an integer."
 msgstr "El monto CLP %(label)s debe ser un entero."
 
@@ -252,16 +319,10 @@ msgid "Cancel document"
 msgstr "Anular documento"
 
 #. module: l10n_cl_dte_note
-#: model:ir.model,name:l10n_cl_dte_note.model_l10n_cl_electronic_document
-msgid "Chilean Electronic Tax Document"
-msgstr "Documento Tributario Electrónico chileno"
-
-#. module: l10n_cl_dte_note
-#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_debit_note__dte_note_operation__amount
-#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_move__dte_note_operation__amount
-#: model:ir.model.fields.selection,name:l10n_cl_dte_note.selection__account_move_reversal__dte_note_operation__amount
-msgid "Correct amounts"
-msgstr "Corregir montos"
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid "Choose a valid DTE note operation."
+msgstr "Seleccione una operación de nota DTE válida."
 
 #. module: l10n_cl_dte_note
 #: model:ir.model.fields,field_description:l10n_cl_dte_note.field_account_bank_statement_line__dte_note_operation
@@ -296,13 +357,6 @@ msgstr "Envío DTE al SII"
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
-msgid "DTE credit and debit notes are available in Demo mode only."
-msgstr ""
-"Las notas de crédito y débito DTE solo están disponibles en modo Demo."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_xml_composer.py:0
 msgid "DTE note XML must be bytes without a DTD."
 msgstr "El XML de la nota DTE debe ser bytes y no contener una DTD."
@@ -323,19 +377,31 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "DTE notes require CLP and the Demo, Certification or Production mode."
+msgstr ""
+"Las notas DTE requieren CLP y el modo Demo, Certificación o Producción."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
-msgid "DTE notes are currently restricted to Demo evidence."
-msgstr "Actualmente, las notas DTE están limitadas a evidencia del modo Demo."
+msgid "DTE notes require a Demo, Certification or Production source."
+msgstr ""
+"Las notas DTE requieren un origen en modo Demo, Certificación o Producción."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid "DTE notes currently require CLP and Demo mode."
-msgstr "Actualmente, las notas DTE requieren CLP y el modo Demo."
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid ""
+"DTE notes support one fiscal reference; remove the other imported invoice "
+"references."
+msgstr ""
+"Las notas DTE admiten una sola referencia fiscal. Quite las demás "
+"referencias de factura importadas."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
 msgid "DTE notes support only 19% VAT and exempt lines."
 msgstr "Las notas DTE solo admiten IVA de 19 % y líneas exentas."
 
@@ -390,7 +456,7 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+#: code:addons/l10n_cl_dte_note/services/note_adjustment.py:0
 msgid "Exempt reversal"
 msgstr "Reversión exenta"
 
@@ -399,6 +465,12 @@ msgstr "Reversión exenta"
 #: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
 msgid "Existing DTE adjustments exceed the original fiscal amount."
 msgstr "Los ajustes DTE existentes exceden el monto fiscal original."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/models/account_move.py:0
+msgid "Export adjustments are not available in this installation."
+msgstr "Los ajustes de exportación no están disponibles en esta instalación."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -412,20 +484,18 @@ msgstr ""
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/models/account_move_line.py:0
+msgid "Fiscal accounting details cannot be added after DTE evidence exists."
+msgstr ""
+"No se pueden agregar detalles contables después de crear evidencia DTE."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/models/account_move_line.py:0
 msgid ""
 "Fiscal accounting details cannot be deleted after DTE evidence has been "
 "created."
 msgstr ""
 "Los detalles contables fiscales no se pueden eliminar después de crear "
-"evidencia DTE."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/models/account_move.py:0
-msgid ""
-"Fiscal identity and lines cannot change after DTE evidence has been created."
-msgstr ""
-"La identidad fiscal y las líneas no se pueden modificar después de crear "
 "evidencia DTE."
 
 #. module: l10n_cl_dte_note
@@ -438,7 +508,7 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+#: code:addons/l10n_cl_dte_note/services/note_adjustment.py:0
 msgid "Full cancellation of referenced document"
 msgstr "Anulación total del documento referenciado"
 
@@ -452,16 +522,6 @@ msgstr ""
 "durable en Demo y evidencia conservada."
 
 #. module: l10n_cl_dte_note
-#: model:ir.model,name:l10n_cl_dte_note.model_account_move
-msgid "Journal Entry"
-msgstr "Asiento contable"
-
-#. module: l10n_cl_dte_note
-#: model:ir.model,name:l10n_cl_dte_note.model_account_move_line
-msgid "Journal Item"
-msgstr "Apunte contable"
-
-#. module: l10n_cl_dte_note
 #: model:ir.model.fields,field_description:l10n_cl_dte_note.field_l10n_cl_electronic_document__note_revision
 msgid "Note Revision"
 msgstr "Revisión de la nota"
@@ -470,6 +530,12 @@ msgstr "Revisión de la nota"
 #: model:ir.model.fields,field_description:l10n_cl_dte_note.field_l10n_cl_electronic_document__note_target_document_id
 msgid "Note Target DTE"
 msgstr "DTE objetivo de la nota"
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "Note additional SII taxes must be positive."
+msgstr "Los impuestos adicionales del SII de una nota deben ser positivos."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -515,6 +581,13 @@ msgstr "Solo un administrador DTE puede emitir notas de crédito o débito."
 #: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
 msgid "Only a DTE manager can serialize DTE note adjustments."
 msgstr "Solo un administrador DTE puede serializar ajustes de notas DTE."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+#: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
+msgid "Only a full cancellation is supported for a purchase invoice."
+msgstr "Solo se permite la anulación total de una factura de compra."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -587,6 +660,18 @@ msgstr "Devolver productos"
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/models/account_move.py:0
+msgid "Select at least one accessible accounting source."
+msgstr "Seleccione al menos un origen contable accesible."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/models/account_move.py:0
+msgid "Select one export invoice without mixed or multiple roots."
+msgstr "Seleccione una factura de exportación sin raíces mixtas ni múltiples."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/wizards/account_debit_note.py:0
 #: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
 msgid "Select one source document with exactly one issued DTE."
@@ -594,7 +679,7 @@ msgstr "Seleccione un documento de origen con exactamente un DTE emitido."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+#: code:addons/l10n_cl_dte_note/services/note_adjustment.py:0
 msgid "Taxable reversal"
 msgstr "Reversión afecta"
 
@@ -660,8 +745,8 @@ msgstr "La nota DTE no contiene el elemento Documento."
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_xml_composer.py:0
-msgid "The DTE note must contain one complete fiscal reference."
-msgstr "La nota DTE debe contener una referencia fiscal completa."
+msgid "The DTE note must contain complete fiscal references."
+msgstr "La nota DTE debe contener referencias tributarias completas."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -744,9 +829,45 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "The additional SII tax %(code)s has no detail line that carries it."
+msgstr ""
+"El impuesto adicional del SII %(code)s no tiene una línea de detalle que lo "
+"lleve."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "The additional SII tax rate of a note must match the referenced DTE."
+msgstr ""
+"La tasa del impuesto adicional del SII de una nota debe coincidir con el DTE"
+" referenciado."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid "The assigned-set reference context is invalid."
+msgstr "El contexto de referencia del set asignado es inválido."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "The cancellation must reverse every purchase line and VAT retention."
+msgstr ""
+"La anulación debe revertir todas las líneas de la compra y sus retenciones "
+"de IVA."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "The company RUT no longer matches the original DTE."
 msgstr "El RUT de la compañía ya no coincide con el DTE original."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_xml_composer.py:0
+msgid "The first certification reference must be SET."
+msgstr "La primera referencia de certificación debe ser SET."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -797,9 +918,26 @@ msgstr "La nota excede el monto %(component)s disponible."
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "The note exceeds the available additional SII tax %(code)s amount."
+msgstr ""
+"La nota supera el monto disponible del impuesto adicional del SII %(code)s."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "The note exceeds the available amount for an original detail line."
 msgstr ""
 "La nota excede el monto disponible para una línea de detalle original."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid ""
+"The note global discount lines must total %(taxable)s CLP on taxable details"
+" and %(exempt)s CLP on exempt details."
+msgstr ""
+"Las líneas de descuento global de la nota deben sumar %(taxable)s CLP en "
+"detalles afectos y %(exempt)s CLP en detalles exentos."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -840,9 +978,25 @@ msgstr "El DTE referenciado no tiene una instantánea de origen única."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
+msgid ""
+"The referenced DTE must be accepted in the company's current Demo, "
+"Certification or Production mode."
+msgstr ""
+"El DTE referenciado debe estar aceptado en el modo Demo, Certificación o "
+"Producción vigente de la compañía."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/models/account_move.py:0
 msgid "The referenced DTE must belong to the note company."
 msgstr "El DTE referenciado debe pertenecer a la compañía de la nota."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_xml_composer.py:0
+msgid "The referenced DTE note requires CodRef."
+msgstr "La nota DTE referenciada requiere CodRef."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -877,15 +1031,16 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
-msgid "The replacement-invoice workflow is not supported for issued DTEs."
-msgstr "El flujo de reemplazo por factura no se admite para DTE emitidos."
+#: code:addons/l10n_cl_dte_note/models/account_move.py:0
+msgid "The replacement-invoice workflow is not supported for export DTEs."
+msgstr ""
+"El flujo de factura de reemplazo no está admitido para DTE de exportación."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid "The returned quantity exceeds the remaining original quantity."
-msgstr "La cantidad devuelta excede la cantidad original restante."
+#: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
+msgid "The replacement-invoice workflow is not supported for issued DTEs."
+msgstr "El flujo de reemplazo por factura no se admite para DTE emitidos."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -926,26 +1081,26 @@ msgstr ""
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "This purchase invoice already has a cancellation."
+msgstr "Esta factura de compra ya tiene una anulación."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "Use one accounting detail for each original DTE line."
 msgstr "Use un detalle contable por cada línea DTE original."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_reference_service.py:0
-msgid "DTE notes support one fiscal reference; remove the other imported invoice references."
-msgstr "Las notas DTE admiten una sola referencia fiscal. Quite las demás referencias de factura importadas."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/wizards/account_move_reversal.py:0
-msgid "A DTE credit note cannot reference another credit or debit note."
-msgstr "Una nota de crédito DTE no puede hacer referencia a otra nota de crédito o débito."
 
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
 msgid "You cannot adjust a DTE outside your allowed companies."
 msgstr "No puede ajustar un DTE fuera de las compañías permitidas."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
+msgid "additional tax"
+msgstr "impuesto adicional"
 
 #. module: l10n_cl_dte_note
 #. odoo-python
@@ -970,16 +1125,3 @@ msgstr "monto del impuesto"
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "total amount"
 msgstr "monto total"
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/models/account_move.py:0
-msgid "A move with DTE evidence cannot be deleted."
-msgstr "No se puede eliminar un asiento con evidencia DTE."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
-#: code:addons/l10n_cl_dte_note/models/account_move_line.py:0
-msgid "Fiscal accounting details cannot be added after DTE evidence exists."
-msgstr ""
-"No se pueden agregar detalles contables después de crear evidencia DTE."

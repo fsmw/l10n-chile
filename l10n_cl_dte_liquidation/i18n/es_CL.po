@@ -1,0 +1,295 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__30
+msgid "30 - Invoice"
+msgstr "30 - Factura"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__32
+msgid "32 - Exempt invoice"
+msgstr "32 - Factura exenta"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__35
+msgid "35 - Receipt"
+msgstr "35 - Boleta"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__38
+msgid "38 - Exempt receipt"
+msgstr "38 - Boleta exenta"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__55
+msgid "55 - Debit note"
+msgstr "55 - Nota de débito"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_settled_document_code__99
+msgid "99 - Advance or other transaction"
+msgstr "99 - Anticipo u otra operación"
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "A DTE 43 needs between one and 20 commission or other charge lines."
+msgstr "Un DTE 43 requiere entre una y 20 líneas de comisión u otro cargo."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "A DTE 43 needs between one and 60 detail lines."
+msgstr "Un DTE 43 requiere entre una y 60 líneas de detalle."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"A settlement invoice DTE 43 is issued from a posted vendor bill of the "
+"principal."
+msgstr ""
+"La liquidación-factura DTE 43 se emite desde una factura de proveedor "
+"publicada del mandante."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "A settlement invoice DTE 43 must be in the company currency."
+msgstr "La liquidación-factura DTE 43 debe estar en la moneda de la compañía."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"A settlement invoice DTE 43 needs between 1 and 20 lines flagged as a "
+"commission or other charge."
+msgstr ""
+"Una liquidación-factura DTE 43 requiere entre 1 y 20 líneas marcadas como "
+"comisión u otro cargo."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"A settlement invoice cannot carry line discounts; enter the net unit price "
+"of the settled operation."
+msgstr ""
+"La liquidación-factura no admite descuentos por línea; indique el precio "
+"unitario neto de la operación liquidada."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields,field_description:l10n_cl_dte_liquidation.field_account_move_line__dte_liquidation_charge
+msgid "Agent Charge"
+msgstr "Cargo del agente"
+
+#. module: l10n_cl_dte_liquidation
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_liquidation.view_move_form_dte_liquidation
+msgid ""
+"As commission agent, the company issues this settlement invoice\n"
+"                    DTE 43 to the principal. Enter the operations made on the\n"
+"                    principal's behalf as positive lines with their settled document\n"
+"                    type and the 19% purchase VAT or no VAT; enter each commission or\n"
+"                    other charge as a negative line flagged as an agent charge, with\n"
+"                    the 19% sales VAT or no VAT."
+msgstr ""
+"Como agente comisionista, la compañía emite esta liquidación-factura\n"
+"                    DTE 43 al mandante. Registre las operaciones realizadas por cuenta del\n"
+"                    mandante como líneas positivas con su tipo de documento liquidado\n"
+"                    y el IVA de compra de 19% o sin IVA; registre cada comisión u\n"
+"                    otro cargo como línea negativa marcada como cargo del agente, con\n"
+"                    el IVA de venta de 19% o sin IVA."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_liquidation_charge__c
+msgid "Commission"
+msgstr "Comisión"
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"Commission and other charge lines reduce the amount owed to the principal: "
+"enter them as negative lines."
+msgstr ""
+"Las líneas de comisión y otros cargos reducen el monto adeudado al mandante:"
+" regístrelas como líneas negativas."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Each commission or other charge needs a description."
+msgstr "Cada comisión u otro cargo requiere una descripción."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Each settled operation needs its settled document type."
+msgstr "Cada operación liquidada requiere su tipo de documento liquidado."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model,name:l10n_cl_dte_liquidation.model_l10n_latam_document_type
+msgid "Latam Document Type"
+msgstr "Tipo de documento Latam"
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields,help:l10n_cl_dte_liquidation.field_account_move_line__dte_liquidation_charge
+msgid ""
+"On a settlement invoice DTE 43, marks a negative line as the agent's "
+"commission or other charge (Comisiones block). Leave it empty on the settled"
+" operations."
+msgstr ""
+"En una liquidación-factura DTE 43, marca una línea negativa como comisión u "
+"otro cargo del agente (bloque Comisiones). Déjelo vacío en las operaciones "
+"liquidadas."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields,help:l10n_cl_dte_liquidation.field_account_move_line__dte_settled_document_code
+msgid ""
+"On a settlement invoice DTE 43, the SII type of the document that supported "
+"the operation made on behalf of the principal (TpoDocLiq)."
+msgstr ""
+"En una liquidación-factura DTE 43, el tipo SII del documento que respaldó la"
+" operación realizada por cuenta del mandante (TpoDocLiq)."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"On a settlement invoice, settled operations carry one 19% purchase VAT and "
+"commissions one 19% sales VAT, or no VAT."
+msgstr ""
+"En una liquidación-factura, las operaciones liquidadas llevan un IVA de "
+"compra de 19% y las comisiones un IVA de venta de 19%, o ningún IVA."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_liquidation.selection__account_move_line__dte_liquidation_charge__o
+msgid "Other charge"
+msgstr "Otro cargo"
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: enter a name for the DTE recipient."
+msgstr "Mandante: indique un nombre para el receptor del DTE."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: enter a valid Chilean RUT."
+msgstr "Mandante: indique un RUT chileno válido."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: enter the address."
+msgstr "Mandante: indique la dirección."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: enter the commune."
+msgstr "Mandante: indique la comuna."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: enter the economic activity (giro)."
+msgstr "Mandante: indique la actividad económica (giro)."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "Principal: the principal cannot be the issuing company."
+msgstr "Mandante: el mandante no puede ser la compañía emisora."
+
+#. module: l10n_cl_dte_liquidation
+#: model:ir.model.fields,field_description:l10n_cl_dte_liquidation.field_account_move_line__dte_settled_document_code
+msgid "Settled Document Type"
+msgstr "Tipo de documento liquidado"
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"Settled operations must be positive lines; negative settled operations are "
+"not supported yet."
+msgstr ""
+"Las operaciones liquidadas deben ser líneas positivas; las operaciones "
+"liquidadas negativas aún no se admiten."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The XML must be a SII settlement invoice DTE."
+msgstr "El XML debe ser un DTE de liquidación-factura del SII."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"The posted commission VAT differs from 19% of each commission line; round "
+"taxes per line."
+msgstr ""
+"El IVA de comisiones registrado difiere del 19% de cada línea de comisión; "
+"redondee los impuestos por línea."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The settlement invoice TED placeholder is invalid."
+msgstr "El marcador TED de la liquidación-factura es inválido."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The settlement invoice document type is not 43."
+msgstr "El tipo de documento de la liquidación-factura no es 43."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The settlement invoice does not comply with the SII DTE v10 schema: %s"
+msgstr "La liquidación-factura no cumple el esquema DTE v10 del SII: %s"
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid ""
+"The settlement invoice lines and taxes do not reconcile to the posted bill "
+"amounts."
+msgstr ""
+"Las líneas e impuestos de la liquidación-factura no cuadran con los montos "
+"registrados de la factura."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid "The settlement invoice snapshot must be a mapping."
+msgstr "La instantánea de la liquidación-factura debe ser un diccionario."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_xml_composer.py:0
+msgid ""
+"The settlement invoice totals differ from its detail and commission lines."
+msgstr ""
+"Los totales de la liquidación-factura difieren de sus líneas de detalle y "
+"comisión."
+
+#. module: l10n_cl_dte_liquidation
+#. odoo-python
+#: code:addons/l10n_cl_dte_liquidation/services/liquidation_snapshot.py:0
+msgid "The taxable settled operations have no posted VAT amount."
+msgstr "Las operaciones liquidadas afectas no tienen monto de IVA registrado."

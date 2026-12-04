@@ -1,0 +1,762 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_line_search
+msgid "Account Type"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__account_type
+msgid ""
+"Account Type is used for information purpose, to generate country-specific "
+"legal reports, and set the rules to close a fiscal year and generate opening"
+" entries."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_line_search
+msgid "Accounts"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__tag_ids
+msgid "Additional Tags"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__credit
+msgid "Adds to Total Credits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__debit
+msgid "Adds to Total Debits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__withholding
+msgid "Adds to Withholdings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__amount_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__amount_code
+msgid "Amount Box"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__amount_source
+msgid "Amount Source"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__apply_proportional_factor
+msgid "Apply Proportional Factor"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__sign__1
+msgid "As Reported"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__assets
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Assets"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__amount_source__base
+msgid "Base Lines with Tags"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__box_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__line_type__box
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_f29
+msgid "Box"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.ui.menu,name:l10n_cl_dte_tax_reports.menu_l10n_cl_tax_reports
+msgid "Chile"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
+msgid "Chilean F29 Worksheet"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_common_use
+msgid "Common-use VAT on documents received (proportional)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_fixed_asset_common
+msgid "Common-use fixed asset VAT (proportional)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_report_form
+msgid "Compute"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_f29
+msgid "Concept"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__count_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__count_code
+msgid "Count Box"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__credit_balance
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Credit Balance"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__previous_credit_remainder
+msgid "Credit Remainder from Previous Period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_credit_note
+msgid "Credit notes issued"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_credit_note
+msgid "Credit notes received"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Credit remainder from previous period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__move_scope__sale
+msgid "Customer Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__debit
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Debit"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__debit_balance
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Debit Balance"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_debit_note
+msgid "Debit notes issued"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_debit_note
+msgid "Debit notes received"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__total
+msgid "Determination"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__document_type_ids
+msgid "Document Types"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.actions.act_window,name:l10n_cl_dte_tax_reports.action_eight_column_balance
+#: model:ir.actions.act_window,name:l10n_cl_dte_tax_reports.action_eight_column_balance_line
+#: model:ir.actions.report,name:l10n_cl_dte_tax_reports.action_report_eight_column_balance
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_l10n_cl_eight_column_balance
+#: model:ir.ui.menu,name:l10n_cl_dte_tax_reports.menu_eight_column_balance
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_line_pivot
+msgid "Eight-Column Balance"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/eight_column_balance.py:0
+msgid "Eight-Column Balance %(date_from)s - %(date_to)s"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_l10n_cl_eight_column_balance_line
+msgid "Eight-Column Balance Line"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_exempt
+msgid "Exempt invoices and receipts issued"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_export
+msgid "Export documents"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_box_form
+msgid "F29 Box"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.actions.act_window,name:l10n_cl_dte_tax_reports.action_f29_box
+#: model:ir.ui.menu,name:l10n_cl_dte_tax_reports.menu_f29_box
+msgid "F29 Boxes"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_l10n_cl_f29_report
+msgid "F29 Monthly VAT Worksheet"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_l10n_cl_f29_report_line
+msgid "F29 Monthly VAT Worksheet Line"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.actions.act_window,name:l10n_cl_dte_tax_reports.action_f29_report
+#: model:ir.actions.report,name:l10n_cl_dte_tax_reports.action_report_f29
+#: model:ir.ui.menu,name:l10n_cl_dte_tax_reports.menu_f29_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_f29
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_report_form
+msgid "F29 Worksheet"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model,name:l10n_cl_dte_tax_reports.model_l10n_cl_f29_box
+msgid "F29 Worksheet Box"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_fixed_asset
+msgid "Fixed asset invoices received"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__gains
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Gains"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__section__info
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__info
+msgid "Informative"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__sign__-1
+msgid "Inverted"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_invoice
+msgid "Invoices issued"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_invoice
+msgid "Invoices received with recoverable VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__document_type_ids
+msgid "Leave empty to use every document type."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__company_id
+msgid "Leave empty to use this box in every company."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__liabilities
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Liabilities"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__line_type
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__line_type
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_line_search
+msgid "Line Type"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/eight_column_balance.py:0
+msgid "Loss for the period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__losses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Losses"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_res_company__l10n_cl_f29_ppm_rate
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_res_config_settings__l10n_cl_f29_ppm_rate
+msgid ""
+"Monthly provisional payment (PPM) rate applied to the net sales of the "
+"period in the F29 worksheet."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
+msgid "Monthly provisional payment rate on net sales."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__move_scope
+msgid "Move Scope"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__apply_proportional_factor
+msgid ""
+"Multiply the amount by the company proportional factor (common-use VAT "
+"credit)."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__amount_source__none
+msgid "No Amount (Count Only)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__none
+msgid "None"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_report_form
+msgid "Other Taxes"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__ppm_amount
+msgid "PPM"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "PPM (rate %s%%)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__ppm_base
+msgid "PPM Base"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__ppm_rate
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_res_company__l10n_cl_f29_ppm_rate
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_res_config_settings__l10n_cl_f29_ppm_rate
+msgid "PPM Rate (%)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "PPM base (net sales)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
+msgid "PPM rate"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Please enter a valid year."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_report_form
+msgid "Print PDF"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/eight_column_balance.py:0
+msgid "Profit for the period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__proportional_factor
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_res_company__l10n_cl_f29_proportional_factor
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_res_config_settings__l10n_cl_f29_proportional_factor
+msgid "Proportional Factor (%)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
+msgid "Proportional factor"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_purchase_not_recoverable
+msgid "Purchases without right to VAT credit (net amount)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_receipt
+msgid "Receipts issued"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__credit_reduce
+msgid "Reduces Total Credits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__total_effect__debit_reduce
+msgid "Reduces Total Debits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__credit_remainder
+msgid "Remaining Credit for Next Period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__previous_credit_remainder
+msgid "Remaining VAT credit carried over from the previous F29 (box 504)."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Remaining credit for next period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__report_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__report_id
+msgid "Report"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_eight_column_balance_line__line_type__result
+msgid "Result of the Period"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__amount_code
+msgid "SII F29 box holding the amount."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__count_code
+msgid "SII F29 box holding the number of documents."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_withholding_second_category
+msgid "Second category income tax withheld (fees)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_res_company__l10n_cl_f29_proportional_factor
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_res_config_settings__l10n_cl_f29_proportional_factor
+msgid ""
+"Share of the common-use VAT credit that may be used as tax credit in the F29"
+" worksheet."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_eight_column_balance
+msgid "Subtotal"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__tag_names
+msgid "Tag Names"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__amount_source__tax
+msgid "Tax Lines with Tags"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_f29_box_form
+msgid "Tax Tags"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__tag_names
+msgid ""
+"Tax report tag names, one per line, without the +/- sign (e.g. 'IVA Debito "
+"Fiscal'). Both signed tags are used."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/eight_column_balance.py:0
+msgid "The start date must be before the end date."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_assets
+msgid "Total Assets"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_credit
+msgid "Total Credit"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_credit_balance
+msgid "Total Credit Balance"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__total_credits
+msgid "Total Credits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_debit
+msgid "Total Debit"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_debit_balance
+msgid "Total Debit Balance"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__total_debits
+msgid "Total Debits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__total_effect
+msgid "Total Effect"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_gains
+msgid "Total Gains"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_liabilities
+msgid "Total Liabilities"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance__total_losses
+msgid "Total Losses"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__total_payable
+msgid "Total Payable"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__total_withholdings
+msgid "Total Withholdings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Total credits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Total debits"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Total to pay"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "Total withholdings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_eight_column_balance_line__line_type__unallocated
+msgid "Unallocated Earnings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/eight_column_balance.py:0
+msgid "Unallocated earnings (previous periods)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__amount_source__untaxed
+msgid "Untaxed Amount of the Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
+msgid "Usable share of the common-use VAT credit."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__sign
+msgid ""
+"Use 'Inverted' to show negative balances (credit notes, withholdings) as "
+"positive amounts on the form."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__section__purchase
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__purchase
+msgid "VAT Credits (Purchases)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__section__sale
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__sale
+msgid "VAT Debits (Sales)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__vat_payable
+msgid "VAT Payable"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#. odoo-python
+#: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
+msgid "VAT payable"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_withholding_vat_total
+msgid "VAT withheld on purchase invoices (total retention)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__move_scope__purchase
+msgid "Vendor Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_form
+msgid "View"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__section__withholding
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__withholding
+msgid "Withholdings"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.report_f29
+msgid ""
+"Worksheet computed from posted journal entries. Check the\n"
+"                            amounts against the Purchase and Sales Register (RCV)\n"
+"                            before filing the F29 form."
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__4
+msgid "abril"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__8
+msgid "agosto"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__12
+msgid "diciembre"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__1
+msgid "enero"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__2
+msgid "febrero"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__7
+msgid "julio"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__6
+msgid "junio"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__3
+msgid "marzo"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__5
+msgid "mayo"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__11
+msgid "noviembre"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__10
+msgid "octubre"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report__month__9
+msgid "septiembre"
+msgstr ""

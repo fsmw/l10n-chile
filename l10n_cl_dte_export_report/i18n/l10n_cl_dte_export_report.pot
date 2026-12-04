@@ -1,0 +1,46 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid ""
+"/\n"
+"                            <span>PESO CL</span>"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "<strong>Datos de exportación</strong>"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "Moneda"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "País de destino"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "País receptor"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "Referencia"
+msgstr ""
+
+#. module: l10n_cl_dte_export_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_export_report.report_invoice_document_dte_export
+msgid "Tipo de cambio / Total en pesos"
+msgstr ""

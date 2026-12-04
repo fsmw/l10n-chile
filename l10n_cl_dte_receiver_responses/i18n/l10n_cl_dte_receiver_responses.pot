@@ -1,0 +1,525 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:mail.template,body_html:l10n_cl_dte_receiver_responses.mail_template_exchange_response
+msgid ""
+"<div>\n"
+"                <p>\n"
+"        Attached is the signed electronic exchange response\n"
+"        <t t-out=\"object.filename or ''\"/>\n"
+"        that <t t-out=\"object.company_id.name or ''\"/>\n"
+"        (RUT <t t-out=\"object.responder_vat or ''\"/>) sends for the\n"
+"        electronic tax documents issued by RUT\n"
+"        <t t-out=\"object.supplier_vat or ''\"/>.\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_res_company__l10n_cl_dte_exchange_auto_send
+msgid ""
+"After an ACD, RCD or ERM action is registered with SII, sign and email the "
+"matching RespuestaDTE or EnvioRecibos to the supplier. When disabled, the "
+"response is only offered."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Answer the DTEs of one supplier, company and environment at once."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__trigger__registry_auto
+msgid "Automatic After SII Registry"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Choose a commercial result or a receipt of goods."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__result_state
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_response__exchange_kind__result
+msgid "Commercial Result"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__kind__result
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange_wizard__kind__result
+msgid "Commercial Result (ResultadoDTE)"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "DTE type %(code)s has no exchange response format."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:mail.template,name:l10n_cl_dte_receiver_responses.mail_template_exchange_response
+msgid "DTE: Exchange Response to Supplier"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_res_company__l10n_cl_dte_exchange_site
+msgid ""
+"Default place (Recinto) declared in Law 19.983 receipts. The company address"
+" is used when it is empty."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "Each signed element needs a unique ID."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_document_view_form
+msgid "Email Commercial Result"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_document.py:0
+#: model:ir.actions.act_window,name:l10n_cl_dte_receiver_responses.incoming_document_exchange_wizard_action
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_response_view_form
+msgid "Email Exchange Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_res_company__l10n_cl_dte_exchange_auto_send
+msgid "Email Exchange Responses After SII Registry"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_document_view_form
+msgid "Email Goods Receipt"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte_exchange_wizard
+msgid "Email Incoming DTE Exchange Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_document_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_import_view_form
+msgid "Email Reception Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid "Email the same signed XML to the supplier again?"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__send_now
+msgid "Email the signed response now."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__kind__reception
+msgid "Envelope Reception (RecepcionEnvio)"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__exchange_id
+msgid "Exchange"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_response__exchange_kind
+msgid "Exchange Kind"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_response__exchange_line_id
+msgid "Exchange Line"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+#: model:ir.actions.act_window,name:l10n_cl_dte_receiver_responses.incoming_exchange_action
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte__exchange_line_ids
+#: model:ir.ui.menu,name:l10n_cl_dte_receiver_responses.menu_incoming_exchange
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_document_view_form
+msgid "Exchange Responses"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.view_company_form_dte_exchange
+msgid "Exchange Responses to Suppliers"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange_line.py:0
+msgid "Exchange response details are created when signing."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange_line.py:0
+msgid "Exchange response details are immutable."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange_line.py:0
+msgid "Exchange response details must be retained."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Exchange response evidence must be retained."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Exchange responses are prepared from incoming DTEs."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid ""
+"Exchange responses are signed only in the Certification or Production SII "
+"environment."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__send_error
+msgid "Failure Reason"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__send_error
+msgid ""
+"Failure reason. This is usually the exception thrown by the email server, "
+"stored to ease the debugging of mailing issues."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__gloss
+msgid "Gloss"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_res_company__l10n_cl_dte_exchange_site
+msgid "Goods Receipt Place"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte_exchange
+msgid "Incoming DTE Exchange Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte_exchange_line
+msgid "Incoming DTE Exchange Response Detail"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model,name:l10n_cl_dte_receiver_responses.model_l10n_cl_incoming_dte_import
+msgid "Incoming DTE Import Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__mail_id
+msgid "Last Email"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__last_sent_at
+msgid "Last Sent At"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.exchange_wizard_view_form
+msgid ""
+"One signed response is prepared per supplier. A DTE that already has a "
+"response of this kind keeps it; use Resend on that response to email it "
+"again."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Only a DTE manager can send exchange responses."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_response.py:0
+msgid "Only a registered ACD, RCD or ERM action has an emailed response."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__site
+msgid "Place (Recinto) where the goods or services were received."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__site
+msgid "Receipt Place"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_response__exchange_kind__receipt
+msgid "Receipt of Goods"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange__kind__receipt
+#: model:ir.model.fields.selection,name:l10n_cl_dte_receiver_responses.selection__l10n_cl_incoming_dte_exchange_wizard__kind__receipt
+msgid "Receipt of Goods or Services (EnvioRecibos)"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__import_id
+msgid "Received File"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_import__exchange_ids
+msgid "Reception Responses"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__recipient_email
+msgid "Recipient Email"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__registry_response_id
+msgid "Registry Response"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid "Resend"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Review incoming DTE %(name)s before answering it."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_document.py:0
+msgid "Review the incoming DTEs before answering them."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__registry_response_id
+msgid "SII Registry Action"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/wizards/exchange_wizard.py:0
+msgid "Select the incoming DTEs to answer."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__send_count
+msgid "Send Count"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__send_now
+msgid "Send Now"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Send the response before resending it."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Set the company RUT before answering a supplier."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Set the place where the goods or services were received."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Set the supplier's DTE exchange email before sending the response."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__signed_at
+msgid "Signed At"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "Signed exchange responses are immutable."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__signer_vat
+msgid "Signer RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_receiver_responses.incoming_exchange_view_form
+msgid ""
+"Since Law 20.956 the legal acceptance or claim of a DTE is the SII registry "
+"action. This signed XML is the commercial exchange response emailed to the "
+"supplier."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_line__status_code
+msgid "Status Code"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__recipient_email
+msgid "Supplier DTE exchange mailbox. It can be corrected before sending."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__supplier_vat
+msgid "Supplier RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,help:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange_wizard__gloss
+msgid ""
+"Text of EstadoDTEGlosa. The standard text of the result is used when it is "
+"empty."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange XML signature is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange response does not match %(schema)s: %(error)s"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange response needs exactly one %(name)s."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange signature algorithms are unsupported."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange signature does not reference its element."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange signature has invalid Base64."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/services/exchange_signer.py:0
+msgid "The exchange signature namespace is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "The received XML cannot be answered: %(error)s"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "The received file does not identify its issuer."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "The recipient can only change before sending."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "The stored exchange XML does not match its digest."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "The stored received XML does not match its digest."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_document.py:0
+msgid "This DTE was not received in an imported file."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#. odoo-python
+#: code:addons/l10n_cl_dte_receiver_responses/models/incoming_exchange.py:0
+msgid "This response was already emailed. Use Resend to send it again."
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__trigger
+msgid "Trigger"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:ir.model.fields,field_description:l10n_cl_dte_receiver_responses.field_l10n_cl_incoming_dte_exchange__xml_sha256
+msgid "XML SHA-256"
+msgstr ""
+
+#. module: l10n_cl_dte_receiver_responses
+#: model:mail.template,subject:l10n_cl_dte_receiver_responses.mail_template_exchange_response
+msgid ""
+"{{ object.company_id.name }} - {{ object.filename or 'DTE exchange response'"
+" }}"
+msgstr ""

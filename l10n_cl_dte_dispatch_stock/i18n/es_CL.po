@@ -1,0 +1,70 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_stock.view_picking_form_dte_dispatch
+msgid "Create Dispatch Guide"
+msgstr "Crear guía de despacho"
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_stock.field_l10n_cl_dte_dispatch__picking_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_dispatch_stock.selection__l10n_cl_dte_dispatch__source_kind__stock_picking
+msgid "Delivery"
+msgstr "Entrega"
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch_stock.field_res_company__dte_dispatch_valued
+msgid ""
+"Dispatch guides created from deliveries state the price of each item. "
+"Disable to issue unvalued guides."
+msgstr ""
+"Las guías de despacho creadas desde entregas indican el precio de cada ítem."
+" Desactive para emitir guías sin valor."
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model,name:l10n_cl_dte_dispatch_stock.model_l10n_cl_dte_dispatch
+msgid "Electronic dispatch guide (DTE 52)"
+msgstr "Guía de despacho electrónica (DTE 52)"
+
+#. module: l10n_cl_dte_dispatch_stock
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_stock/models/stock_picking.py:0
+msgid "Only a validated delivery can have a dispatch guide."
+msgstr "Solo una entrega validada puede tener guía de despacho."
+
+#. module: l10n_cl_dte_dispatch_stock
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_stock/models/stock_picking.py:0
+msgid "Set the customer of the delivery first."
+msgstr "Primero indique el cliente de la entrega."
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_stock.field_l10n_cl_dte_dispatch__source_kind
+msgid "Source Kind"
+msgstr "Tipo de origen"
+
+#. module: l10n_cl_dte_dispatch_stock
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_stock/models/stock_picking.py:0
+msgid "This delivery already has a dispatch guide."
+msgstr "Esta entrega ya tiene una guía de despacho."
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model,name:l10n_cl_dte_dispatch_stock.model_stock_picking
+msgid "Transfer"
+msgstr "Transferencia"
+
+#. module: l10n_cl_dte_dispatch_stock
+#: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_stock.field_res_company__dte_dispatch_valued
+msgid "Valued Dispatch Guides"
+msgstr "Guías de despacho valoradas"

@@ -1,0 +1,330 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid ""
+"A Demo CAF for type %(code)s already exists and is not a single validated "
+"synthetic CAF. Review it before continuing."
+msgstr ""
+"Ya existe un CAF Demo para el tipo %(code)s y no es un único CAF sintético "
+"validado. Revíselo antes de continuar."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "A document with an issued DTE cannot be deleted."
+msgstr "Un documento con un DTE emitido no se puede eliminar."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "All selected Demo CAFs and the signing profile already exist."
+msgstr "Todos los CAF Demo seleccionados y el perfil de firma ya existen."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__allowed_document_type_ids
+msgid "Allowed Document Type"
+msgstr "Tipo de documento permitido"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid ""
+"An existing Demo signing profile is not synthetic and active. Review it "
+"before creating synthetic material; it was not changed."
+msgstr ""
+"Un perfil de firma Demo existente no es sintético ni está activo. Revíselo "
+"antes de crear material sintético; no se modificó."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_account.selection__account_payment_term__l10n_cl_sii_code__1
+msgid "Cash payment"
+msgstr "Pago en efectivo"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__folio
+msgid "Cited document number."
+msgstr "Número del documento citado."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "Confirm that the generated fiscal materials are synthetic."
+msgstr "Confirme que los materiales tributarios generados son sintéticos."
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_dte_demo_setup_wizard_form
+msgid "Create Synthetic Demo Configuration"
+msgstr "Crear configuración Demo sintética"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "DTE Demo Configuration"
+msgstr "Configuración Demo del DTE"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_document_type_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_document_type_code
+msgid "DTE Document Type Code"
+msgstr "Código del tipo de documento DTE"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "DTE document type %(code)s is not supported by this issuance flow."
+msgstr ""
+"El tipo de documento DTE %(code)s no está admitido por este flujo de "
+"emisión."
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_move_form_dte_issuance
+msgid ""
+"DTE issuance is unavailable for this accounting document or selected DTE type.\n"
+"                    Check that the document is posted and its fiscal configuration is complete."
+msgstr ""
+"La emisión de DTE no está disponible para este documento contable o el tipo de DTE seleccionado.\n"
+"                    Compruebe que el documento esté publicado y su configuración tributaria completa."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__document_type_ids
+msgid "DTE types for synthetic CAFs"
+msgstr "Tipos de DTE para CAF sintéticos"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_account_bank_statement_line__dte_reference_ids
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_account_move__dte_reference_ids
+msgid "Documents cited in the DTE, such as a purchase order or HES."
+msgstr "Documentos citados en el DTE, como una orden de compra o una HES."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_issuance_available
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_issuance_available
+msgid "Dte Issuance Available"
+msgstr "Emisión de DTE disponible"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__confirm_synthetic_data
+msgid "I understand these are synthetic Demo-only fiscal materials"
+msgstr ""
+"Entiendo que estos son materiales tributarios sintéticos solo para Demo"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "Load a current validated CAF for DTE type %(code)s before issuance."
+msgstr ""
+"Cargue un CAF validado vigente para el tipo de DTE %(code)s antes de emitir."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/res_company.py:0
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "Only a DTE manager can prepare Demo configuration."
+msgstr "Solo un administrador de DTE puede preparar la configuración Demo."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "Only posted customer documents can issue a DTE."
+msgstr "Solo documentos de cliente publicados pueden emitir un DTE."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "Only supported Chilean DTE types can receive a synthetic CAF."
+msgstr ""
+"Solo los tipos de DTE chilenos admitidos pueden recibir un CAF sintético."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_account_payment_term
+msgid "Payment Terms"
+msgstr "Condiciones de pago"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_account_payment_term__l10n_cl_sii_code
+msgid "Payment form reported in Chilean electronic invoices."
+msgstr "Forma de pago informada en las facturas electrónicas chilenas."
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_company_form_dte_demo_setup
+msgid "Prepare Demo Configuration"
+msgstr "Preparar configuración Demo"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_dte_demo_setup_wizard_form
+msgid "Prepare Synthetic DTE Demo Configuration"
+msgstr "Preparar configuración Demo sintética de DTE"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/invoice_reference.py:0
+msgid "References cannot change after the DTE has been issued."
+msgstr "Las referencias no pueden cambiar después de emitido el DTE."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_bank_statement_line__dte_reference_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_move__dte_reference_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_move_form_dte_issuance
+msgid "SII References"
+msgstr "Referencias del SII"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_l10n_cl_dte_invoice_reference__document_type_id
+msgid "SII document type of the cited document (TpoDocRef)."
+msgstr "Tipo de documento SII del documento citado (TpoDocRef)."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_account_payment_term__l10n_cl_sii_code
+msgid "SII payment form"
+msgstr "Forma de pago SII"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "SYNTHETIC DEMO CAF type %(code)s for %(company)s"
+msgstr "CAF DEMO SINTÉTICO tipo %(code)s para %(company)s"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "SYNTHETIC DEMO certificate for %s"
+msgstr "Certificado DEMO SINTÉTICO para %s"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "SYNTHETIC DEMO signing profile for %s"
+msgstr "Perfil de firma DEMO SINTÉTICO para %s"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "SYNTHETIC DEMO trust key for %s"
+msgstr "Llave de confianza DEMO SINTÉTICA para %s"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid "Select a Chilean DTE document type before issuing."
+msgstr "Seleccione un tipo de documento DTE chileno antes de emitir."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "Select at least one Chilean DTE type for synthetic CAF creation."
+msgstr "Seleccione al menos un tipo de DTE chileno para crear CAF sintéticos."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,help:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__document_type_ids
+msgid ""
+"Select the Chilean DTE types for which Demo CAF authorizations are "
+"generated."
+msgstr ""
+"Seleccione los tipos de DTE chilenos para los que se generan autorizaciones "
+"CAF Demo."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid ""
+"Set a valid Chilean company RUT before generating the synthetic Demo CAF."
+msgstr ""
+"Indique un RUT chileno válido de la compañía antes de generar el CAF Demo "
+"sintético."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/res_company.py:0
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid "Set the company's DTE SII environment to Demo first."
+msgstr "Primero configure el entorno SII de la compañía como Demo."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_electronic_document__source_move_id
+msgid "Source Move"
+msgstr "Documento de origen"
+
+#. module: l10n_cl_dte_account
+#: model:ir.model,name:l10n_cl_dte_account.model_l10n_cl_dte_demo_setup_wizard
+msgid "Synthetic DTE Demo Configuration Wizard"
+msgstr "Asistente de configuración Demo sintética de DTE"
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/wizards/demo_setup_wizard.py:0
+msgid ""
+"Synthetic Demo configuration created: trust key %(key)s, validated CAF types"
+" %(codes)s, and signing profile for %(company)s."
+msgstr ""
+"Configuración Demo sintética creada: llave de confianza %(key)s, tipos de "
+"CAF validados %(codes)s y perfil de firma para %(company)s."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/electronic_document.py:0
+msgid "The DTE accounting source is immutable after creation."
+msgstr "El origen contable del DTE es inmutable después de su creación."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/services/dte_issuance_adapter.py:0
+msgid "The DTE adapter does not support this source model."
+msgstr "El adaptador de DTE no admite este modelo de origen."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.constraint,message:l10n_cl_dte_account.constraint_l10n_cl_dte_invoice_reference_folio_not_blank
+msgid "The cited document number is required."
+msgstr "El número del documento citado es obligatorio."
+
+#. module: l10n_cl_dte_account
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_account.view_dte_demo_setup_wizard_form
+msgid ""
+"This creates synthetic Demo CAFs for the selected DTE types,\n"
+"                    a trust key, and a disposable signing certificate for this\n"
+"                    company. CAF creation does not mean that every selected type\n"
+"                    can be issued from an invoice. Types 33 and 34 use the invoice\n"
+"                    adapter; types 39 and 41 require the separate Boletas addon.\n"
+"                    Other selected CAFs remain unavailable from customer invoices.\n"
+"                    All generated records are local\n"
+"                    simulation material and are never valid for Certification,\n"
+"                    Production, or submission to the SII."
+msgstr ""
+"Esto crea CAF Demo sintéticos para los tipos de DTE seleccionados,\n"
+"                    una llave de confianza y un certificado de firma desechable para esta\n"
+"                    compañía. Crear el CAF no significa que todos los tipos seleccionados\n"
+"                    puedan emitirse desde una factura. Los tipos 33 y 34 usan el adaptador\n"
+"                    de factura; los tipos 39 y 41 requieren el addon de Boletas.\n"
+"                    Los demás CAF seleccionados siguen no disponibles desde facturas de cliente.\n"
+"                    Todos los registros generados son material de\n"
+"                    simulación local y nunca son válidos para Certificación,\n"
+"                    Producción ni envío al SII."
+
+#. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid ""
+"This document has an issued DTE: its partner, date, type, lines and state "
+"cannot change. Issue a credit or debit note instead."
+msgstr ""
+"Este documento tiene un DTE emitido: su socio, fecha, tipo, líneas y estado "
+"no pueden cambiar. Emita en su lugar una nota de crédito o débito."
+
+#. module: l10n_cl_dte_account
+#: model:ir.model.fields.selection,name:l10n_cl_dte_account.selection__account_payment_term__l10n_cl_sii_code__3
+msgid "Without payment"
+msgstr "Sin pago"

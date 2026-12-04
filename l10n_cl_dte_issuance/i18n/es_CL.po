@@ -1,0 +1,84 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "%s is not a registered source of electronic tax documents."
+msgstr "%s no es un origen registrado de documentos tributarios electrónicos."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "A DTE already exists for this source and is not ready to resend."
+msgstr "Ya existe un DTE para este origen y no está listo para reenviarse."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "A signed DTE needs one signed XML artifact."
+msgstr "Un DTE firmado requiere un artefacto XML firmado."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "Only a signed DTE can be queued for submission."
+msgstr "Solo un DTE firmado puede encolarse para envío."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/tests/test_source_access.py:0
+msgid "Synthetic source policy denial"
+msgstr "Rechazo de política de origen sintético"
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "The DTE adapter returned an invalid source relation."
+msgstr "El adaptador de DTE devolvió una relación de origen inválida."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "The DTE adapter returned invalid document metadata."
+msgstr "El adaptador de DTE devolvió metadatos de documento inválidos."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid ""
+"The electronic document field %(field)s is not a Many2one relation to "
+"%(model)s."
+msgstr ""
+"El campo %(field)s del documento electrónico no es una relación Many2one con"
+" %(model)s."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "The existing DTE has no submission record."
+msgstr "El DTE existente no tiene registro de envío."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/dte_issuance_service.py:0
+msgid "The existing DTE is not ready to resume."
+msgstr "El DTE existente no está listo para reanudarse."
+
+#. module: l10n_cl_dte_issuance
+#. odoo-python
+#: code:addons/l10n_cl_dte_issuance/services/typed_source_registry.py:0
+msgid "Two source models cannot share one electronic document relation."
+msgstr ""
+"Dos modelos de origen no pueden compartir una misma relación de documento "
+"electrónico."

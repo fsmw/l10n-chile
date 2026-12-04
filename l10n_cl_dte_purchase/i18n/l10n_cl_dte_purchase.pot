@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "A VAT retention applies only to lines with 19% VAT."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "A purchase invoice DTE 46 cannot contain negative lines."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "A purchase invoice DTE 46 is issued from a posted vendor bill."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "A purchase invoice DTE 46 must be in the company currency."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"A purchase invoice supports only the total VAT retention (SII code 15 at "
+"19%) or a supported partial VAT retention; remove other withholdings such as"
+" second category taxes."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "A taxable purchase invoice must post its 19% VAT."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Additional SII taxes are not supported on a purchase invoice."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "An invoice line supports one VAT retention."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"Each taxable line of a purchase invoice must carry the total VAT retention "
+"(SII code 15 at 19%) or one supported partial VAT retention."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"SII VAT retention code %(code)s is not supported on a purchase invoice. "
+"Supported codes: %(codes)s."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"SII VAT retention code %(code)s requires a -%(rate)s%% percentage tax; "
+"%(tax)s does not match."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Supplier: enter a name for the DTE recipient."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Supplier: enter a valid Chilean RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Supplier: enter the seller address."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Supplier: enter the seller commune."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "Supplier: the seller cannot be the issuing company."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase.view_move_form_dte_purchase
+msgid ""
+"The company issues this purchase invoice DTE 46 on behalf of the\n"
+"                    supplier and retains its whole VAT. Taxable lines need 19% VAT and\n"
+"                    the total VAT retention; the supplier needs a valid Chilean RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The posted VAT retentions do not match the invoice lines."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The purchase invoice total does not reconcile to its taxes."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid "The retained VAT cannot exceed the posted 19% VAT."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"The retained VAT of SII code %(code)s does not match its %(rate)s%% rate."
+msgstr ""
+
+#. module: l10n_cl_dte_purchase
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase/services/purchase_snapshot.py:0
+msgid ""
+"The total VAT retention of a purchase invoice must equal its posted 19% VAT."
+msgstr ""

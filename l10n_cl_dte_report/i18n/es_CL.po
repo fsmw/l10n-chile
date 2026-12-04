@@ -1,15 +1,10 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_report
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:30+0000\n"
-"PO-Revision-Date: 2026-12-02 13:30+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,6 +25,15 @@ msgstr "'DTE-%s' % object.name"
 #: model:ir.actions.report,print_report_name:l10n_cl_dte_report.action_dte_print_sample
 msgid "'DTE-%s-%s' % (object.document_code, object.folio)"
 msgstr "\"DTE-%s-%s« % (object.document_code, object.folio)"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid ""
+".\n"
+"                                                    Verifique documento: www.sii.cl"
+msgstr ""
+".\n"
+"                                                    Verifique documento: www.sii.cl"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
@@ -78,14 +82,39 @@ msgid "<span>de</span>"
 msgstr "<span>de</span>"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
-msgid "<strong>Acuse de recibo</strong>"
-msgstr "<strong>Acuse de recibo</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>CIUDAD:</strong>"
+msgstr "<strong>CIUDAD:</strong>"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
-msgid "<strong>CEDIBLE</strong>"
-msgstr "<strong>CEDIBLE</strong>"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>COMUNA:</strong>"
+msgstr "<strong>COMUNA:</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>DIRECCIÓN:</strong>"
+msgstr "<strong>DIRECCIÓN:</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>FECHA VENCIMIENTO:</strong>"
+msgstr "<strong>FECHA VENCIMIENTO:</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>GIRO:</strong>"
+msgstr "<strong>GIRO:</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>RUT:</strong>"
+msgstr "<strong>RUT:</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>SEÑOR:</strong>"
+msgstr "<strong>SEÑOR:</strong>"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.report_invoice_document_dte_stamp
@@ -102,6 +131,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 msgid "<strong>Total CLP</strong>"
 msgstr "<strong>Total CLP</strong>"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "<strong>Vendedor:</strong>"
+msgstr "<strong>Vendedor:</strong>"
 
 #. module: l10n_cl_dte_report
 #: model:ir.model.constraint,message:l10n_cl_dte_report.constraint_l10n_cl_dte_report_sample_document_sample_uniq
@@ -180,12 +214,6 @@ msgstr "PDF térmico de boleta (80 mm)"
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "Boleta electrónica"
-msgstr "Boleta electrónica"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Boleta no afecta o exenta electrónica"
 msgstr "Boleta no afecta o exenta electrónica"
 
@@ -193,6 +221,11 @@ msgstr "Boleta no afecta o exenta electrónica"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_report_sample_search
 msgid "Borrador"
 msgstr "Borrador"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "CANTIDAD"
+msgstr "CANTIDAD"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
@@ -226,10 +259,9 @@ msgid "Chilean Electronic Tax Document"
 msgstr "Documento Tributario Electrónico chileno"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__company_id
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__company_id
-msgid "Company"
-msgstr "Empresa"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
+msgid "Correo:"
+msgstr "Correo:"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.view_electronic_document_form_report_sample
@@ -237,21 +269,20 @@ msgid "Crear muestra impresa"
 msgstr "Crear muestra impresa"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__create_uid
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__create_uid
-msgid "Created by"
-msgstr "Creado por"
-
-#. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__create_date
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__create_date
-msgid "Created on"
-msgstr "Creado el"
-
-#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "Código"
 msgstr "Código"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "DESC. %"
+msgstr "DESC. %"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "DESCUENTO"
+msgstr "DESCUENTO"
 
 #. module: l10n_cl_dte_report
 #: model:ir.actions.report,name:l10n_cl_dte_report.action_dte_print_sample
@@ -274,26 +305,9 @@ msgid "Detalle"
 msgstr "Detalle"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__display_name
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__display_name
-msgid "Display Name"
-msgstr "Nombre para mostrar"
-
-#. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__document_id
-msgid "Document"
-msgstr "Documento"
-
-#. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__document_code
-msgid "Document Code"
-msgstr "Código de documento"
-
-#. module: l10n_cl_dte_report
-#: model:ir.model.fields.selection,name:l10n_cl_dte_report.selection__l10n_cl_dte_report_sample__state__draft
-#: model:ir.model.fields.selection,name:l10n_cl_dte_report.selection__l10n_cl_dte_report_sample_package__state__draft
-msgid "Draft"
-msgstr "Borrador"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Documento de referencia"
+msgstr "Documento de referencia"
 
 #. module: l10n_cl_dte_report
 #: model:ir.model.fields,field_description:l10n_cl_dte_report.field_account_bank_statement_line__dte_fiscal_print_ready
@@ -314,17 +328,17 @@ msgid "Each DTE print sample must fit on exactly one page."
 msgstr "Cada muestra impresa de DTE debe caber en exactamente una página."
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid ""
-"El acuse de recibo que se declara en este acto, de acuerdo a lo\n"
-"                        dispuesto en la letra b) del Art. 4°, y la letra c) del Art. 5°\n"
-"                        de la Ley 19.983, acredita que la entrega de mercaderías\n"
-"                        o servicio(s) prestado(s) ha(n) sido recibido(s)."
+"El acuse de recibo que se declara en este acto, de acuerdo a lo dispuesto\n"
+"                                    en la letra b) del Art. 4° y la letra c) del Art. 5° de la Ley 19.983,\n"
+"                                    acredita que la entrega de mercadería(s) o servicio(s) prestado(s)\n"
+"                                    ha(n) sido recibido(s)."
 msgstr ""
-"El acuse de recibo que se declara en este acto, de acuerdo a lo\n"
-"                        dispuesto en la letra b) del Art. 4°, y la letra c) del Art. 5°\n"
-"                        de la Ley 19.983, acredita que la entrega de mercaderías\n"
-"                        o servicio(s) prestado(s) ha(n) sido recibido(s)."
+"El acuse de recibo que se declara en este acto, de acuerdo a lo dispuesto\n"
+"                                    en la letra b) del Art. 4° y la letra c) del Art. 5° de la Ley 19.983,\n"
+"                                    acredita que la entrega de mercadería(s) o servicio(s) prestado(s)\n"
+"                                    ha(n) sido recibido(s)."
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
@@ -342,6 +356,12 @@ msgid "Evidencia PDF"
 msgstr "Evidencia PDF"
 
 #. module: l10n_cl_dte_report
+#. odoo-python
+#: code:addons/l10n_cl_dte_report/models/account_move.py:0
+msgid "Exempt commissions and charges"
+msgstr "Comisiones y cargos exentos"
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 msgid "Exento"
 msgstr "Exento"
@@ -352,20 +372,25 @@ msgid "Exento:"
 msgstr "Exento:"
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "FECHA EMISIÓN:"
+msgstr "FECHA EMISIÓN:"
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "Fecha"
 msgstr "Fecha"
 
 #. module: l10n_cl_dte_report
-#: model:ir.actions.report,name:l10n_cl_dte_report.action_fiscal_invoice_pdf
-msgid "Fiscal DTE PDF"
-msgstr "PDF fiscal del DTE"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "Fecha de la venta:"
+msgstr "Fecha de la venta:"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__folio
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "Folio"
-msgstr "Folio"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Firma: __________________________"
+msgstr "Firma: __________________________"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_report_sample_search
@@ -413,12 +438,6 @@ msgid "Generated At"
 msgstr "Generado el"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__id
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__id
-msgid "ID"
-msgstr "ID"
-
-#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 msgid "IVA"
 msgstr "IVA"
@@ -429,21 +448,14 @@ msgid "IVA:"
 msgstr "IVA:"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model,name:l10n_cl_dte_report.model_account_move
-msgid "Journal Entry"
-msgstr "Asiento contable"
+#: model:ir.actions.report,name:l10n_cl_dte_report.action_fiscal_invoice_pdf
+msgid "Impresión fiscal DTE"
+msgstr "Impresión fiscal DTE"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__write_uid
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__write_uid
-msgid "Last Updated by"
-msgstr "Última actualización por"
-
-#. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__write_date
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__write_date
-msgid "Last Updated on"
-msgstr "Última actualización el"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
+msgid "Logotipo del emisor"
+msgstr "Logotipo del emisor"
 
 #. module: l10n_cl_dte_report
 #: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__manifest
@@ -457,6 +469,7 @@ msgstr "Monto"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "Motivo"
 msgstr "Motivo"
 
@@ -471,10 +484,10 @@ msgid "Muestras impresas DTE"
 msgstr "Muestras impresas DTE"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__name
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__name
-msgid "Name"
-msgstr "Nombre"
+#. odoo-python
+#: code:addons/l10n_cl_dte_report/models/account_move.py:0
+msgid "Net commissions and charges"
+msgstr "Comisiones y cargos netos"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
@@ -487,9 +500,13 @@ msgid "Neto:"
 msgstr "Neto:"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
-msgid "Nombre: ________________________________________________"
-msgstr "Nombre: ________________________________________________"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid ""
+"Nombre: __________________________ RUT: __________________\n"
+"                                    Fecha: ______________ Recinto: ______________"
+msgstr ""
+"Nombre: __________________________ RUT: __________________\n"
+"                                    Fecha: ______________ Recinto: ______________"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
@@ -502,15 +519,9 @@ msgid "Nota de débito electrónica"
 msgstr "Nota de débito electrónica"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "N°"
-msgstr "N°"
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/report/dte_document_report.py:0
-msgid "One or more print samples no longer exist."
-msgstr "Una o más muestras impresas ya no existen."
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Nota:"
+msgstr "Nota:"
 
 #. module: l10n_cl_dte_report
 #. odoo-python
@@ -587,30 +598,25 @@ msgid "Pdf Sha256"
 msgstr "SHA-256 del PDF"
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_recipient
+msgid "Pedido:"
+msgstr "Pedido:"
+
+#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
 msgid "Printed samples are not yet supported for this DTE type."
 msgstr "Las muestras impresas aún no son compatibles con este tipo de DTE."
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "RUT"
-msgstr "RUT"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
-msgid "RUT: _____________________ Fecha: ________________________"
-msgstr "RUT: _____________________ Fecha: ________________________"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
+msgid "RUT:"
+msgstr "RUT:"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Receptor"
 msgstr "Receptor"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_document
-msgid "Recinto: __________________ Firma: ________________________"
-msgstr "Recinto: __________________ Firma: ________________________"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
@@ -627,7 +633,13 @@ msgstr ""
 "depende del resultado oficial del SII."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Res."
+msgstr "Res."
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.custom_header_dte_folio
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
 msgid "S.I.I. –"
 msgstr "S.I.I. –"
 
@@ -635,6 +647,11 @@ msgstr "S.I.I. –"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.report_invoice_document_dte_stamp
 msgid "SII electronic stamp"
 msgstr "Sello electrónico SII"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "SUBTOTAL"
+msgstr "SUBTOTAL"
 
 #. module: l10n_cl_dte_report
 #: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__sample_ids
@@ -678,10 +695,14 @@ msgid "Signed Artifact"
 msgstr "Artefacto firmado"
 
 #. module: l10n_cl_dte_report
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample__state
-#: model:ir.model.fields,field_description:l10n_cl_dte_report.field_l10n_cl_dte_report_sample_package__state
-msgid "State"
-msgstr "Estado"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Son:"
+msgstr "Son:"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
+msgid "Teléfono:"
+msgstr "Teléfono:"
 
 #. module: l10n_cl_dte_report
 #. odoo-python
@@ -780,9 +801,19 @@ msgid "This print sample package has already been generated."
 msgstr "Este paquete de muestras impresas ya fue generado."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Timbre Electrónico S.I.I."
+msgstr "Timbre Electrónico S.I.I."
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Timbre Electrónico del Documento (TED)"
 msgstr "Timbre Electrónico del Documento (TED)"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Timbre electrónico SII"
+msgstr "Timbre electrónico SII"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
@@ -801,15 +832,31 @@ msgid "Tipo de documento"
 msgstr "Tipo de documento"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "Total"
-msgstr "Total"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "VALOR UNITARIO"
+msgstr "VALOR UNITARIO"
+
+#. module: l10n_cl_dte_report
+#. odoo-python
+#: code:addons/l10n_cl_dte_report/models/account_move.py:0
+msgid "VAT on commissions and charges"
+msgstr "IVA de comisiones y cargos"
 
 #. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
 msgid "You cannot create samples for this company."
 msgstr "No puede crear muestras para esta empresa."
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "de"
+msgstr "de"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "ÍTEM"
+msgstr "ÍTEM"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample

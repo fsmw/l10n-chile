@@ -1,0 +1,437 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"A journal entry with the document type, folio and RUT of this document "
+"already exists; reconcile the document instead."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Add the lines of the draft."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_auto_draft
+msgid "Automatic RCV Vendor Bill Drafts"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Automatic draft from the RCV amounts."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Automatic draft from the signed XML of the received DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Choose the VAT of the line %s."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Choose the account of the line %s."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Configure a purchase journal that uses documents."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__create_partner
+msgid "Create the Supplier"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_draft_user_id
+msgid ""
+"DTE manager, with the incoming DTE vendor bill role, on whose behalf and "
+"with whose access rights the automatic drafts are created."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_match_log__event_type__draft_created
+msgid "Draft Created"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_search_inbox
+msgid "Draft Not Prepared"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_document__dte_rcv_draft_error
+msgid "Draft Preparation Error"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/wizard/rcv_draft_wizard.py:0
+msgid "Draft prepared from the reviewed RCV amounts."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"Drafts are only prepared for the invoices, debit notes and credit notes of "
+"the purchase register."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Enter the name of the new supplier."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_auto_draft
+msgid ""
+"Every day, prepare a vendor bill draft for each registered RCV purchase "
+"missing in accounting: from the signed XML of its received DTE when the "
+"inbox holds it, otherwise from the RCV amounts. Drafts are never posted and "
+"suppliers are never created."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Exempt amount per the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_form_inbox
+msgid "Find Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.actions.server,name:l10n_cl_dte_rcv_inbox.action_rcv_document_link_incoming
+msgid "Find Received DTEs"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_incoming_dte_bill_wizard
+msgid "Incoming DTE Vendor Bill Preview"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Net amount per the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Net amount with common use VAT per the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Net amount with non-recoverable VAT per the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Net amount with recoverable VAT per the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__new_partner_name
+msgid "New Supplier Name"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid ""
+"No received DTE: review the lines, accounts and taxes proposed from the RCV "
+"amounts."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"No supplier has the RUT %s. Confirm the creation of the supplier, or create "
+"it first."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "No supplier has the RUT %s; automatic drafts never create suppliers."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__create_partner
+msgid "No supplier has the RUT of the document: create it with this name."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/models/rcv_document.py:0
+msgid "Only a DTE manager can link received DTEs."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Only a DTE manager can prepare vendor bill drafts from the RCV."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"Only an RCV purchase missing in accounting gets a draft; reconcile the "
+"document first."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__partner_candidate_ids
+msgid "Partner Candidate"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_form_inbox
+msgid "Prepare Draft Bill"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_dte_rcv_draft_wizard
+msgid "Prepare RCV Vendor Bill Draft"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/models/rcv_document.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid "Prepare Vendor Bill Draft"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid "Prepare from the Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__component
+msgid "RCV Component"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_res_company__dte_rcv_draft_user_id
+msgid "RCV Draft User"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_dte_rcv_draft_wizard_line
+msgid "RCV Vendor Bill Draft Line"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_document__incoming_dte_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__incoming_dte_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_form_inbox
+msgid "Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__vat_amount
+msgid "Recoverable VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Remove the taxes of the exempt line %s."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_dte_rcv_document
+msgid "SII RCV Document"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_dte_rcv_sync
+msgid "SII RCV Read"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model,name:l10n_cl_dte_rcv_inbox.model_l10n_cl_dte_rcv_match_log
+msgid "SII RCV Reconciliation Log"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.actions.server,name:l10n_cl_dte_rcv_inbox.ir_cron_rcv_auto_drafts_ir_actions_server
+msgid "SII RCV: Prepare Missing Vendor Bill Drafts"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/models/res_company.py:0
+msgid ""
+"Select an active DTE manager with the incoming DTE vendor bill role and "
+"access to the company before enabling the automatic RCV drafts."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Select the company of the RCV document."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "Several suppliers have the RUT %s; select one."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__partner_id
+msgid "Supplier"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid "Supplier and Journal"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard_line__tax_ids
+msgid "Taxes"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_document__incoming_dte_id
+#: model:ir.model.fields,help:l10n_cl_dte_rcv_inbox.field_l10n_cl_dte_rcv_draft_wizard__incoming_dte_id
+msgid ""
+"The DTE of the inbox with the issuer RUT, document type and folio of this "
+"purchase."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "The DTE type %s is not configured."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "The RCV document has no amount to book."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"The RCV does not identify the VAT of the net amount; prepare this draft "
+"manually."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "The RUT %s of the document is not valid."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_draft_wizard_form
+msgid ""
+"The inbox holds the received DTE of this purchase: the draft is prepared "
+"from its signed XML in the next step."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid ""
+"The received DTE cannot be prepared as a vendor bill:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "The selected supplier does not have the RUT of the document."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_draft_service.py:0
+msgid "The supplier with the RUT %s is archived."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv_inbox.selection__l10n_cl_dte_rcv_draft_wizard_line__component__net
+msgid "Unclassified Net Amount"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_search_inbox
+msgid "With Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv_inbox.view_rcv_document_search_inbox
+msgid "Without Received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the amounts of the signed received DTE do not explain the residual"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the entry does not book the VAT of the signed received DTE"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the received DTE bound to the entry has another fiscal identity"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the received DTE did not pass the schema, signature and TED validation"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the signed received DTE states a VAT of %s"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv_inbox/services/rcv_source_evidence.py:0
+msgid "the stored received DTE does not match its digest"
+msgstr ""

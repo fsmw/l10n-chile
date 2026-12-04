@@ -1,0 +1,45 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_dispatch_account
+#: model:ir.model,name:l10n_cl_dte_dispatch_account.model_l10n_cl_dte_invoice_reference
+msgid "DTE Invoice Reference"
+msgstr "Referencia de factura DTE"
+
+#. module: l10n_cl_dte_dispatch_account
+#: model:ir.model.fields,field_description:l10n_cl_dte_dispatch_account.field_l10n_cl_dte_invoice_reference__dispatch_document_id
+msgid "Delivery Guide"
+msgstr "Guía de despacho"
+
+#. module: l10n_cl_dte_dispatch_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_account/models/invoice_reference.py:0
+msgid "Delivery guide"
+msgstr "Guía de despacho"
+
+#. module: l10n_cl_dte_dispatch_account
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch_account.field_l10n_cl_dte_invoice_reference__dispatch_document_id
+msgid "Issued delivery guide 52 this invoice refers to."
+msgstr "Guía de despacho 52 emitida a la que se refiere esta factura."
+
+#. module: l10n_cl_dte_dispatch_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_account/models/invoice_reference.py:0
+msgid "The delivery guide belongs to another company or customer."
+msgstr "La guía de despacho pertenece a otra compañía o cliente."
+
+#. module: l10n_cl_dte_dispatch_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_account/models/invoice_reference.py:0
+msgid "The reference must be an issued delivery guide 52."
+msgstr "La referencia debe ser una guía de despacho 52 emitida."

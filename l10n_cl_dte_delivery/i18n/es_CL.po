@@ -1,0 +1,84 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_delivery
+#: model:mail.template,body_html:l10n_cl_dte_delivery.mail_template_dte_delivery
+msgid ""
+"<div>\n"
+"                <p>Dear <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"        Attached is the electronic tax document\n"
+"        <t t-out=\"object.l10n_latam_document_type_id.name or ''\"/>\n"
+"        number <t t-out=\"object._dte_delivery_document().folio or ''\"/>\n"
+"        issued by <t t-out=\"object.company_id.name or ''\"/>, in XML and PDF.\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"                <p>Estimado/a <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"                <p>\n"
+"        Adjunto el documento tributario electrónico\n"
+"        <t t-out=\"object.l10n_latam_document_type_id.name or ''\"/>\n"
+"        número <t t-out=\"object._dte_delivery_document().folio or ''\"/>\n"
+"        emitido por <t t-out=\"object.company_id.name or ''\"/>, en XML y PDF.\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_partner__l10n_cl_dte_email
+#: model:ir.model.fields,field_description:l10n_cl_dte_delivery.field_res_users__l10n_cl_dte_email
+msgid "DTE Exchange Email"
+msgstr "Correo de intercambio de DTE"
+
+#. module: l10n_cl_dte_delivery
+#: model:mail.template,name:l10n_cl_dte_delivery.mail_template_dte_delivery
+msgid "DTE: Customer Delivery"
+msgstr "DTE: entrega al cliente"
+
+#. module: l10n_cl_dte_delivery
+#: model:ir.model.fields,help:l10n_cl_dte_delivery.field_res_partner__l10n_cl_dte_email
+#: model:ir.model.fields,help:l10n_cl_dte_delivery.field_res_users__l10n_cl_dte_email
+msgid ""
+"Mailbox the receiver registered with SII to receive electronic tax "
+"documents. The partner email is used when it is empty."
+msgstr ""
+"Buzón que el receptor registró en el SII para recibir documentos tributarios"
+" electrónicos. Se usa el correo del socio cuando está vacío."
+
+#. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Only a DTE accepted by SII can be delivered."
+msgstr "Solo un DTE aceptado por el SII puede entregarse."
+
+#. module: l10n_cl_dte_delivery
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_delivery.view_move_form_dte_delivery
+msgid "Send DTE to Customer"
+msgstr "Enviar DTE al cliente"
+
+#. module: l10n_cl_dte_delivery
+#. odoo-python
+#: code:addons/l10n_cl_dte_delivery/models/account_move.py:0
+msgid "Set the customer's DTE exchange email or email address."
+msgstr "Configure el correo de intercambio de DTE o el correo del cliente."
+
+#. module: l10n_cl_dte_delivery
+#: model:mail.template,subject:l10n_cl_dte_delivery.mail_template_dte_delivery
+msgid ""
+"{{ object.company_id.name }} - {{ object.l10n_latam_document_type_id.name or"
+" 'DTE' }} {{ object._dte_delivery_document().folio }}"
+msgstr ""
+"{{ object.company_id.name }} - {{ object.l10n_latam_document_type_id.name or"
+" 'DTE' }} {{ object._dte_delivery_document().folio }}"

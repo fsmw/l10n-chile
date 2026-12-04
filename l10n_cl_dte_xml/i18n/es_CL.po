@@ -1,0 +1,391 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"A DTE can only be created from a posted customer invoice or a generated "
+"certification draft."
+msgstr ""
+"Un DTE solo puede crearse desde una factura de cliente publicada o un "
+"borrador de certificación generado."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "A DTE needs at least one detail line."
+msgstr "Un DTE requiere al menos una línea de detalle."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "A DTE supports at most 20 global discounts."
+msgstr "Un DTE admite como máximo 20 descuentos globales."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "A DTE supports at most 60 detail lines."
+msgstr "Un DTE admite como máximo 60 líneas de detalle."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "A foreign-currency line needs a quantity and a price."
+msgstr "Una línea en moneda extranjera requiere cantidad y precio."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "A global discount cannot carry an additional SII tax."
+msgstr "Un descuento global no puede llevar un impuesto adicional del SII."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"Additional SII taxes must be positive percentages on lines that also bear "
+"VAT."
+msgstr ""
+"Los impuestos adicionales del SII deben ser porcentajes positivos en líneas "
+"que también lleven IVA."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "An invoice line cannot mix VAT rates in this flow."
+msgstr "Una línea de factura no puede mezclar tasas de IVA en este flujo."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "An invoice line supports one additional SII tax."
+msgstr "Una línea de factura admite un impuesto adicional del SII."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "CLP %(label)s must be an integer amount."
+msgstr "El monto en CLP %(label)s debe ser entero."
+
+#. module: l10n_cl_dte_xml
+#: model:ir.model,name:l10n_cl_dte_xml.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter the DTE origin address."
+msgstr "Compañía: indique la dirección de origen del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter the DTE origin commune."
+msgstr "Compañía: indique la comuna de origen del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Company: enter the legal name."
+msgstr "Compañía: indique la razón social."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Customer: enter a name for the DTE recipient."
+msgstr "Cliente: indique un nombre para el receptor del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Customer: enter a valid Chilean RUT."
+msgstr "Cliente: indique un RUT chileno válido."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Customer: enter the DTE delivery/service address."
+msgstr "Cliente: indique la dirección de entrega o servicio del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Customer: enter the DTE recipient commune."
+msgstr "Cliente: indique la comuna del receptor del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "DTE XML is not well-formed: %s"
+msgstr "El XML del DTE no está bien formado: %s"
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "DTE XML must be bytes without a DTD."
+msgstr "El XML del DTE debe ser bytes y no contener DTD."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "DTE numbers must be finite."
+msgstr "Los números del DTE deben ser finitos."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "DTE reference numbers must be sequential."
+msgstr "Los números de referencia del DTE deben ser secuenciales."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "DTE type %(code)s must contain only exempt lines."
+msgstr "El tipo de DTE %(code)s debe contener solo líneas exentas."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"DTE types 33 and 34 require an identified recipient; use the applicable "
+"boleta type for an anonymous final consumer."
+msgstr ""
+"Los tipos de DTE 33 y 34 requieren un receptor identificado; use el tipo de "
+"boleta aplicable para un consumidor final anónimo."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Each invoice product name must contain between 1 and 80 characters."
+msgstr ""
+"Cada nombre de producto de la factura debe tener entre 1 y 80 caracteres."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Global discounts cannot exceed the lines they discount."
+msgstr "Los descuentos globales no pueden superar las líneas que descuentan."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Invoice line descriptions cannot exceed 1000 characters."
+msgstr ""
+"Las descripciones de las líneas de factura no pueden superar 1000 "
+"caracteres."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Invoice monetary values must be finite."
+msgstr "Los valores monetarios de la factura deben ser finitos."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "Invoice monetary values must be numeric."
+msgstr "Los valores monetarios de la factura deben ser numéricos."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "One SII additional tax code cannot use two rates."
+msgstr "Un código de impuesto adicional del SII no puede usar dos tasas."
+
+#. module: l10n_cl_dte_xml
+#: model:ir.model.fields,help:l10n_cl_dte_xml.field_res_company__dte_sii_activity_code
+msgid "Positive SII activity code included in the DTE issuer section."
+msgstr ""
+"Código de actividad del SII positivo incluido en la sección del emisor del "
+"DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "Required DTE values cannot be blank."
+msgstr "Los valores obligatorios del DTE no pueden estar vacíos."
+
+#. module: l10n_cl_dte_xml
+#: model:ir.model.fields,field_description:l10n_cl_dte_xml.field_res_company__dte_sii_activity_code
+msgid "SII Economic Activity Code"
+msgstr "Código de actividad económica del SII"
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "SII additional taxes must increase the invoice total."
+msgstr ""
+"Los impuestos adicionales del SII deben aumentar el total de la factura."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"Set the SII short name of currency %(currency)s before issuing an invoice in"
+" that currency."
+msgstr ""
+"Indique el nombre corto SII de la moneda %(currency)s antes de emitir una "
+"factura en esa moneda."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "TED values must be representable in ISO-8859-1."
+msgstr "Los valores del TED deben ser representables en ISO-8859-1."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The CAF and invoice companies do not match."
+msgstr "El CAF y la compañía de la factura no coinciden."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The CAF does not match the selected DTE document type."
+msgstr "El CAF no coincide con el tipo de documento DTE seleccionado."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The CAF file must contain exactly one CAF section."
+msgstr "El archivo CAF debe contener exactamente una sección CAF."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/ted_composer.py:0
+msgid "The CAF type must match the DTE type."
+msgstr "El tipo del CAF debe coincidir con el tipo del DTE."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE detail discount amount is missing or inconsistent."
+msgstr ""
+"El monto de descuento de la línea de detalle del DTE falta o es "
+"inconsistente."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE does not comply with the bundled SII DTE v10 schema: %s"
+msgstr "El DTE no cumple el esquema DTE v10 del SII incluido: %s"
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE does not contain a TED."
+msgstr "El DTE no contiene un TED."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE exempt total differs from its detail and exempt adjustments."
+msgstr "El total exento del DTE difiere de su detalle y ajustes exentos."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE field %s is required."
+msgstr "El campo %s del DTE es obligatorio."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE has two global discount sources."
+msgstr "El DTE tiene dos orígenes de descuento global."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE must contain exactly one serialized TED/DD."
+msgstr "El DTE debe contener exactamente un TED/DD serializado."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE reference code is invalid."
+msgstr "El código de referencia del DTE es inválido."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The DTE reference is invalid."
+msgstr "La referencia del DTE es inválida."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/models/res_company.py:0
+msgid "The SII activity code must be a positive code of at most 6 digits."
+msgstr ""
+"El código de actividad del SII debe ser un código positivo de hasta 6 "
+"dígitos."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The XML root element must be a SII DTE."
+msgstr "El elemento raíz XML debe ser un DTE del SII."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The company RUT no longer matches the selected CAF issuer."
+msgstr ""
+"El RUT de la compañía ya no coincide con el emisor del CAF seleccionado."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The global DTE discount is invalid."
+msgstr "El descuento global del DTE es inválido."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The invoice contains characters outside ISO-8859-1."
+msgstr "La factura contiene caracteres fuera de ISO-8859-1."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The invoice snapshot must be a mapping."
+msgstr "La instantánea de la factura debe ser un diccionario."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The selected DTE type is not supported."
+msgstr "El tipo de DTE seleccionado no está admitido."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
+msgid "The serialized DTE TED placeholder is invalid."
+msgstr "El marcador TED serializado del DTE es inválido."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "The taxable invoice has no posted VAT amount."
+msgstr "La factura afecta no tiene monto de IVA registrado."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid "This issuance flow supports only 19% VAT and exempt lines."
+msgstr "Este flujo de emisión admite solo IVA de 19% y líneas exentas."

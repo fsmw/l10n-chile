@@ -1,21 +1,34 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# * l10n_cl_dte_gateway
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 23:54+0000\n"
-"PO-Revision-Date: 2026-11-01 00:00+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
 "Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.10.3\n"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid ""
+"%(environment)s DTE transport currently supports document types %(codes)s."
+msgstr ""
+"El transporte de DTE de %(environment)s admite actualmente los tipos de "
+"documento %(codes)s."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_dte_production_readiness_scope__document_code__34
+msgid "34 - Electronic exempt invoice"
+msgstr "34 - Factura exenta electrónica"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_dte_production_readiness_scope__document_code__52
+msgid "52 - Electronic delivery guide"
+msgstr "52 - Guía de despacho electrónica"
 
 #. module: l10n_cl_dte_gateway
 #: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_electronic_submission_submission_document_uniq
@@ -27,6 +40,27 @@ msgstr "Un DTE tiene un único registro de envío."
 #: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
 msgid "A DTE is required for an SII submission."
 msgstr "Se requiere un DTE para el envío al SII."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_dte_production_readiness_scope_scope_code_uniq
+msgid "A DTE type can only be selected once."
+msgstr "Un tipo de DTE solo puede seleccionarse una vez."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_document_transport.py:0
+msgid "A DTE user or manager is required for Certification transport."
+msgstr ""
+"Se requiere un usuario o administrador de DTE para el transporte de "
+"Certificación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "A DTE user or manager is required for Production transport."
+msgstr ""
+"Se requiere un usuario o administrador de DTE para el transporte de "
+"Producción."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -42,531 +76,27 @@ msgstr "Se requiere un TrackID antes de consultar el estado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "A TrackID is required to query SII status."
+msgstr "Se necesita un TrackID para consultar el estado en el SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
+msgid "A complete original SII rejection receipt is required."
+msgstr "Se requiere la respuesta original completa del rechazo del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
 msgid "A completed transport attempt cannot be changed."
 msgstr "No se puede modificar un intento de transporte completado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "A submission needs exactly one signed DTE artifact."
-msgstr "Un envío requiere exactamente un artefacto DTE firmado."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
-msgid "A transport attempt can only be completed once."
-msgstr "Un intento de transporte solo se puede completar una vez."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__accepted
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__accepted
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__accepted
-msgid "Accepted"
-msgstr "Aceptado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__attempt_ids
-msgid "Attempt"
-msgstr "Intento"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__environment__certification
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__environment__certification
-msgid "Certification"
-msgstr "Certificación"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__company_id
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__company_id
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__company_id
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__company_id
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Company"
-msgstr "Compañía"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__state__completed
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__state__completed
-msgid "Completed"
-msgstr "Completado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__completed_at
-msgid "Completed At"
-msgstr "Completado el"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__create_uid
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__create_uid
-msgid "Created by"
-msgstr "Creado por"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__create_date
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__create_date
-msgid "Created on"
-msgstr "Creado el"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_list
-msgid "DEMO / SIMULADO"
-msgstr "DEMO / SIMULADO"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_gateway_factory
-msgid "DTE SII Gateway Factory"
-msgstr "Factoría de pasarelas SII para DTE"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_electronic_submission
-msgid "DTE SII Submission"
-msgstr "Envío DTE al SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_submission_attempt
-msgid "DTE SII Transport Attempt"
-msgstr "Intento de transporte DTE al SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__environment__demo
-msgid "Demo / Simulated"
-msgstr "Demo / Simulado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__demo_scenario
-msgid "Demo Scenario"
-msgstr "Escenario Demo"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Demo response scenarios can only be set for Demo submissions."
-msgstr "Los escenarios de respuesta solo se pueden configurar en envíos Demo."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__display_name
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__display_name
-msgid "Display Name"
-msgstr "Nombre mostrado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__document_id
-msgid "Document"
-msgstr "Documento"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__environment
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__environment
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Environment"
-msgstr "Entorno"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__error_code
-msgid "Error Code"
-msgstr "Código de error"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__error_summary
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__error_summary
-msgid "Error Summary"
-msgstr "Resumen del error"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__state__failed
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__state__failed
-msgid "Failed"
-msgstr "Fallido"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__id
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__id
-msgid "ID"
-msgstr "ID"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__idempotency_key
-msgid "Idempotency Key"
-msgstr "Clave de idempotencia"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__is_simulated
-msgid "Is Simulated"
-msgstr "Es simulado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__last_checked_at
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__last_checked_at
-msgid "Last Checked At"
-msgstr "Última consulta"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__write_uid
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__write_uid
-msgid "Last Updated by"
-msgstr "Última actualización por"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__write_date
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__write_date
-msgid "Last Updated on"
-msgstr "Última actualización el"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid ""
-"No SII transport adapter is installed for %(environment)s. The DTE has not "
-"been sent."
-msgstr ""
-"No hay un adaptador de transporte SII instalado para %(environment)s. El DTE"
-" no se ha enviado."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Only a DTE manager can select a Demo scenario."
-msgstr "Solo un responsable DTE puede seleccionar un escenario Demo."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Only a pending SII submission can be enqueued."
-msgstr "Solo se puede poner en cola un envío al SII pendiente."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Only a submission with an unknown outcome can be reconciled."
-msgstr "Solo se puede conciliar un envío cuyo resultado sea desconocido."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Only a submitted DTE with a TrackID can be queried."
-msgstr "Solo se puede consultar un DTE enviado que tenga TrackID."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid "Only the unknown-then-reconciled Demo scenario can be reconciled."
-msgstr ""
-"Solo se puede conciliar el escenario Demo «desconocido y luego conciliado»."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__operation
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__operation
-msgid "Operation"
-msgstr "Operación"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__outcome_unknown
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__state__unknown
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__outcome_unknown
-msgid "Outcome Unknown"
-msgstr "Resultado del SII por confirmar"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__pending
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__pending
-msgid "Pending"
-msgstr "Pendiente"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__processing
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__processing
-msgid "Processing"
-msgstr "En proceso"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__processing_then_accepted
-msgid "Processing then Accepted"
-msgstr "En proceso y luego aceptado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__environment__production
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__environment__production
-msgid "Production"
-msgstr "Producción"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Query SII Status"
-msgstr "Consultar estado del SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__operation__query
-msgid "Query Status"
-msgstr "Consultar estado"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-msgid "Queue Submission"
-msgstr "Poner envío en cola"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__operation__reconcile
-msgid "Reconcile Outcome"
-msgstr "Conciliar resultado"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-msgid "Reconcile Unknown Outcome"
-msgstr "Conciliar resultado desconocido"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__rejected
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__rejected
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__rejected
-msgid "Rejected"
-msgstr "Rechazado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__request_digest
-msgid "Request Digest"
-msgstr "Resumen criptográfico de la solicitud"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__response_digest
-msgid "Response Digest"
-msgstr "Resumen criptográfico de la respuesta"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.actions.act_window,name:l10n_cl_dte_gateway.action_electronic_submission
-#: model:ir.ui.menu,name:l10n_cl_dte_gateway.menu_electronic_submissions
-msgid "SII Submissions"
-msgstr "Envíos al SII"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid "Select a valid Demo response scenario."
-msgstr "Seleccione un escenario de respuesta Demo válido."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__operation__send
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__operation__send
-msgid "Send"
-msgstr "Envío"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__sending
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__sending
-msgid "Sending"
-msgstr "Enviando"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__state__started
-msgid "Started"
-msgstr "Iniciado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__started_at
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__started_at
-msgid "Started At"
-msgstr "Iniciado el"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__state
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__state
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__state
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__state
-msgid "State"
-msgstr "Estado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_submission_attempt__submission_id
-msgid "Submission"
-msgstr "Envío"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_electronic_submission_submission_idempotency_uniq
-msgid "Submission key must be unique."
-msgstr "La clave del envío debe ser única."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Submission records are retained as audit evidence."
-msgstr "Los registros de envío se conservan como evidencia de auditoría."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "Submission state can only change through workflow actions."
-msgstr ""
-"El estado del envío solo puede cambiar mediante acciones del flujo de "
-"trabajo."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__submitted
-msgid "Submitted"
-msgstr "Enviado"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__submitted_at
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__submitted_at
-msgid "Submitted At"
-msgstr "Enviado el"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid "The DTE SII environment is invalid."
-msgstr "El entorno SII del DTE no es válido."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid "The Demo TrackID does not match its submission identity."
-msgstr "El TrackID Demo no coincide con la identidad del envío."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The Demo adapter returned a response without its simulation marker."
-msgstr "El adaptador Demo devolvió una respuesta sin la marca de simulación."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid "The Demo gateway only accepts the Demo environment."
-msgstr "La pasarela Demo solo acepta el entorno Demo."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The Demo scenario can only be changed before a Demo send."
-msgstr "El escenario Demo solo se puede cambiar antes del envío Demo."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The SII adapter returned an invalid receipt."
-msgstr "El adaptador del SII devolvió un comprobante no válido."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The SII adapter returned no raw response."
-msgstr "El adaptador del SII no devolvió una respuesta sin procesar."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The SII status adapter returned an unknown state."
-msgstr "El adaptador de estado del SII devolvió un estado desconocido."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The SII status adapter returned no response."
-msgstr "El adaptador de estado del SII no devolvió una respuesta."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The reconciliation adapter returned no confirmed SII receipt."
-msgstr ""
-"El adaptador de conciliación no devolvió un comprobante del SII confirmado."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The submission environment must match the immutable DTE mode."
-msgstr "El entorno del envío debe coincidir con el modo inmutable del DTE."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "The submission environment no longer matches its DTE snapshot."
-msgstr "El entorno del envío ya no coincide con la copia guardada en el DTE."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
-msgid "This submission is not eligible for status polling."
-msgstr "Este envío no cumple los requisitos para consultar su estado."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__track_id
-msgid "Track"
-msgstr "Consultar seguimiento"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__state__error
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__error
-msgid "Transport Error"
-msgstr "Error de transporte"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
-msgid "Transport attempt identity and request data are immutable."
-msgstr ""
-"La identidad y los datos de solicitud del intento de transporte son "
-"inmutables."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
-msgid "Transport attempts are retained as audit evidence."
-msgstr "Los intentos de transporte se conservan como evidencia de auditoría."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__unknown_then_reconciled
-msgid "Unknown then Reconciled"
-msgstr "Desconocido y luego conciliado"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Demo"
-msgstr "Demo"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Group By"
-msgstr "Agrupar por"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "In Progress"
-msgstr "En curso"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Needs Attention"
-msgstr "Requiere atención"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_list
-msgid "Simulated"
-msgstr "Simulado"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_search
-msgid "Status"
-msgstr "Estado"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-msgid "Transport Attempts"
-msgstr "Intentos de transporte"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
-msgid "Transport Timeline"
-msgstr "Cronología de transporte"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "A TrackID is required to query SII status."
-msgstr "Se necesita un TrackID para consultar el estado en el SII."
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "A non-simulated SII result is required."
+msgstr "Se requiere un resultado no simulado del SII."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -582,11 +112,87 @@ msgstr "Se necesita un sobre firmado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "A submission needs exactly one signed DTE artifact."
+msgstr "Un envío requiere exactamente un artefacto DTE firmado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "A submitted envelope with a TrackID is required."
+msgstr "Se requiere un sobre enviado con TrackID."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
+msgid "A transport attempt can only be completed once."
+msgstr "Un intento de transporte solo se puede completar una vez."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_electronic_submission_submission_transport_request_uniq
+msgid "A transport envelope can belong to only one submission."
+msgstr "Un sobre de transporte puede pertenecer a un solo envío."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "A transport envelope must be bound once, without other changes."
+msgstr ""
+"Un sobre de transporte debe vincularse una sola vez, sin otros cambios."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "A transport result or transport error is required."
+msgstr "Se requiere un resultado de transporte o un error de transporte."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "A unique authorized DTE source is required."
+msgstr "Se requiere un origen de DTE autorizado y único."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "A unique pending %(environment)s send outcome is required."
+msgstr "Se requiere un resultado de envío pendiente único en %(environment)s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
 msgid "A valid SII TrackID is required."
 msgstr "Se necesita un TrackID válido del SII."
 
 #. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "A valid production CAF has an available folio for DTE %(code)s."
+msgstr ""
+"Un CAF de producción válido tiene un folio disponible para el DTE %(code)s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "A valid production signing profile and private key are configured."
+msgstr ""
+"Hay un perfil de firma de producción válido y su llave privada configurados."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_document.py:0
+msgid "A verified SII upload rejection is required."
+msgstr "Se requiere un rechazo de carga verificado del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "Accepted Documents"
+msgstr "Aceptados"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__sii_has_observations
 #: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__accepted_with_observations
 msgid "Accepted with Observations"
 msgstr "Aceptado con reparos"
@@ -611,15 +217,43 @@ msgstr "Un DTE del sobre no tiene encabezado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "An envelope company is required."
+msgstr "Se requiere una compañía para el sobre."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
 msgid "An envelope contains multiple issuers."
 msgstr "El sobre contiene varios emisores."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_sii_envelope_result_line_envelope_result_identity_uniq
+msgid "An imported result cannot repeat a DTE identity."
+msgstr "Un resultado importado no puede repetir una identidad de DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "Boletas are only sent in SII modes."
+msgstr "Las boletas solo se envían en modos del SII."
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "CAF and folios"
+msgstr "CAF y folios"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 msgid "Certification and Production cannot accept simulated responses."
 msgstr "Certificación y Producción no pueden aceptar respuestas simuladas."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "Certification envelopes must use resolution number 0."
+msgstr "Los sobres de Certificación deben usar el número de resolución 0."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -630,11 +264,56 @@ msgstr ""
 "demostración."
 
 #. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "Check readiness"
+msgstr "Verificar preparación"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_production_readiness_wizard__checked_at
+msgid "Checked At"
+msgstr "Verificado el"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Commit the SII submission before sending it."
+msgstr "Confirme el envío al SII antes de enviarlo."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Company and authorized sender RUTs are configured."
+msgstr "Los RUT de la compañía y del remitente autorizado están configurados."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Company not authorized to send files"
+msgstr "Compañía no autorizada para enviar archivos"
+
+#. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
 msgid "Configure a valid Certification certificate with its private key."
 msgstr ""
 "Configure un certificado vigente para Certificación con su clave privada."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "Configure a valid Production certificate with its private key."
+msgstr "Configure un certificado de Producción válido con su llave privada."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "Configure one active, non-synthetic Production signing profile."
+msgstr "Configure un perfil de firma de Producción activo y no sintético."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -645,10 +324,47 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_document_transport.py:0
+msgid "Configure the SII resolution date for Certification."
+msgstr "Configure la fecha de resolución del SII para Certificación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "Configure the SII resolution number and date for Production."
+msgstr "Configure el número y la fecha de resolución del SII para Producción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
 msgid "Configure valid Chilean issuer and authorized sender RUTs."
 msgstr ""
 "Configure RUT chilenos válidos para el emisor y el remitente autorizado."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_dte_production_readiness_line
+msgid "DTE Production Readiness Finding"
+msgstr "Hallazgo de preparación para producción de DTE"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_dte_production_readiness_scope
+msgid "DTE Production Readiness Scope"
+msgstr "Ámbito de preparación para producción de DTE"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_dte_production_readiness_wizard
+msgid "DTE Production Readiness Wizard"
+msgstr "Asistente de preparación para producción de DTE"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_gateway_factory
+msgid "DTE SII Gateway Factory"
+msgstr "Factoría de pasarelas SII para DTE"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_submission_attempt
+msgid "DTE SII Transport Attempt"
+msgstr "Intento de transporte DTE al SII"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -657,9 +373,110 @@ msgid "DTE and SetDTE identifiers must be unique."
 msgstr "Los identificadores de DTE y SetDTE deben ser únicos."
 
 #. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_production_readiness_scope__document_code
+msgid "DTE type"
+msgstr "Tipo de DTE"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid ""
+"DTE type %(type)s: SII reported %(count)s exceptions but provided "
+"%(details)s detail rows."
+msgstr ""
+"Tipo de DTE %(type)s: el SII informó %(count)s excepciones pero entregó "
+"%(details)s filas de detalle."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid ""
+"DTE type %(type)s: envelope has %(expected)s, SII reported %(reported)s."
+msgstr ""
+"Tipo de DTE %(type)s: el sobre tiene %(expected)s, el SII informó "
+"%(reported)s."
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "DTE types the company plans to issue"
+msgstr "Tipos de DTE que la compañía planea emitir"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_document.py:0
+msgid "DTE with an SII submission cannot be regenerated."
+msgstr ""
+"No se pueden regenerar las firmas de DTE que tengan un registro de envío al "
+"SII."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.actions.server,name:l10n_cl_dte_gateway.ir_cron_poll_sii_status_ir_actions_server
+msgid "DTE: Poll SII Submission Status"
+msgstr "DTE: consultar estado del envío al SII"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.actions.server,name:l10n_cl_dte_gateway.ir_cron_recover_interrupted_sends_ir_actions_server
+msgid "DTE: Recover Interrupted SII Sends"
+msgstr "DTE: recuperar envíos interrumpidos al SII"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__demo_scenario
+msgid "Demo Scenario"
+msgstr "Escenario Demo"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Demo response scenarios can only be set for Demo submissions."
+msgstr "Los escenarios de respuesta solo se pueden configurar en envíos Demo."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_production_readiness_wizard__diagnostic_line_ids
+msgid "Diagnostic Line"
+msgstr "Línea de diagnóstico"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_import__discrepancy_summary
+msgid "Discrepancy Summary"
+msgstr "Resumen de discrepancias"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_line__document_digest
+msgid "Document Digest"
+msgstr "Resumen del documento"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_document_summary
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Document Results"
+msgstr "Resultado de los documentos"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_production_readiness_wizard__document_scope_ids
+msgid "Document Scope"
+msgstr "Ámbito del documento"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Document signature error"
+msgstr "Error de firma del documento"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "Documents with Observations"
+msgstr "Con reparos"
+
+#. module: l10n_cl_dte_gateway
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
 msgid "Envelope Evidence"
 msgstr "Evidencia del sobre"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Envelope Fingerprint"
+msgstr "Huella del sobre"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -679,9 +496,27 @@ msgid "Envelope transmission state changes through gateway actions."
 msgstr "El estado del envío cambia mediante las acciones de transmisión."
 
 #. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__finished_at
-msgid "Finished At"
-msgstr "Fecha de término"
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "Expected a consumption report observation from SII."
+msgstr "Se esperaba una observación del informe de consumo del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "Expected exactly one matching DTE counter row."
+msgstr "Se esperaba exactamente una fila de contador de DTE coincidente."
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "File"
+msgstr "Archivo"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "File size error (too big or too small)"
+msgstr "Error de tamaño de archivo (demasiado grande o pequeño)"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -690,27 +525,176 @@ msgid "Gateway attempts are created by transmission actions."
 msgstr "Los intentos se crean mediante las acciones de transmisión."
 
 #. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
-msgid ""
-"No verified multi-DTE SII transport is configured for %(environment)s. The "
-"envelope has not been sent."
-msgstr ""
-"No hay un transporte de sobres con varios DTE configurado y verificado para "
-"%(environment)s. El sobre no se ha enviado."
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__operation__result_import
+msgid "Import Result"
+msgstr "Resultado de importación"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_envelope_result_import_wizard
+msgid "Import SII Envelope Result"
+msgstr "Importar resultado de sobre del SII"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
-msgid "Offline certification envelopes require Certification mode."
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Imported SII Result"
+msgstr "Resultado importado del SII"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Imported SII document results are immutable."
+msgstr "Los resultados de documentos importados del SII son inmutables."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Imported SII document results are retained."
+msgstr "Los resultados de documentos importados del SII se conservan."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Imported SII result evidence is immutable."
+msgstr "La evidencia de resultados importados del SII es inmutable."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Imported SII result evidence is retained."
+msgstr "La evidencia de resultados importados del SII se conserva."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Incomplete file (size differs from the size parameter)"
+msgstr "Archivo incompleto (el tamaño difiere del parámetro indicado)"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "Informed Documents"
+msgstr "Informados"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Internal error"
+msgstr "Error interno"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Invalid schema"
+msgstr "Esquema inválido"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,help:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__sii_message
+msgid ""
+"Last diagnostic or observation returned by SII or by the pre-dispatch "
+"checks."
 msgstr ""
-"Los sobres locales de certificación requieren el ambiente de Certificación."
+"Último diagnóstico u observación devuelto por el SII o por las "
+"comprobaciones previas al despacho."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_production_readiness_line__level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid ""
+"Local configuration review only. This does not contact or certify\n"
+"                    the company with the SII and will not issue a DTE."
+msgstr ""
+"Revisión de configuración local solamente. Esto no contacta ni certifica\n"
+"                    a la compañía ante el SII y no emitirá un DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Manual result import is limited to Certification."
+msgstr "La importación manual de resultados está limitada a Certificación."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_result_import__reconciliation_state__mismatch
+msgid "Needs review"
+msgstr "Requiere revisión"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "No TrackID was assigned."
+msgstr "No se asignó un TrackID."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid ""
+"No TrackID was received. Review the SII portal before any manual retry; "
+"automatic resend is blocked."
+msgstr ""
+"No se recibió TrackID. Revise el portal del SII antes de cualquier reintento"
+" manual; el reenvío automático está bloqueado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/document_validation.py:0
+msgid "No document validator is configured for this DTE type."
+msgstr "No hay un validador de documentos configurado para este tipo de DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid ""
+"No valid production CAF with available folios was found for DTE %(code)s."
+msgstr ""
+"No se encontró un CAF de producción válido con folios disponibles para el "
+"DTE %(code)s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Not authenticated"
+msgstr "No autenticado"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_import__observation_detail
+msgid "Observation Detail"
+msgstr "Detalle de la observación"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Only a DTE manager can import an SII result."
+msgstr "Solo un administrador de DTE puede importar un resultado del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Only a DTE manager can review Production readiness."
+msgstr ""
+"Solo un administrador de DTE puede revisar la preparación de Producción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Only a DTE manager can select a Demo scenario."
+msgstr "Solo un responsable DTE puede seleccionar un escenario Demo."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 msgid "Only a DTE manager can submit an SII envelope."
 msgstr "Solo un administrador de DTE puede enviar un sobre al SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "Only a DTE manager can test Production authentication."
+msgstr ""
+"Solo un administrador de DTE puede probar la autenticación de Producción."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -721,15 +705,57 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Only a pending SII submission can be enqueued."
+msgstr "Solo se puede poner en cola un envío al SII pendiente."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 msgid "Only a pending envelope can be sent."
 msgstr "Solo se puede enviar un sobre pendiente."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
 msgid "Only a signed EnvioDTE envelope can be transmitted."
 msgstr "Solo se puede transmitir un sobre EnvioDTE firmado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Only a submission with an unknown outcome can be reconciled."
+msgstr "Solo se puede conciliar un envío cuyo resultado sea desconocido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Only a submitted DTE with a TrackID can be queried."
+msgstr "Solo se puede consultar un DTE enviado que tenga TrackID."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"Only pending %(environment)s submissions without a send attempt can bind an "
+"envelope."
+msgstr ""
+"Solo los envíos pendientes de %(environment)s sin intento de envío pueden "
+"vincular un sobre."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "Only the unknown-then-reconciled Demo scenario can be reconciled."
+msgstr ""
+"Solo se puede conciliar el escenario Demo «desconocido y luego conciliado»."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_result_import__verification_state__operator_attestation
+msgid "Operator supplied"
+msgstr "Proporcionado por el operador"
 
 #. module: l10n_cl_dte_gateway
 #: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__partially_accepted
@@ -737,14 +763,94 @@ msgid "Partially Accepted"
 msgstr "Aceptado parcialmente"
 
 #. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "Prepare the transport envelope through the submission workflow."
+msgstr "Prepare el sobre de transporte mediante el flujo de envío."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__processing_then_accepted
+msgid "Processing then Accepted"
+msgstr "En proceso y luego aceptado"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Production CAF authorizations"
+msgstr "Autorizaciones CAF de producción"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.actions.act_window,name:l10n_cl_dte_gateway.action_production_readiness_wizard
+#: model:ir.ui.menu,name:l10n_cl_dte_gateway.menu_production_readiness
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "Production SII Readiness"
+msgstr "Preparación del SII para producción"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "Production envelopes need the configured SII resolution number."
+msgstr ""
+"Los sobres de producción requieren el número de resolución del SII "
+"configurado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Production signing profiles"
+msgstr "Perfiles de firma de producción"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Query SII Status"
+msgstr "Consultar estado del SII"
+
+#. module: l10n_cl_dte_gateway
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
 msgid "Queue SII Envelope"
 msgstr "Poner envío al SII en cola"
 
 #. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
+msgid "Queue Submission"
+msgstr "Poner envío en cola"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_dte_production_readiness_wizard__result__ready
+msgid "Ready (local checks only)"
+msgstr "Listo (solo comprobaciones locales)"
+
+#. module: l10n_cl_dte_gateway
 #: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_submission__state__submitted
 msgid "Received by SII"
 msgstr "Recibido por el SII"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_submission_attempt__operation__reconcile
+msgid "Reconcile Outcome"
+msgstr "Conciliar resultado"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
+msgid "Reconcile Unknown Outcome"
+msgstr "Conciliar resultado desconocido"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Refresh Response"
+msgstr "Actualizar respuesta"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "Rejected Documents"
+msgstr "Rechazados"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__reported_rejection
+msgid "Reported Rejection"
+msgstr "Rechazo informado"
 
 #. module: l10n_cl_dte_gateway
 #: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__request_filename
@@ -757,7 +863,13 @@ msgid "Request Xml"
 msgstr "XML enviado"
 
 #. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Response Details"
+msgstr "Detalle de la respuesta"
+
+#. module: l10n_cl_dte_gateway
 #: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_attempt__response_xml
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_import__source_xml
 msgid "Response Xml"
 msgstr "XML de respuesta"
 
@@ -767,9 +879,35 @@ msgid "Result Counts"
 msgstr "Resumen por tipo de documento"
 
 #. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__state__running
-msgid "Running"
-msgstr "En curso"
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_import_wizard__result_file
+msgid "Result File"
+msgstr "Archivo de resultado"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_result_import_wizard__result_filename
+msgid "Result Filename"
+msgstr "Nombre del archivo de resultado"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "Review the original SII message."
+msgstr "Revisa el mensaje original del SII."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_envelope_result_line
+msgid "SII Envelope Document Result"
+msgstr "Resultado del documento del sobre del SII"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_envelope_outcome_verification
+msgid "SII Envelope Outcome Verification"
+msgstr "Verificación del resultado del sobre del SII"
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model,name:l10n_cl_dte_gateway.model_l10n_cl_sii_envelope_result_import
+msgid "SII Envelope Result Import"
+msgstr "Importación de resultados de sobres del SII"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -788,12 +926,52 @@ msgid "SII Multi-DTE Envelope Submission"
 msgstr "Envío al SII de un sobre con varios DTE"
 
 #. module: l10n_cl_dte_gateway
+#: model:ir.actions.act_window,name:l10n_cl_dte_gateway.action_electronic_submission
+#: model:ir.ui.menu,name:l10n_cl_dte_gateway.menu_electronic_submissions
+msgid "SII Submissions"
+msgstr "Envíos al SII"
+
+#. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "SII XML responses must not contain a document type declaration."
 msgstr ""
 "Las respuestas XML del SII no deben contener una declaración de tipo de "
 "documento."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,help:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__sii_has_observations
+msgid "SII accepted the DTE with observations (reparos)."
+msgstr "El SII aceptó el DTE con observaciones (reparos)."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "SII accepted the document with observations (REPAROS=1)."
+msgstr "El SII aceptó el documento con observaciones (REPAROS=1)."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid ""
+"SII accepted this DTE with observations; review the retained response "
+"evidence."
+msgstr ""
+"El SII aceptó este DTE con observaciones; revise la evidencia de la "
+"respuesta guardada."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "SII answered HTTP %(status)s to the boleta status."
+msgstr "El SII respondió HTTP %(status)s al estado de la boleta."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "SII answered HTTP %(status)s to the boleta upload."
+msgstr "El SII respondió HTTP %(status)s a la carga de la boleta."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -804,9 +982,29 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII detail rows do not match the totals for DTE type %s."
+msgstr ""
+"Las filas de detalle del SII no coinciden con los totales del tipo de DTE "
+"%s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
 msgid "SII did not authorize an authentication seed."
 msgstr "El SII no autorizó una semilla de autenticación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "SII did not issue a boleta seed."
+msgstr "El SII no emitió una semilla para la boleta."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "SII did not issue a boleta token."
+msgstr "El SII no emitió un token para la boleta."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -816,9 +1014,22 @@ msgstr "El SII no devolvió un TrackID y evidencia de la respuesta."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "SII did not return a final status (code %(code)s)."
+msgstr "El SII no devolvió un estado final (código %(code)s)."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "SII did not return an upload receipt."
 msgstr "El SII no devolvió un comprobante de recepción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "SII document counters must be nonnegative integers."
+msgstr "Los contadores de documentos del SII deben ser enteros no negativos."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -846,15 +1057,58 @@ msgstr "Los envíos de sobres al SII se crean desde un proceso validado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII omitted document statistics for DTE type %s."
+msgstr "El SII omitió las estadísticas de documentos del tipo de DTE %s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid ""
+"SII processed %(total)s DTE: %(accepted)s accepted, %(rejected)s rejected "
+"and %(observed)s accepted with observations."
+msgstr ""
+"El SII procesó %(total)s DTE: %(accepted)s aceptados, %(rejected)s "
+"rechazados y %(observed)s aceptados con reparos."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
 msgid "SII rejected certificate authentication (code %(code)s)."
 msgstr "El SII rechazó la autenticación con certificado (código %(code)s)."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
-msgid "SII returned HTTP %(status)s. The operation was not confirmed."
-msgstr "El SII devolvió HTTP %(status)s. La operación no fue confirmada."
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "SII rejected the envelope (%(code)s): %(reason)s"
+msgstr "El SII rechazó el sobre (%(code)s): %(reason)s"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "SII reported a reception rejection (code %(code)s). %(reason)s"
+msgstr "El SII informó un rechazo de recepción (código %(code)s). %(reason)s"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII reported an unexpected DTE type %s."
+msgstr "El SII informó un tipo de DTE %s inesperado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "SII result imports are created from the import wizard."
+msgstr ""
+"Las importaciones de resultados del SII se crean desde el asistente de "
+"importación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "SII result lines are created from the import wizard."
+msgstr ""
+"Las líneas de resultado del SII se crean desde el asistente de importación."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -865,6 +1119,8 @@ msgstr "El SII devolvió un error SOAP. La operación no fue confirmada."
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "SII returned an invalid TrackID."
 msgstr "El SII devolvió un TrackID inválido."
 
@@ -876,9 +1132,93 @@ msgstr "El SII devolvió un token de autenticación inválido."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "SII returned an invalid query status."
+msgstr "El SII devolvió un estado de consulta inválido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "SII returned an invalid upload status."
+msgstr "El SII devolvió un estado de carga inválido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII returned an unexpected DTE %(type)s/%(folio)s."
+msgstr "El SII devolvió un DTE %(type)s/%(folio)s inesperado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
 msgid "SII returned an unexpected SOAP envelope."
 msgstr "El SII devolvió un sobre SOAP inesperado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII returned an unsupported result code for DTE %(type)s/%(folio)s."
+msgstr ""
+"El SII devolvió un código de resultado no admitido para el DTE "
+"%(type)s/%(folio)s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII returned duplicate details for DTE %(type)s/%(folio)s."
+msgstr "El SII devolvió detalles duplicados para el DTE %(type)s/%(folio)s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "SII returned no TrackID for the boleta upload."
+msgstr "El SII no devolvió TrackID para la carga de la boleta."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "SII totals do not balance for DTE type %s."
+msgstr "Los totales del SII no cuadran para el tipo de DTE %s."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "SII upload status %(code)s: %(message)s"
+msgstr "Estado de carga del SII %(code)s: %(message)s"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "Select a valid Demo response scenario."
+msgstr "Seleccione un escenario de respuesta Demo válido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Select at least one DTE type that the company plans to issue."
+msgstr "Seleccione al menos un tipo de DTE que la compañía planea emitir."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Sender does not have permission to send"
+msgstr "El remitente no tiene permiso para enviar"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "Set the SII resolution number and date on the company."
+msgstr "Configure el número y la fecha de resolución del SII en la compañía."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__transport_request_artifact_id
+msgid "Signed Transport Envelope"
+msgstr "Sobre de transporte firmado"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.production_readiness_wizard_view_form
+msgid "Signing profiles"
+msgstr "Perfiles de firma"
 
 #. module: l10n_cl_dte_gateway
 #: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_dte_signing_profile__sii_auth_identity_digest
@@ -896,6 +1236,44 @@ msgid "Status Query"
 msgstr "Consulta de estado"
 
 #. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_electronic_submission_submission_idempotency_uniq
+msgid "Submission key must be unique."
+msgstr "La clave del envío debe ser única."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Submission records are retained as audit evidence."
+msgstr "Los registros de envío se conservan como evidencia de auditoría."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "Submission state can only change through workflow actions."
+msgstr ""
+"El estado del envío solo puede cambiar mediante acciones del flujo de "
+"trabajo."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "System locked"
+msgstr "Sistema bloqueado"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "The DTE SII environment is invalid."
+msgstr "El entorno SII del DTE no es válido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The DTE company and role must be authorized and enabled."
+msgstr "La compañía y el rol del DTE deben estar autorizados y habilitados."
+
+#. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
 msgid "The DTE issuer differs from the envelope company."
@@ -903,9 +1281,108 @@ msgstr "El emisor del DTE no coincide con la compañía del sobre."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "The Demo TrackID does not match its submission identity."
+msgstr "El TrackID Demo no coincide con la identidad del envío."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The Demo adapter returned a response without its simulation marker."
+msgstr "El adaptador Demo devolvió una respuesta sin la marca de simulación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
+msgid "The Demo gateway only accepts the Demo environment."
+msgstr "La pasarela Demo solo acepta el entorno Demo."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The Demo scenario can only be changed before a Demo send."
+msgstr "El escenario Demo solo se puede cambiar antes del envío Demo."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII XML response is empty or exceeds the allowed size."
 msgstr "La respuesta XML del SII está vacía o supera el tamaño permitido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The SII adapter returned an invalid receipt."
+msgstr "El adaptador del SII devolvió un comprobante no válido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The SII adapter returned no raw response."
+msgstr "El adaptador del SII no devolvió una respuesta sin procesar."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The SII answer belongs to another TrackID."
+msgstr "La respuesta del SII pertenece a otro TrackID."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The SII boleta answer exceeds the allowed size."
+msgstr "La respuesta de boleta del SII supera el tamaño permitido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The SII boleta answer is empty or too large."
+msgstr "La respuesta de boleta del SII está vacía o es demasiado grande."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The SII boleta answer is malformed."
+msgstr "La respuesta de boleta del SII está mal formada."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The SII boleta answer is not JSON."
+msgstr "La respuesta de boleta del SII no es JSON."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry answer exceeds the allowed size."
+msgstr ""
+"La respuesta del registro de reclamos del SII supera el tamaño permitido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry answer is malformed."
+msgstr "La respuesta del registro de reclamos del SII está mal formada."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry is only available in SII modes."
+msgstr ""
+"El registro de reclamos del SII solo está disponible en modos del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry returned a SOAP fault: %(fault)s"
+msgstr "El registro de reclamos del SII devolvió un error SOAP: %(fault)s"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry returned no response code."
+msgstr "El registro de reclamos del SII no devolvió código de respuesta."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -916,34 +1393,108 @@ msgstr "El registro de despacho no es válido para este sobre."
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII document counters are inconsistent."
 msgstr ""
 "Las cantidades de documentos informadas por el SII son inconsistentes."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "The SII document counters are malformed."
+msgstr "Los contadores de documentos del SII están mal formados."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII document counters do not reconcile."
 msgstr "Las cantidades de documentos informadas por el SII no cuadran."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII document counters must be nonnegative integers."
 msgstr ""
 "Las cantidades de documentos del SII deben ser números enteros no negativos."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "The SII envelope header is incomplete."
+msgstr "El encabezado del sobre del SII está incompleto."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "The SII envelope is missing RutEnvia."
+msgstr "Al sobre del SII le falta RutEnvia."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
 msgid "The SII envelope must have one cover sheet."
 msgstr "El sobre del SII debe tener una carátula."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid "The SII gateway is bound to another environment."
+msgstr "La pasarela del SII está vinculada a otro entorno."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII observation count does not match the details."
+msgstr "La cantidad de observaciones del SII no coincide con los detalles."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
+msgid "The SII operation is not available for this transport."
+msgstr "La operación del SII no está disponible para este transporte."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 msgid "The SII outcome could not be verified (%(error)s)."
 msgstr "No se pudo comprobar el resultado del SII (%(error)s)."
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid ""
+"The SII received the envelope. This does not yet confirm acceptance of its "
+"DTE. Use Query SII Status, then Refresh Response to load the result."
+msgstr ""
+"El SII recibió el sobre. Esto todavía no confirma la aceptación de sus DTE. "
+"Usa «Consultar estado del SII» y luego «Actualizar respuesta» para ver el "
+"resultado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid "The SII request has no single DTE payload."
+msgstr "La solicitud al SII no tiene una única carga de DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_gateway.py:0
+msgid "The SII request must be one signed DTE."
+msgstr "La solicitud al SII debe ser un único DTE firmado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "The SII resolution date cannot be in the future."
+msgstr "La fecha de resolución del SII no puede estar en el futuro."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "The SII resolution number and date are configured."
+msgstr "El número y la fecha de resolución del SII están configurados."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -953,21 +1504,116 @@ msgstr "La respuesta del SII no incluye todos los DTE de este sobre."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
-msgid "The SII response exceeds the allowed size."
-msgstr "La respuesta del SII supera el tamaño permitido."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII response has a missing or ambiguous %(field)s."
 msgstr "El campo %(field)s falta o es ambiguo en la respuesta del SII."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII response is not valid XML."
 msgstr "La respuesta del SII no es un XML válido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result TrackID does not match the envelope."
+msgstr "El TrackID del resultado del SII no coincide con el sobre."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result TrackID does not match the report."
+msgstr "El TrackID del resultado del SII no coincide con el informe."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "The SII result belongs to a different TrackID."
+msgstr "El resultado del SII pertenece a otro TrackID."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result belongs to another issuer."
+msgstr "El resultado del SII pertenece a otro emisor."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result belongs to another sender."
+msgstr "El resultado del SII pertenece a otro remitente."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The SII result differs from its retained receipt."
+msgstr "El resultado del SII difiere de su acuse guardado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result has a missing or ambiguous %(field)s."
+msgstr "El resultado del SII tiene un %(field)s faltante o ambiguo."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result has an invalid TrackID."
+msgstr "El resultado del SII tiene un TrackID inválido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result has an invalid document count."
+msgstr "El resultado del SII tiene una cantidad de documentos inválida."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result has duplicate or invalid statistics."
+msgstr "El resultado del SII tiene estadísticas duplicadas o inválidas."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result has no document statistics."
+msgstr "El resultado del SII no tiene estadísticas de documentos."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result is not a processed envelope result (EPR)."
+msgstr "El resultado del SII no es el resultado de un sobre procesado (EPR)."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The SII result period or sequence differs from the report."
+msgstr "El período o la secuencia del resultado del SII difiere del informe."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "The SII sender RUT must match the signing certificate holder."
+msgstr ""
+"El RUT del remitente al SII debe corresponder al titular del certificado de "
+"firma."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "The SII single-document counters do not reconcile."
+msgstr "Los contadores de documentos simples del SII no cuadran."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The SII status adapter returned no response."
+msgstr "El adaptador de estado del SII no devolvió una respuesta."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -979,6 +1625,7 @@ msgstr "No se pudo comprobar el estado en el SII (%(error)s)."
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII status response belongs to a different TrackID."
 msgstr "La respuesta de estado del SII corresponde a otro TrackID."
 
@@ -996,10 +1643,30 @@ msgstr "La respuesta de estado del SII es inválida."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
 #: code:addons/l10n_cl_dte_gateway/services/certification_response_parser.py:0
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
 msgid "The SII upload receipt belongs to a different issuer or sender."
 msgstr ""
 "El comprobante de recepción del SII corresponde a otro emisor o remitente."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "The SII upload receipt is inconsistent."
+msgstr "El acuse de carga del SII es inconsistente."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid ""
+"The SII upload requires the ISO-8859-1 XML declaration on line 1 and the "
+"complete EnvioDTE schema location on line 2. Prepare a corrected envelope "
+"before sending."
+msgstr ""
+"El envío al SII requiere la declaración XML ISO-8859-1 en la primera línea y"
+" la ubicación completa del esquema EnvioDTE en la segunda. Prepara un sobre "
+"corregido antes de enviarlo."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1009,15 +1676,41 @@ msgstr "El elemento raíz del XML debe ser EnvioDTE."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
-msgid "The certification envelope header is incomplete."
-msgstr "La carátula del sobre de certificación está incompleta."
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "The configured Production certificate is invalid."
+msgstr "El certificado de Producción configurado es inválido."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
-msgid "The connection with SII could not be completed."
-msgstr "No se pudo completar la conexión con el SII."
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "The configured RutEnvia must match the certificate holder RUT."
+msgstr ""
+"El RutEnvia configurado debe coincidir con el RUT del titular del "
+"certificado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
+msgid "The connection with the SII boleta service failed."
+msgstr "Falló la conexión con el servicio de boletas del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The connection with the SII claim registry failed."
+msgstr "Falló la conexión con el registro de reclamos del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The consumption report belongs to another company."
+msgstr "El informe de consumo pertenece a otra compañía."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The consumption result belongs to another taxpayer."
+msgstr "El resultado de consumo pertenece a otro contribuyente."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1033,9 +1726,9 @@ msgstr "La compañía o el ambiente del sobre es inválido."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
-msgid "The envelope contains a non-DTE element."
-msgstr "El sobre contiene un elemento que no es un DTE."
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The envelope contains a different DTE issuer."
+msgstr "El sobre contiene un emisor de DTE diferente."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1075,6 +1768,19 @@ msgstr "El campo %s de la carátula del sobre es obligatorio."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
+msgid "The envelope issuer differs from the company."
+msgstr "El emisor del sobre no corresponde a la compañía."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "The envelope issuer or sender differs from Production configuration."
+msgstr ""
+"El emisor o remitente del sobre difiere de la configuración de Producción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
 msgid ""
 "The envelope issuer or sender differs from the transport configuration."
@@ -1085,8 +1791,27 @@ msgstr ""
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+#: code:addons/l10n_cl_dte_gateway/services/sii_gateway.py:0
 msgid "The envelope mode differs from the company mode."
 msgstr "El ambiente del sobre no coincide con el de la compañía."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "The envelope mode differs from the company's SII mode."
+msgstr "El modo del sobre difiere del modo SII de la compañía."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The envelope must contain this exact signed DTE only."
+msgstr "El sobre debe contener únicamente este DTE firmado exacto."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:0
+msgid "The envelope receiver needs a valid RUT."
+msgstr "El receptor del sobre requiere un RUT válido."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1096,83 +1821,21 @@ msgstr "El sobre repite un tipo de subtotal DTE."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_document_transport.py:0
+msgid "The envelope resolution differs from Certification configuration."
+msgstr "La resolución del sobre difiere de la configuración de Certificación."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "The envelope resolution differs from Production configuration."
+msgstr "La resolución del sobre difiere de la configuración de Producción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "The stored SII envelope fingerprint changed."
-msgstr "La huella del sobre del SII almacenado ha cambiado."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
-msgid "This SII envelope transport is restricted to Certification."
-msgstr "Este transporte de sobres del SII está restringido a Certificación."
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_sii_envelope_submission_envelope_digest_company_uniq
-msgid "This signed envelope is already registered."
-msgstr "Este sobre firmado ya está registrado."
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Transmission"
-msgstr "Transmisión"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__transport_code
-msgid "Transport Code"
-msgstr "Código de respuesta del SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_sii_envelope_attempt__state__unknown
-msgid "Unknown"
-msgstr "Por confirmar"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
-msgid ""
-"Use Test SII Authentication successfully before validating this set. "
-"Authentication proof expires after 30 minutes or a change of identity."
-msgstr ""
-"Use «Probar autenticación del SII» y obtenga un resultado correcto antes de "
-"validar este set. La comprobación vence después de 30 minutos o al cambiar "
-"la identidad."
-
-#. module: l10n_cl_dte_gateway
-#: code:addons/l10n_cl_dte_gateway/models/electronic_document.py:0
-msgid "DTE with an SII submission cannot be regenerated."
-msgstr ""
-"No se pueden regenerar las firmas de DTE que tengan un registro de envío al "
-"SII."
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "SII Response"
-msgstr "Respuesta del SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_code
-msgid "Last SII Response Code"
-msgstr "Código de respuesta del SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_detail
-msgid "Original SII Message"
-msgstr "Mensaje original del SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_notice
-msgid "SII Response Summary"
-msgstr "Resultado informado por el SII"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_warning
-msgid "Response Verification"
-msgstr "Verificación de la respuesta"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_received_at
-msgid "Response Received At"
-msgstr "Fecha de respuesta"
+msgid "The file character encoding was rejected."
+msgstr "El SII rechazó la codificación de caracteres del archivo."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1186,39 +1849,77 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "The stored SII response fingerprint changed."
-msgstr "La huella de la respuesta del SII guardada ha cambiado."
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
+msgid "The original envelope signing identity is ambiguous."
+msgstr "No se pudo identificar de forma única al firmante del sobre original."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "The raw SII response is missing or invalid."
+msgstr "La respuesta sin procesar del SII falta o es inválida."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The reconciliation adapter returned no confirmed SII receipt."
+msgstr ""
+"El adaptador de conciliación no devolvió un comprobante del SII confirmado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The request requires its non-synthetic %(environment)s CAF."
+msgstr "La solicitud requiere su CAF de %(environment)s no sintético."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/electronic_document.py:0
+msgid "The retained upload receipt must reject this DTE."
+msgstr "El acuse de carga guardado debe rechazar este DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"The send was interrupted after it was claimed. SII may have received the "
+"envelope: review the SII portal; automatic resend is blocked."
+msgstr ""
+"El envío se interrumpió después de reclamarse. El SII pudo haber recibido el"
+" sobre: revise el portal del SII; el reenvío automático está bloqueado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The signed DTE identity differs from the submission."
+msgstr "La identidad del DTE firmado difiere de la del envío."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The signed TED must contain the reserved %(environment)s CAF."
+msgstr "El TED firmado debe contener el CAF de %(environment)s reservado."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "The signing certificate holder must match the SII sender RUT."
+msgstr ""
+"El titular del certificado de firma debe coincidir con el RUT del remitente "
+"del SII."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Review the original SII message."
-msgstr "Revisa el mensaje original del SII."
+msgid "The status response does not include the individual rejection reasons."
+msgstr ""
+"La respuesta de estado no incluye los motivos individuales de rechazo."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "The file character encoding was rejected."
-msgstr "El SII rechazó la codificación de caracteres del archivo."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "SII reported a reception rejection (code %(code)s). %(reason)s"
-msgstr "El SII informó un rechazo de recepción (código %(code)s). %(reason)s"
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "No TrackID was assigned."
-msgstr "No se asignó un TrackID."
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "The stored SII response format is not recognized."
-msgstr "No se reconoce el formato de la respuesta del SII guardada."
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
+msgid "The stored SII envelope fingerprint changed."
+msgstr "La huella del sobre del SII almacenado ha cambiado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
@@ -1231,75 +1932,65 @@ msgstr ""
 "envío."
 
 #. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Response Details"
-msgstr "Detalle de la respuesta"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "File"
-msgstr "Archivo"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Transmission Identifier"
-msgstr "Identificador del envío"
-
-#. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Envelope Fingerprint"
-msgstr "Huella del sobre"
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_outcome_verification.py:0
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "The stored SII response fingerprint changed."
+msgstr "La huella de la respuesta del SII guardada ha cambiado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:73
-msgid "The SII sender RUT must match the signing certificate holder."
-msgstr ""
-"El RUT del remitente al SII debe corresponder al titular del certificado de "
-"firma."
+#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
+msgid "The stored SII response format is not recognized."
+msgstr "No se reconoce el formato de la respuesta del SII guardada."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:167
-msgid ""
-"The SII upload requires the ISO-8859-1 XML declaration on line 1 and the "
-"complete EnvioDTE schema location on line 2. Prepare a corrected envelope "
-"before sending."
-msgstr ""
-"El envío al SII requiere la declaración XML ISO-8859-1 en la primera línea y"
-" la ubicación completa del esquema EnvioDTE en la segunda. Prepara un sobre "
-"corregido antes de enviarlo."
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The stored request is not an SII envelope."
+msgstr "La solicitud guardada no es un sobre del SII."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:496
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:536
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:539
-msgid "Only a verified reception rejection can be corrected."
-msgstr "Sólo se puede corregir un rechazo de recepción verificado."
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The submission environment must match the immutable DTE mode."
+msgstr "El entorno del envío debe coincidir con el modo inmutable del DTE."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:507
-msgid "The envelope issuer differs from the company."
-msgstr "El emisor del sobre no corresponde a la compañía."
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "The submission environment no longer matches its DTE snapshot."
+msgstr "El entorno del envío ya no coincide con la copia guardada en el DTE."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:514
-msgid "The original envelope signing identity is ambiguous."
-msgstr "No se pudo identificar de forma única al firmante del sobre original."
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The submission must retain its DTE environment."
+msgstr "El envío debe conservar el entorno de su DTE."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:529
-msgid "A complete original SII rejection receipt is required."
-msgstr "Se requiere la respuesta original completa del rechazo del SII."
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The submitted DTE payload is invalid or ambiguous."
+msgstr "La carga del DTE enviado es inválida o ambigua."
 
 #. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Refresh Response"
-msgstr "Actualizar respuesta"
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The submitted envelope has an invalid DTE identity."
+msgstr "El sobre enviado tiene una identidad de DTE inválida."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The submitted envelope has no DTE documents."
+msgstr "El sobre enviado no tiene documentos DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The submitted envelope repeats a DTE identity."
+msgstr "El sobre enviado repite una identidad de DTE."
 
 #. module: l10n_cl_dte_gateway
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
@@ -1312,87 +2003,146 @@ msgstr ""
 "asigne un TrackID."
 
 #. module: l10n_cl_dte_gateway
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "The transport envelope must be request evidence for this DTE."
+msgstr "El sobre de transporte debe ser evidencia de solicitud de este DTE."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "The uploaded XML is not an SII send result."
+msgstr "El XML cargado no es un resultado de envío del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+msgid "This SII envelope transport is restricted to Certification."
+msgstr "Este transporte de sobres del SII está restringido a Certificación."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_sii_envelope_result_import_envelope_result_digest_uniq
+msgid "This SII result file was already imported for the envelope."
+msgstr "Este archivo de resultado del SII ya se importó para el sobre."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/production_transport.py:0
+msgid "This SII transport is restricted to Production mode."
+msgstr "Este transporte del SII está restringido al modo Producción."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
 msgid ""
-"The SII received the envelope. This does not yet confirm acceptance of its "
-"DTE. Use Query SII Status, then Refresh Response to load the result."
-msgstr ""
-"El SII recibió el sobre. Esto todavía no confirma la aceptación de sus DTE. "
-"Usa «Consultar estado del SII» y luego «Actualizar respuesta» para ver el "
-"resultado."
+"This local review does not authenticate with or obtain approval from SII."
+msgstr "Esta revisión local no autentica ni obtiene aprobación del SII."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.constraint,message:l10n_cl_dte_gateway.constraint_l10n_cl_sii_envelope_submission_envelope_digest_company_uniq
+msgid "This signed envelope is already registered."
+msgstr "Este sobre firmado ya está registrado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:515
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:560
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:563
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:582
-msgid "Only a verified envelope rejection can be corrected."
-msgstr "Sólo se puede corregir un rechazo del sobre verificado."
+#: code:addons/l10n_cl_dte_gateway/models/electronic_submission.py:0
+msgid "This submission is not eligible for status polling."
+msgstr "Este envío no cumple los requisitos para consultar su estado."
 
 #. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/services/envelope_composer.py:178
-msgid "Certification envelopes must use resolution number 0."
-msgstr "Los sobres de Certificación deben usar el número de resolución 0."
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_electronic_submission__track_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__track_id
+msgid "Track"
+msgstr "Consultar seguimiento"
 
 #. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:179
-msgid "SII rejected the envelope (%(code)s): %(reason)s"
-msgstr "El SII rechazó el sobre (%(code)s): %(reason)s"
-
-#~ msgid "Companies"
-#~ msgstr "Compañías"
-
-#~ msgid "DTE SII Environment"
-#~ msgstr "Entorno SII del DTE"
-
-
-#. module: l10n_cl_dte_gateway
-#. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Document Type"
-msgstr "Tipo de documento"
-
-#. module: l10n_cl_dte_gateway
-#: model:ir.model.fields,field_description:l10n_cl_dte_gateway.field_l10n_cl_sii_envelope_submission__response_document_summary
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
-msgid "Document Results"
-msgstr "Resultado de los documentos"
+msgid "Transmission"
+msgstr "Transmisión"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_sii_envelope_submission_form
+msgid "Transmission Identifier"
+msgstr "Identificador del envío"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
+msgid "Transport Attempts"
+msgstr "Intentos de transporte"
+
+#. module: l10n_cl_dte_gateway
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_gateway.view_electronic_submission_form
+msgid "Transport Timeline"
+msgstr "Cronología de transporte"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Informed Documents"
-msgstr "Informados"
+#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
+msgid "Transport attempt identity and request data are immutable."
+msgstr ""
+"La identidad y los datos de solicitud del intento de transporte son "
+"inmutables."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Accepted Documents"
-msgstr "Aceptados"
+#: code:addons/l10n_cl_dte_gateway/models/submission_attempt.py:0
+msgid "Transport attempts are retained as audit evidence."
+msgstr "Los intentos de transporte se conservan como evidencia de auditoría."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Rejected Documents"
-msgstr "Rechazados"
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid "Transport binding requires an authorized internal workflow."
+msgstr "La vinculación del transporte requiere un flujo interno autorizado."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "Documents with Observations"
-msgstr "Con reparos"
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "Unknown acceptance or claim action."
+msgstr "Acción de aceptación o reclamo desconocida."
+
+#. module: l10n_cl_dte_gateway
+#: model:ir.model.fields.selection,name:l10n_cl_dte_gateway.selection__l10n_cl_electronic_submission__demo_scenario__unknown_then_reconciled
+msgid "Unknown then Reconciled"
+msgstr "Desconocido y luego conciliado"
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "SII processed %(total)s DTE: %(accepted)s accepted, %(rejected)s rejected and %(observed)s accepted with observations."
-msgstr "El SII procesó %(total)s DTE: %(accepted)s aceptados, %(rejected)s rechazados y %(observed)s aceptados con reparos."
+#: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
+msgid "Unsupported production DTE document type."
+msgstr "Tipo de documento DTE de producción no admitido."
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
-#: code:addons/l10n_cl_dte_gateway/models/envelope_submission.py:0
-msgid "The status response does not include the individual rejection reasons."
-msgstr "La respuesta de estado no incluye los motivos individuales de rechazo."
+#: code:addons/l10n_cl_dte_gateway/services/production_response_parser.py:0
+msgid "Upload OK"
+msgstr "Carga correcta"
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/envelope_result.py:0
+msgid "Upload a valid SII result XML."
+msgstr "Cargue un XML de resultado del SII válido."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
+msgid "Upload the ResultadoConsumoFolios XML from SII."
+msgstr "Cargue el XML ResultadoConsumoFolios del SII."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/certification_transport.py:0
+msgid ""
+"Use Test SII Authentication successfully before validating this set. "
+"Authentication proof expires after 30 minutes or a change of identity."
+msgstr ""
+"Use «Probar autenticación del SII» y obtenga un resultado correcto antes de "
+"validar este set. La comprobación vence después de 30 minutos o al cambiar "
+"la identidad."
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/wizard/production_readiness.py:0
+msgid "You cannot review production for this company."
+msgstr "No puede revisar la producción de esta compañía."

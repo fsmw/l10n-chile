@@ -1,23 +1,21 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* l10n_cl_dte_dispatch_report
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 01:33+0000\n"
-"PO-Revision-Date: 2026-11-13 01:33+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Language: es_CL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: l10n_cl_dte_dispatch_report
 #: model:ir.actions.report,print_report_name:l10n_cl_dte_dispatch_report.action_dispatch_print
 msgid "'GD-%s' % object.folio"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#: model:ir.actions.report,print_report_name:l10n_cl_dte_dispatch_report.action_dispatch_guide
+msgid "'GD-%s' % object.name"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
@@ -41,13 +39,8 @@ msgid "- VAT:"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
-msgid "Amount"
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#: model:ir.model,name:l10n_cl_dte_dispatch_report.model_l10n_cl_dte_report_sample
-msgid "Chilean DTE Print Sample"
+#: model:ir.model,name:l10n_cl_dte_dispatch_report.model_report_l10n_cl_dte_dispatch_report_dispatch_guide
+msgid "DTE 52 dispatch guide"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
@@ -58,6 +51,12 @@ msgstr ""
 #. module: l10n_cl_dte_dispatch_report
 #: model:ir.actions.report,name:l10n_cl_dte_dispatch_report.action_dispatch_print
 msgid "Dispatch Guide Print Sample"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch_report
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_report/report/dispatch_guide.py:0
+msgid "Dispatch guide %(name)s has no signed DTE to print."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
@@ -77,17 +76,6 @@ msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
-msgid "N°"
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_dispatch_report/report/dispatch_print.py:0
-msgid "One or more print samples no longer exist."
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "PDF417"
 msgstr ""
 
@@ -103,23 +91,7 @@ msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
-msgid "Quantity"
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
-msgid "RUT"
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "Receptor:"
-msgstr ""
-
-#. module: l10n_cl_dte_dispatch_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_dispatch_report/report/dispatch_print.py:0
-msgid "The TED could not be rendered as a PDF417 barcode."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch_report

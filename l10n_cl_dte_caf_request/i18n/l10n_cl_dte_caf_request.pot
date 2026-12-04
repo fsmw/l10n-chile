@@ -1,0 +1,990 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__document_code__52
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__document_code__52
+msgid "52 - Electronic dispatch guide"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__reconciliation_authorization_id
+msgid ""
+"A validated CAF obtained independently from the SII for the folios this "
+"request may have allocated."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__above_threshold
+msgid "Above Threshold"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__failure_phase__post_dispatch
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__failure_phase__post_dispatch
+msgid "After SII dispatch"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "An unexpected error stopped the CAF acquisition."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_res_company__caf_auto_replenish
+msgid ""
+"Applies only to this company and the selected SII environment. Turning it "
+"off stops future automatic requests; existing folios remain valid."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__approval_mode
+msgid "Approval Mode"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Approve"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__approved_at
+msgid "Approved At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__approved_by
+msgid "Approved By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__approval_mode__automatic
+msgid "Automatic Execution by the Scheduled Job"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__approval_mode
+msgid ""
+"Automatic execution is an explicit opt-in: the scheduled job then requests "
+"the CAF from the SII without an operator."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid ""
+"Automatic execution requires a DTE manager of the rule's company as "
+"execution user."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__paused
+msgid "Automatic replenishment is off"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_auto_replenish
+msgid "Automatically replenish folios"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__availability_snapshot
+msgid "Availability Snapshot"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__available_folios
+msgid "Available Folios"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__failure_phase__pre_dispatch
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__failure_phase__pre_dispatch
+msgid "Before SII dispatch"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_l10n_cl_caf_replenishment_rule
+msgid "CAF Replenishment Rule"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.actions.act_window,name:l10n_cl_dte_caf_request.action_caf_replenishment_rule
+#: model:ir.ui.menu,name:l10n_cl_dte_caf_request.menu_caf_replenishment_rule
+msgid "CAF Replenishment Rules"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__caf_digest
+msgid "CAF SHA-256"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "CAF acquisition requires the Certification or Production environment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__reconciliation_authorization_id
+msgid "CAF for Reconciliation"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "CAF request status changes only through its actions."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__failure_phase__validation
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__failure_phase__validation
+msgid "CAF validation"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_certification_operator_id
+msgid "Caf Certification Operator"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_existing_certification_rules
+msgid "Caf Existing Certification Rules"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_existing_production_rules
+msgid "Caf Existing Production Rules"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__caf_production_operator_id
+msgid "Caf Production Operator"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__can_reconcile
+msgid "Can Reconcile"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__can_recover
+msgid "Can Recover"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__can_retry
+msgid "Can Retry"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Choose Certification or Production first."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Configure a real signing profile for this environment first."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__cooldown
+msgid "Cooldown"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__cooldown_hours
+msgid "Cooldown Hours"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Could not read the SII registry (%s)."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__execution_user_id
+msgid ""
+"DTE manager whose signing identity the scheduled job uses for automatic "
+"execution."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__dispatch_started
+msgid "Dispatch Started"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__endpoint
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__endpoint
+msgid "Endpoint"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_replenishment_rule_form
+msgid "Evaluate Now"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__error
+msgid "Evaluation Error"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__execution_user_id
+msgid "Execute As"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__executed_by
+msgid "Executed By"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__failure_phase
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__failure_phase
+msgid "Failure Phase"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__folio_start
+msgid "First folio the SII assistant reserved right before allocation."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__http_status
+msgid "Http Status"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_replenishment_rule_form
+msgid "Last Evaluation"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__last_request_id
+msgid "Last Request"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__requested_at
+msgid "Last Run"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__last_scan_at
+msgid "Last Scan At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__last_scan_available
+msgid "Last Scan Available"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__last_scan_state
+msgid "Last Scan State"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__sii_registry_checked_at
+msgid "Last successful SII registry check"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__threshold
+msgid "Low Availability Threshold"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__max_outstanding
+msgid "Maximum Outstanding Requests"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__sii_maximum_quantity
+msgid "Maximum folio quantity the SII authorized for this DTE type."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "New"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__no_maximum
+msgid "No confirmed SII maximum"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__registry_blocked
+msgid "No current SII authorization"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"No usable signing certificate with its private key is configured for this "
+"SII environment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Only a DTE manager can create or run CAF requests."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid "Only a DTE manager can evaluate replenishment rules."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Only a DTE manager of this company may change replenishment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Only a DTE manager of this company may query the registry."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Only a pending CAF request can be approved."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Only a pending CAF request can be edited."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid ""
+"Only an uncertain request with a reserved folio range can be recovered from "
+"the SII."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid ""
+"Only an uncertain request, or one whose returned CAF failed validation, can "
+"be reconciled."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.constraint,message:l10n_cl_dte_caf_request.constraint_l10n_cl_caf_replenishment_rule_company_document_environment_uniq
+msgid ""
+"Only one replenishment rule is allowed per company, DTE type and SII "
+"environment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Only the SII registry can supply these values."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__approval_mode__operator
+msgid "Operator Approval"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__outstanding
+msgid "Outstanding Request"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__pending
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_search
+msgid "Pending Approval"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__threshold
+msgid "Queue a request when available folios are at or below this value."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Reconciled with CAF %(caf)s."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Recover CAF from SII"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_company_form_sii_registry
+msgid "Refresh from SII"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_dte_signing_profile__registry_checked_at
+msgid "Registry Checked At"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_dte_signing_profile__registry_type_ids
+msgid "Registry Type"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_dte_signing_profile__registry_vat
+msgid "Registry Vat"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Repeating this CAF request would not change its result."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__rule_id
+msgid "Replenishment Rule"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Request CAF from SII"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__request_quantity
+msgid "Request Quantity"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__queued
+msgid "Request Queued"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__folio_start
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__folio_start
+msgid "Reserved From"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__folio_end
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__folio_end
+msgid "Reserved To"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__response_file
+msgid "Response File"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__response_digest
+msgid "Response SHA-256"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__response_size
+msgid "Response Size"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "Retry"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Review CAF request %(name)s"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__sii_error_code
+msgid "SII Assistant Code"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_l10n_cl_caf_request
+msgid "SII CAF Request"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_l10n_cl_caf_request_attempt
+msgid "SII CAF Request Attempt"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model,name:l10n_cl_dte_caf_request.model_l10n_cl_caf_request_evidence
+msgid "SII CAF Request Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.actions.act_window,name:l10n_cl_dte_caf_request.action_caf_request
+#: model:ir.ui.menu,name:l10n_cl_dte_caf_request.menu_caf_request
+msgid "SII CAF Requests"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.actions.server,name:l10n_cl_dte_caf_request.ir_cron_caf_replenishment_scan_ir_actions_server
+msgid "SII CAF: Evaluate Replenishment Rules"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.actions.server,name:l10n_cl_dte_caf_request.ir_cron_caf_request_process_ir_actions_server
+msgid "SII CAF: Run Automatic Requests"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__environment
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__environment
+msgid "SII Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__sii_maximum_quantity
+msgid "SII Maximum Quantity"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__sii_authorized_type_ids
+msgid "SII authorized document types"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_company_form_sii_registry
+msgid "SII taxpayer registry"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.actions.server,name:l10n_cl_dte_caf_request.ir_cron_sii_registry_ir_actions_server
+msgid "SII: Refresh taxpayer authorizations"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "Select the CAF that reconciles this request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_attempt__dispatch_started
+msgid ""
+"Set durably right before the POST that makes the SII allocate the reserved "
+"folios."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__stopped
+msgid "Stopped After Failure"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__sii_error_code
+msgid "Technical outcome code of the SII web assistant."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The CAF of the reserved range could not be recovered from the SII. The "
+"request remains uncertain."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_acquisition.py:0
+msgid "The CAF request cannot run in its current state."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid ""
+"The CAF request may have reached the SII; it cannot be repeated. Reconcile "
+"it with a CAF obtained from the SII."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid ""
+"The Chilean document catalog does not contain all the authorized types."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The DTE type is not eligible for CAF acquisition."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII could not be reached before the folios were requested. No folios "
+"were requested."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII did not complete the request because the quantity exceeds its "
+"authorized maximum. No CAF was issued."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII folio assistant answered an unexpected page before the folios were "
+"requested. No folios were requested."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_caf_request_form
+msgid "The SII may allocate folios irreversibly. Continue?"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII may have allocated the reserved folios but the CAF could not be "
+"downloaded or verified. Do not repeat the request: recover the CAF from the "
+"SII and reconcile this request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII reached its limit of authenticated sessions. Close an existing SII "
+"session or wait one hour before trying again."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII refused new folios because previously authorized folios remain "
+"unused."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The SII rejected the CAF request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The SII rejected the login with the company certificate."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The SII returned a CAF that failed validation. The folios may be allocated: "
+"review the stored evidence and reconcile this request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The SII session expired before the folios were requested."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The acquisition was interrupted before the folios were requested."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.constraint,message:l10n_cl_dte_caf_request.constraint_l10n_cl_caf_request_attempt_request_number_uniq
+msgid "The attempt number must be unique per CAF request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The company RUT is missing or invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid ""
+"The reconciliation CAF must be a validated CAF of the same company, DTE type"
+" and SII environment."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "The replenishment rule does not match the request."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid ""
+"The request quantity must be between 1 and %(maximum)s and at least one "
+"outstanding request must be allowed."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid "The requested folio quantity is out of range."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "The requested quantity must be between 1 and %(maximum)s."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "The safe retry limit has been reached."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
+msgid ""
+"The server cannot open certificate-authenticated SII connections (PycURL "
+"with OpenSSL and libcurl 7.71 or later is required)."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.constraint,message:l10n_cl_dte_caf_request.constraint_l10n_cl_caf_request_company_idempotency_key_uniq
+msgid "This CAF request already exists."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_request.py:0
+msgid "This CAF request cannot be cancelled in its state."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid "Threshold and cooldown cannot be negative."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__use_sii_maximum
+msgid "Use current SII maximum"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/company_replenishment.py:0
+msgid "Use the automatic replenishment switch."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__validation_error
+msgid "Validation Error"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request_evidence__validation_error_code
+msgid "Validation Error Code"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__website_message_ids
+msgid "Website communication history"
+msgstr ""

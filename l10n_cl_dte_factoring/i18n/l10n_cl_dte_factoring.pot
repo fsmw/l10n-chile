@@ -1,0 +1,810 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_move_form_dte_assignment
+msgid ""
+",\n"
+"                    TrackID"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_move_form_dte_assignment
+msgid "<span class=\"o_stat_text\">Factoring</span>"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_attempt.py:0
+msgid "A completed attempt cannot be changed."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_transport.py:0
+msgid "A numeric SII TrackID is required."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "A submitted or assigned AEC cannot be cancelled here."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "AEC %(code)s-%(folio)s"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__aec_sha256
+msgid "AEC SHA-256"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__aec_timestamp
+msgid "AEC Signature Time"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment__state__signed
+msgid "AEC Signed"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_transport.py:0
+msgid "AEC transmission needs the Certification or Production mode."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,help:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__notification_email
+msgid "Address SII notifies with the upload result."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,help:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__amount
+msgid "Amount of the assigned credit; at most the DTE total."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "An AEC XML signature is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "An AEC needs exactly the DTE, DTECedido, Cesion and AEC signatures."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "An AEC signature does not reference its element."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "An AEC signature has invalid Base64."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_attempt.py:0
+msgid "An attempt can only be completed once."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "An invoice is required."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment__state__annulled
+msgid "Annulled"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_move_form_dte_assignment
+msgid "Assign to Factoring"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__amount
+msgid "Assigned Amount (CLP)"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,help:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__partner_id
+msgid "Assignee (cesionario) that receives the receivable."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__assignee_name
+msgid "Assignee Name"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__assignee_vat
+msgid "Assignee Vat"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment_attempt__assignment_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment_evidence__assignment_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Assignment"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__sequence
+msgid "Assignment Sequence"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_bank_statement_line__dte_assignment_track_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_move__dte_assignment_track_id
+msgid "Assignment TrackID"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_evidence.py:0
+msgid "Assignment evidence cannot be deleted."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_evidence.py:0
+msgid "Assignment evidence cannot be duplicated."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_evidence.py:0
+msgid "Assignment evidence is immutable."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__account_move__dte_assignment_state__in_progress
+msgid "Assignment in Progress"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Assignment state changes only through its actions."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__assignor_email
+msgid "Assignor Email"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_attempt.py:0
+msgid "Attempt request data is immutable."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__signer_name
+msgid "Authorized Signer"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__signer_vat
+msgid "Authorized Signer RUT"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Cancel only after checking the SII assignment registry. Continue?"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Check SII Registry"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Check SII Status"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model,name:l10n_cl_dte_factoring.model_l10n_cl_dte_assignment_attempt
+msgid "DTE Assignment RTC Attempt"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_bank_statement_line__dte_assignment_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_move__dte_assignment_ids
+msgid "DTE Assignments"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__debtor_email
+msgid "Debtor Email"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,help:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__sworn_declaration
+msgid ""
+"Declaration required when the merchandise receipt is not electronic (Ley "
+"19.983). Up to 512 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Declarations"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_bank_statement_line__dte_assignment_available
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_move__dte_assignment_available
+msgid "Dte Assignment Available"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "Each authorized assignor signer needs one Cesion signature."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "Each signed AEC element needs a unique ID."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model,name:l10n_cl_dte_factoring.model_l10n_cl_dte_assignment
+msgid "Electronic Invoice Assignment (AEC)"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,help:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__assignor_email
+msgid "Email of the assignor (cedente) in the AEC."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_bank_statement_line__dte_assignment_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_move__dte_assignment_state
+msgid "Factoring Assignment"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_bank_statement_line__dte_assignee_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_account_move__dte_assignee_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__partner_id
+msgid "Factoring Company"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_attempt__state__failed
+msgid "Failed Before Dispatch"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model,name:l10n_cl_dte_factoring.model_l10n_cl_dte_assignment_evidence
+msgid "Immutable DTE Assignment Evidence"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__move_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Invoice"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.ui.menu,name:l10n_cl_dte_factoring.menu_dte_assignment
+msgid "Invoice Assignments"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.actions.act_window,name:l10n_cl_dte_factoring.action_dte_assignment
+msgid "Invoice Assignments (AEC)"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__last_due_date
+msgid "Last Due Date"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__account_move__dte_assignment_state__none
+msgid "Not Assigned"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__notification_email
+msgid "Notification Email"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "Only DTE 33 and 34 can be assigned."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Only a DTE manager can assign invoices."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Only a draft assignment can be edited."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "Only a first assignment can be issued."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/account_move.py:0
+msgid ""
+"Only a posted, unpaid customer invoice (DTE 33 or 34) accepted by SII in "
+"Certification or Production can be assigned."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Only a signed AEC can be sent to SII."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Only a submitted AEC with a TrackID can be queried."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Only an assignment with an unknown outcome is reconciled."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "Only electronic invoices (DTE 33 and 34) can be assigned."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "Only the first assignment of an issued invoice is supported."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "Only the issuer of the DTE can assign it as first assignor."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__other_conditions
+msgid "Other Conditions"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_attempt__operation__reconcile
+msgid "Query Assignment Registry"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_attempt__operation__query
+msgid "Query Upload Status"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_evidence__role__reconcile_response
+msgid "RTC Assignment Query Response"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_evidence__role__status_response
+msgid "RTC Status Response"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_evidence__role__upload_response
+msgid "RTC Upload Response"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_attempt.py:0
+msgid "RTC attempts are retained as audit evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_move_form_dte_assignment
+msgid "Receivable assigned to"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Reconcile this assignment with SII before cancelling."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII answered for a different TrackID."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII did not return an AEC upload receipt."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid ""
+"SII does not record this DTE as assigned yet (%(message)s). Do not upload "
+"again before SII finishes processing."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid ""
+"SII records this DTE as assigned (%(message)s). Confirm the assignee in the "
+"SII assignment registry."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII rejected the authentication token."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII rejected the size of the uploaded file."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII reported an internal error; the file was not received."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII reported missing upload parameters."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII returned an unknown AEC status %(status)s."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "SII returned upload status %(code)s."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Send to SII"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid "Sign AEC"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__aec_evidence_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_evidence__role__aec_xml
+msgid "Signed AEC"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "Signed assignments are retained as audit evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment_evidence.py:0
+msgid "Stored evidence does not match its recorded digest."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields,field_description:l10n_cl_dte_factoring.field_l10n_cl_dte_assignment__sworn_declaration
+msgid "Sworn Declaration"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "The %(party)s %(field)s exceeds %(limit)s characters."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "The %(party)s needs a name, a street and city, and an email address."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "The %(party)s needs a valid Chilean RUT."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC %(field)s differs from the assigned DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC cover and assignment parties differ."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC does not embed the exact signed DTE bytes."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC does not match the SII schema: %(error)s"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The AEC element identifier is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The AEC field %(field)s is required."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC has a missing or ambiguous %(path)s."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The AEC must embed exactly one DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "The AEC of this assignment is already signed."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The AEC placeholder for the DTE is ambiguous."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "The AEC signature algorithms are unsupported."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "The AEC signature placeholder is missing or repeated."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_transport.py:0
+msgid "The RTC operation is not available."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid ""
+"The SII answer to the upload was lost (%(error)s). Check the assignment "
+"registry before any new upload."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_factoring.view_dte_assignment_form
+msgid ""
+"The SII answer to the upload was lost. The AEC is never\n"
+"                        uploaded again automatically: check the SII assignment\n"
+"                        registry first."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "The SII upload receipt belongs to a different assignor."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "The SII upload receipt has no valid TrackID."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_signer.py:0
+msgid "The XML root element must be AEC."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned DTE XML is empty."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned DTE folio or total is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned DTE has a missing or ambiguous %(path)s."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned DTE is not well-formed XML."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned DTE must be encoded in ISO-8859-1 to be embedded."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned XML is not an SII DTE."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "The assigned amount exceeds the DTE total."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assigned amount must be positive and up to the DTE total."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The assignee must differ from the assignor and the debtor."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.constraint,message:l10n_cl_dte_factoring.constraint_l10n_cl_dte_assignment_assignment_idempotency_uniq
+msgid "The assignment key must be unique."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "The assignor is not an authorized DTE issuer."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "The authenticated user cannot send on behalf of the assignor."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid "The company SII mode differs from this assignment's."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
+msgid "The last due date cannot precede the DTE issue date."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "The signing certificate has no holder name."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "The signing certificate is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/aec_validation.py:0
+msgid "This AEC must contain exactly one assignment."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/account_move.py:0
+msgid "This invoice already has an assignment in progress."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#: model:ir.model.fields.selection,name:l10n_cl_dte_factoring.selection__l10n_cl_dte_assignment_attempt__operation__send
+msgid "Upload AEC"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/rtc_response_parser.py:0
+msgid "Upload received by SII."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "assignee"
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
+#: code:addons/l10n_cl_dte_factoring/services/assignment_request.py:0
+msgid "assignor company"
+msgstr ""
