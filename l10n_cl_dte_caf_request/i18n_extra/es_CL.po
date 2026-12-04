@@ -1,0 +1,78 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * l10n_cl_dte_caf_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-02 00:43+0000\n"
+"PO-Revision-Date: 2026-11-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__sii_authorized_type_ids
+msgid "SII authorized document types"
+msgstr "Tipos de DTE autorizados por el SII"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_res_company__sii_registry_checked_at
+msgid "Last successful SII registry check"
+msgstr "Última consulta exitosa al SII"
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_company_form_sii_registry
+msgid "SII taxpayer registry"
+msgstr "Autorizaciones del contribuyente"
+
+#. module: l10n_cl_dte_caf_request
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_caf_request.view_company_form_sii_registry
+msgid "Refresh from SII"
+msgstr "Consultar al SII"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.cron,cron_name:l10n_cl_dte_caf_request.ir_cron_sii_registry
+msgid "SII: Refresh taxpayer authorizations"
+msgstr "SII: actualizar autorizaciones del contribuyente"
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_replenishment_rule__last_scan_state__registry_blocked
+msgid "No current SII authorization"
+msgstr "Sin autorización vigente del SII"
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Only the SII registry can supply these values."
+msgstr "Estos valores solo pueden provenir del registro del SII."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "The Chilean document catalog does not contain all the authorized types."
+msgstr "El catálogo chileno no contiene todos los tipos autorizados."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Only a DTE manager of this company may query the registry."
+msgstr "Solo un administrador de DTE de esta empresa puede consultar el registro."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Configure a real signing profile for this environment first."
+msgstr "Primero configure un perfil de firma real para este entorno."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/sii_authorizations.py:0
+msgid "Could not read the SII registry (%s)."
+msgstr "No se pudo consultar el registro del SII (%s)."

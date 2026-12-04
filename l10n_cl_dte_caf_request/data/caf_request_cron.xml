@@ -22,4 +22,13 @@
         <field name="interval_type">hours</field>
         <field name="active" eval="True" />
     </record>
+    <record id="ir_cron_sii_registry" model="ir.cron">
+        <field name="name">SII: Refresh taxpayer authorizations</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_sii_registry()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+    </record>
 </odoo>

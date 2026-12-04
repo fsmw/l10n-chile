@@ -25,3 +25,11 @@ let the second hourly job run those requests without approval.
 Production uses the same assistant flow that Certification already uses, on
 the palena host. Run one manual Production request and check its CAF before
 enabling automatic execution in Production.
+
+In the company's Chilean DTE tab, the read-only tags show the last successful
+SII taxpayer registry query for this RUT and environment. A scheduled job looks
+for configured real signing profiles every ten minutes and refreshes daily;
+a DTE manager can refresh on demand. Demo never queries the portal. Automatic
+replenishment requires a matching code checked in the last 24 hours; authorization
+alone does not create a rule or request folios. A failed query preserves the
+last successful result and its timestamp.

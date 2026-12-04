@@ -14,6 +14,7 @@ from .caf_request import OUTSTANDING_STATES
 _logger = logging.getLogger(__name__)
 
 SCAN_STATES = [
+    ("registry_blocked", "No current SII authorization"),
     ("above_threshold", "Above Threshold"),
     ("outstanding", "Outstanding Request"),
     ("stopped", "Stopped After Failure"),
@@ -184,6 +185,11 @@ class CafReplenishmentRule(models.Model):
         )
         if available > self.threshold:
             self._record_scan("above_threshold", available)
+            return requests
+        if self.approval_mode == "automatic" and not self.company_id._registry_allows(
+            self.document_code, self.environment
+        ):
+            self._record_scan("registry_blocked", available)
             return requests
         domain = [
             ("company_id", "=", self.company_id.id),

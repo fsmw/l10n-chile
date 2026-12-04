@@ -1,6 +1,8 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
+
 from odoo.exceptions import ValidationError
 
 from ..services.caf_availability import available_folios
@@ -52,7 +54,19 @@ class TestCafReplenishment(CafRequestTestCase):
             self.assertEqual(rule.last_scan_state, "outstanding")
         self.assertFalse(transport.calls)
 
+    def test_no_automatic_request_without_registry_evidence(self):
+        rule = self.rule(
+            approval_mode="automatic", execution_user_id=self.dte_manager.id
+        )
+        self.assertFalse(self.Rule._cron_scan_rules())
+        self.assertEqual(rule.last_scan_state, "registry_blocked")
+
     def test_automatic_rule_runs_only_from_scheduled_job(self):
+        patcher = patch.object(
+            type(self.company), "_registry_allows", return_value=True
+        )
+        patcher.start()
+        self.addCleanup(patcher.stop)
         rule = self.rule(
             approval_mode="automatic", execution_user_id=self.dte_manager.id
         )
@@ -70,6 +84,11 @@ class TestCafReplenishment(CafRequestTestCase):
         self.assertEqual(rule.last_scan_state, "above_threshold")
 
     def test_scheduled_job_retries_pre_dispatch_failures_only(self):
+        patcher = patch.object(
+            type(self.company), "_registry_allows", return_value=True
+        )
+        patcher.start()
+        self.addCleanup(patcher.stop)
         rule = self.rule(
             approval_mode="automatic", execution_user_id=self.dte_manager.id
         )
