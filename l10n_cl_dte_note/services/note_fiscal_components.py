@@ -24,6 +24,14 @@ Additional taxes (``ImptoReten``) are posted on the line amount, because a
 global discount cannot carry them; their capacity is split among the lines
 with the same SII code proportionally to the line amount, like VAT is split
 by the line net.
+
+Boleta line capacity rule
+-------------------------
+Boletas whose snapshot details carry VAT-included amounts (``gross_subtotal``)
+derive the document net from the total, so their line nets need not add up to
+it, and every subset of lines rounds its VAT on its own. For them a line's
+capacity is its VAT-included amount and quantity; net and VAT are bounded per
+document only.
 """
 
 from decimal import ROUND_HALF_UP, Decimal
@@ -50,12 +58,44 @@ class NoteFiscalComponents:
 
     # Original documents -------------------------------------------------
 
+    # (effect key, capacity key) pairs bounded per original detail line.
+    COMPONENT_CAPACITY = (
+        ("net", "net"),
+        ("exempt_amount", "exempt"),
+        ("vat", "vat"),
+        ("total", "total"),
+        ("subtotal", "gross"),
+        ("discount", "discount"),
+        ("additional_tax", "additional"),
+    )
+    GROSS_CAPACITY = (("total", "total"),)
+
+    @staticmethod
+    def has_gross_details(snapshot):
+        """Whether a boleta snapshot carries VAT-included detail amounts."""
+        lines = snapshot.get("lines") or []
+        return (
+            str(snapshot.get("document_code")) in {"39", "41"}
+            and bool(lines)
+            and all("gross_subtotal" in line for line in lines)
+        )
+
+    def line_capacity(self, snapshot):
+        """Return the (effect key, capacity key) pairs bounded per line."""
+        if self.has_gross_details(snapshot):
+            return self.GROSS_CAPACITY
+        return self.COMPONENT_CAPACITY
+
     def original_lines(self, snapshot):
         """Return the fiscal components of every original detail line."""
+        gross_details = self.has_gross_details(snapshot)
         result = {}
         for ordinal, line in enumerate(snapshot["lines"], start=1):
             result[ordinal] = {
                 "gross": Decimal(str(line["subtotal"])),
+                "vat_included": Decimal(str(line["gross_subtotal"]))
+                if gross_details
+                else None,
                 "is_exempt": bool(line.get("exempt")),
                 "code": line.get("additional_tax_code") or None,
                 "quantity": Decimal(str(line.get("quantity") or 0)),
@@ -88,7 +128,9 @@ class NoteFiscalComponents:
                 "additional": Decimal(additional[ordinal]),
                 "gross": line["gross"],
                 "discount": line["discount"],
-                "total": line["base"]
+                "total": line["vat_included"]
+                if gross_details
+                else line["base"]
                 + Decimal(vat.get(ordinal, 0))
                 + Decimal(additional[ordinal]),
                 "quantity": line["quantity"],
