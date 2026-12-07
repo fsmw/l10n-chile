@@ -562,8 +562,8 @@ msgstr "subtotal de la línea"
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
-msgid "net amount"
-msgstr "monto neto"
+msgid "line total"
+msgstr "total de la línea"
 
 #. module: l10n_cl_dte_pos
 #. odoo-python
