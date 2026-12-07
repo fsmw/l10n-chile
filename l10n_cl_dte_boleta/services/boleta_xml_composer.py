@@ -94,10 +94,19 @@ class BoletaXmlComposer:
             _add_optional_text(detail, "DscItem", line_data.get("description"))
             _add_text(detail, "QtyItem", line_data["quantity"])
             _add_optional_text(detail, "UnmdItem", line_data.get("uom"))
-            _add_text(detail, "PrcItem", line_data["unit_price"])
+            # Snapshots taken before gross details existed keep their XML.
+            _add_text(
+                detail,
+                "PrcItem",
+                line_data.get("gross_unit_price") or line_data["unit_price"],
+            )
             if line_data.get("discount_percent"):
                 _add_text(detail, "DescuentoPct", line_data["discount_percent"])
-            _add_text(detail, "MontoItem", line_data["subtotal"])
+            _add_text(
+                detail,
+                "MontoItem",
+                line_data.get("gross_subtotal") or line_data["subtotal"],
+            )
         if snapshot.get("certification_case"):
             reference = etree.SubElement(document, f"{{{SII_NAMESPACE}}}Referencia")
             _add_text(reference, "NroLinRef", 1)
