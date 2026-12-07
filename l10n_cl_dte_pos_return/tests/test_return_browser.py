@@ -16,6 +16,9 @@ from odoo.tests.common import TEST_CURSOR_COOKIE_NAME
 from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
     BoletaSnapshotService,
 )
+from odoo.addons.l10n_cl_dte_note.services.note_reference_service import (
+    NoteReferenceService,
+)
 from odoo.addons.l10n_cl_dte_pos.tests.test_pos_boleta_browser import (
     TestPosBoletaBrowser,
 )
@@ -110,19 +113,13 @@ class TestPosReturnBrowser(TestPosBoletaBrowser):
             lambda artifact: artifact.role == "signed_xml"
         )
         xml = etree.fromstring(base64.b64decode(signed.content))
-        original_xml = etree.fromstring(
-            base64.b64decode(
-                order.dte_return_target_document_id.artifact_ids.filtered(
-                    lambda artifact: artifact.role == "signed_xml"
-                ).content
-            )
-        )
-        original_net = Decimal(
-            original_xml.xpath("string(//*[local-name()='MontoItem'])")
-        )
-        original_quantity = Decimal(
-            original_xml.xpath("string(//*[local-name()='QtyItem'])")
-        )
+        # The boleta XML carries VAT-included details; NC61 credits the net
+        # amount kept in the original snapshot.
+        original_line = NoteReferenceService(self.env).read_original_snapshot(
+            order.dte_return_target_document_id
+        )["lines"][0]
+        original_net = Decimal(original_line["subtotal"])
+        original_quantity = Decimal(original_line["quantity"])
         self.assertEqual(
             Decimal(xml.xpath("string(//*[local-name()='PrcItem'])")),
             original_net / original_quantity,

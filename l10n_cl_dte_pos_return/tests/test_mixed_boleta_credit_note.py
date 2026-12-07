@@ -6,6 +6,7 @@ from decimal import Decimal
 from unittest.mock import patch
 
 from odoo import Command
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
 from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
@@ -59,6 +60,69 @@ class TestMixedBoletaCreditNote(PosReturnCase, SigningTestCase):
         self.assertEqual(len(document), 1)
         self.accept(document)
         return order
+
+    def _vat_included_sale(self):
+        """Issue a basket whose line nets exceed the net derived from its total."""
+        self.company.write(
+            {
+                "dte_pos_accounting_mode": "session_summary",
+                "tax_calculation_rounding_method": "round_globally",
+            }
+        )
+        tax = self.env["account.tax"].create(
+            {
+                "name": "Test VAT 19% included",
+                "amount": 19,
+                "amount_type": "percent",
+                "type_tax_use": "sale",
+                "price_include_override": "tax_included",
+                "company_id": self.company.id,
+            }
+        )
+        products = [
+            self.create_product(
+                f"VAT included return product {price}",
+                self.categ_basic,
+                price,
+                tax_ids=[tax.id],
+            )
+            for price in (2990, 3490, 3290)
+        ]
+        self.issue_patch.stop()
+        try:
+            self.open_new_session()
+            data = self._ui_rounded(
+                self.create_ui_order_data(
+                    [(product, 1) for product in products], customer=self.customer
+                ),
+                vat=1560,
+            )
+            with patch.object(
+                BoletaSnapshotService,
+                "_annual_135_uf_limit_for",
+                return_value=Decimal("999999999"),
+            ):
+                response = self.env["pos.order"].sync_from_ui([data])
+            order = self.env["pos.order"].browse(response["pos.order"][0]["id"])
+        finally:
+            self.issue_patch.start()
+        self.assertEqual((order.amount_total, order.amount_tax), (9770, 1560))
+        document = order.dte_document_ids
+        self.assertEqual(len(document), 1)
+        self.accept(document)
+        return order
+
+    def _ui_rounded(self, data, vat):
+        """Round lines to CLP and set the order VAT as the POS UI sends them.
+
+        The test helper adds per-line taxes; the POS UI rounds VAT globally.
+        """
+        currency = self.company.currency_id
+        for _command, _record_id, line in data["lines"]:
+            line["price_subtotal"] = currency.round(line["price_subtotal"])
+            line["price_subtotal_incl"] = currency.round(line["price_subtotal_incl"])
+        data["amount_tax"] = vat
+        return data
 
     def _return_mixed_sale(self, original):
         data = self.create_ui_order_data(
@@ -142,6 +206,50 @@ class TestMixedBoletaCreditNote(PosReturnCase, SigningTestCase):
                 original.dte_document_ids
             )["total"],
             50,
+        )
+
+    def test_vat_included_basket_issues_but_its_return_fails_closed(self):
+        self.validate_authorization(document_code="39", folio_start=870, folio_end=875)
+        self.validate_authorization(document_code="61", folio_start=880, folio_end=885)
+        self.create_signing_profile()
+        original = self._vat_included_sale()
+        self.assertEqual(
+            self._original_snapshot(original)["totals"],
+            {
+                "net": "8210",
+                "exempt": None,
+                "vat": "1560",
+                "total": "9770",
+                "vat_rate": "19",
+            },
+        )
+
+        data = self.create_ui_order_data(
+            [(line.product_id, -1) for line in original.lines.sorted("id")],
+            customer=original.partner_id,
+        )
+        data["dte_return_reason"] = "Synthetic VAT-included basket return"
+        for order_line, source_line in zip(
+            data["lines"], original.lines.sorted("id"), strict=True
+        ):
+            order_line[2]["refunded_orderline_id"] = source_line.id
+        # Known gap: the return policy recomputes the sale per line (net 8211,
+        # VAT 1559) and ignores the round-globally deltas of Odoo's tax engine,
+        # so it cannot reproduce the SII totals and refuses the return.
+        with (
+            self.assertRaisesRegex(
+                ValidationError,
+                "Current native tax settings no longer reproduce the frozen "
+                "original sale",
+            ),
+            self.env.cr.savepoint(),
+        ):
+            self._real_refund(original, data=self._ui_rounded(data, vat=-1560))
+        self.assertFalse(original.lines.refund_orderline_ids)
+        self.assertFalse(
+            self.env["l10n_cl.electronic.document"].search(
+                [("document_code", "=", "61"), ("company_id", "=", self.company.id)]
+            )
         )
 
     def test_full_nc61_reconciles_taxable_exempt_and_vat_components(self):
