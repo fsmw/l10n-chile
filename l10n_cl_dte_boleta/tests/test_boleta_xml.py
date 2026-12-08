@@ -16,6 +16,9 @@ from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
 from odoo.addons.l10n_cl_dte_boleta.services.boleta_xml_composer import (
     BoletaXmlComposer,
 )
+from odoo.addons.l10n_cl_dte_signing.services.signature_service import (
+    SignatureService,
+)
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import (
     _extract_caf_bytes,
     _extract_dd_bytes,
@@ -130,7 +133,7 @@ class TestBoletaXml(DteInvoiceTestCase):
         """RSR and IT1 escape quotes as the SII requires for the TED."""
         _invoice, caf, snapshot = self._snapshot("39")
         snapshot["receiver"]["name"] = QUOTED_NAME
-        snapshot["lines"][0]["description"] = QUOTED_NAME
+        snapshot["lines"][0]["name"] = QUOTED_NAME
         ted = BoletaXmlComposer().compose_ted(snapshot, caf)
         dd = _extract_dd_bytes(ted)
         self.assertIn(b"<RSR>" + QUOTED_NAME_XML + b"</RSR>", dd)
@@ -161,3 +164,22 @@ class TestBoletaXml(DteInvoiceTestCase):
         self.assertTrue(
             _verify_sha1_rsa(self.sii_test_key.public_key(), frma, _sii_flattened(data))
         )
+
+    def test_ted_first_item_is_the_item_name_within_the_schema_limit(self):
+        """IT1 is the first NmbItem cut to 40 characters, as in the invoice TED."""
+        self.create_signing_profile()
+        invoice, caf, snapshot = self._snapshot("39")
+        name = "Aceite de Oliva Extra Virgen Botella 500ml"
+        snapshot["lines"][0]["name"] = name
+        snapshot["lines"][0]["description"] = name + "\nPrensado en frio"
+        composer = BoletaXmlComposer()
+        snapshot["ted_xml"] = composer.compose_ted(snapshot, caf)
+        self.assertIn(b"<IT1>" + name[:40].encode() + b"</IT1>", snapshot["ted_xml"])
+        self.assertTrue(_sii_frmt_is_valid(snapshot["ted_xml"]))
+
+        signed = SignatureService().sign_document(
+            invoice.company_id.with_user(self.dte_manager),
+            "demo",
+            composer.compose_unsigned_document(snapshot),
+        )
+        self.assertTrue(composer.validate_document(signed))
