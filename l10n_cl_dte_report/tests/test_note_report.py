@@ -16,7 +16,7 @@ from odoo.tests import HttpCase, tagged
 from odoo.addons.l10n_cl_dte_note.tests.common import DteNoteTestCase
 
 from ..models.report_sample import _extract_ted_bytes
-from ..report.dte_document_report import encode
+from ..report.dte_document_report import ted_barcode_codewords
 from .common import DteReportTestCase
 
 
@@ -90,16 +90,15 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
         original = {item.id: (item.sha256, item.content) for item in artifacts}
         signed_xml = sample._get_signed_xml()
         with patch(
-            "odoo.addons.l10n_cl_dte_report.report.dte_document_report.encode",
-            wraps=encode,
+            "odoo.addons.l10n_cl_dte_report.report.dte_document_report"
+            ".ted_barcode_codewords",
+            wraps=ted_barcode_codewords,
         ) as barcode_encoder:
             values = self.env[
                 "report.l10n_cl_dte_report.dte_print_sample"
             ]._get_report_values(sample.ids)["sample_data"][sample.id]
             barcode_encoder.assert_called_once_with(
-                re.sub(rb">\n[ \t]*<", b"><", _extract_ted_bytes(signed_xml)),
-                columns=18,
-                security_level=4,
+                re.sub(rb">\n[ \t]*<", b"><", _extract_ted_bytes(signed_xml))
             )
         reference = values["references"][0]
         self.assertEqual(
@@ -192,9 +191,11 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
             "_l10n_cl_get_withholdings",
             return_value=[{"tax_name": "Retención IVA", "tax_amount": 1900}],
         ):
-            pdf_bytes, _ = self.env["ir.actions.report"].with_context(
-                force_report_rendering=True
-            )._render_qweb_pdf("l10n_cl_dte_report.fiscal_invoice_pdf", note.ids)
+            pdf_bytes, _ = (
+                self.env["ir.actions.report"]
+                .with_context(force_report_rendering=True)
+                ._render_qweb_pdf("l10n_cl_dte_report.fiscal_invoice_pdf", note.ids)
+            )
         pages = PdfReader(io.BytesIO(pdf_bytes)).pages
         self.assertEqual(len(pages), 1)
         self.assertIn("ORIGINAL", pages[0].extract_text())

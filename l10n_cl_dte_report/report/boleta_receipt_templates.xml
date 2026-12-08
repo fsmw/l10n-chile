@@ -56,7 +56,6 @@
                     .o_dte_receipt tr { page-break-inside: avoid; }
                     .o_dte_receipt .o_dte_amount { text-align: right; white-space: nowrap; }
                     .o_dte_receipt .o_dte_stamp { page-break-inside: avoid; text-align: center; }
-                    .o_dte_receipt .o_dte_stamp img { width: 72mm; height: auto; }
                 </style>
                                 <t t-set="values" t-value="sample_data[sample.id]" />
                                 <h2
@@ -134,10 +133,13 @@
                                     </tbody>
                                 </table>
                                 <div class="o_dte_stamp">
-                                    <img
-                                        t-att-src="'data:image/png;base64,%s' % values['barcode']"
-                                        alt="PDF417 TED"
-                                    />
+                                    <t t-call="l10n_cl_dte_report.ted_barcode_image">
+                                        <t
+                                            t-set="barcode"
+                                            t-value="values['barcode']"
+                                        />
+                                        <t t-set="ted_width" t-value="'72mm'" />
+                                    </t>
                                     <p>Timbre electrónico SII<br /><t
                                         t-if="values['resolution_year']"
                                     >Res. N° <t

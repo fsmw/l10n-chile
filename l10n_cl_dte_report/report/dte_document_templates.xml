@@ -50,7 +50,6 @@
                     .text-end { text-align: right; }
                     .text-center { text-align: center; }
                     .small { font-size: 8pt; }
-                    .barcode { width: 80mm; height: auto; }
                 </style>
                                 <t t-set="values" t-value="sample_data[sample.id]" />
                                 <h2
@@ -190,11 +189,12 @@
                                     /></t>
                                 </p>
                                 <div class="text-center mt-3">
-                                    <img
-                                        t-att-src="'data:image/png;base64,%s' % values['barcode']"
-                                        class="barcode"
-                                        alt="PDF417 TED"
-                                    />
+                                    <t t-call="l10n_cl_dte_report.ted_barcode_image">
+                                        <t
+                                            t-set="barcode"
+                                            t-value="values['barcode']"
+                                        />
+                                    </t>
                                     <p
                                         class="small"
                                     >Timbre Electrónico del Documento (TED)</p>
@@ -208,5 +208,17 @@
                 </main>
             </body>
         </html>
+    </template>
+    <!--
+        The TED image already holds the SII A.2.5 quiet zone. With patched
+        wkhtmltopdf 0.12.6.1 and the module paperformats, the default width
+        keeps the module at or above 6.7 mils.
+    -->
+    <template id="ted_barcode_image">
+        <img
+            t-att-src="'data:image/png;base64,%s' % barcode"
+            t-att-style="'width: %s; height: auto;' % (ted_width or '76mm')"
+            alt="Timbre Electrónico SII"
+        />
     </template>
 </odoo>
