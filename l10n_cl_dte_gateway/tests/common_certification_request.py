@@ -84,15 +84,29 @@ def dte_status_response(
     return soap_response("getEstUp", payload)
 
 
+def document_status_response(state="FAU", error="3"):
+    """Return a QueryEstDte answer shaped like the recorded maullin replies."""
+    payload = (
+        "<SII:RESPUESTA xmlns:SII='http://www.sii.cl/XMLSchema'><SII:RESP_HDR>"
+        f"<ESTADO>{state}</ESTADO><GLOSA_ESTADO>Synthetic</GLOSA_ESTADO>"
+        f"<ERR_CODE>{error}</ERR_CODE><GLOSA_ERR>Synthetic answer</GLOSA_ERR>"
+        "<NUM_ATENCION/></SII:RESP_HDR></SII:RESPUESTA>"
+    )
+    return soap_response("getEstDte", payload)
+
+
 class FakeSiiSession:
     """Answer SII HTTP calls by path; never opens a network connection."""
 
-    def __init__(self, upload=None, statuses=(), seed_state="00"):
+    def __init__(self, upload=None, statuses=(), seed_state="00", document_statuses=()):
         self.upload = upload if upload is not None else upload_response()
         self.statuses = list(statuses)
+        # QueryEstDte answers: bytes, or an int HTTP status without a body.
+        self.document_statuses = list(document_statuses)
         self.seed_state = seed_state
         self.urls = []
         self.uploads = []
+        self.document_queries = []
         self.trust_env = True
         self.headers = {}
         self.cookies = MagicMock()
@@ -112,12 +126,19 @@ class FakeSiiSession:
             if isinstance(self.upload, Exception):
                 raise self.upload
             return self.upload
+        if path.endswith("QueryEstDte.jws"):
+            self.document_queries.append(kwargs["data"])
+            return self.document_statuses.pop(0)
         return self.statuses.pop(0)
 
     def post(self, url, **kwargs):
         self.urls.append(url)
         content = self._content(url, kwargs)
         reply = MagicMock()
+        if isinstance(content, int):
+            reply.__enter__.return_value.status_code = content
+            reply.__enter__.return_value.iter_content.return_value = []
+            return reply
         reply.__enter__.return_value.status_code = 200
         reply.__enter__.return_value.iter_content.return_value = [content]
         return reply

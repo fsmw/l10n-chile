@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from datetime import timedelta
 
+import psycopg2
 from lxml import etree
 
 from odoo import _, api, fields, models, modules
@@ -19,6 +20,15 @@ from odoo.addons.l10n_cl_dte_signing.services.signature_service import (
 )
 
 from ..services.certification_auth import SiiTransportError
+from ..services.document_status import (
+    DOCUMENT_NOT_RECEIVED,
+    DOCUMENT_RECEIVED,
+    NOT_RECEIVED_MIN_AGE,
+    RECONCILE_INCONCLUSIVE,
+    RECONCILE_NOT_RECEIVED,
+    RECONCILE_RECEIVED,
+    RECONCILE_TOO_RECENT,
+)
 from ..services.document_validation import validate_document_payload
 from ..services.production_document_outcome import ProductionDocumentOutcome
 from ..services.production_gateway import (
@@ -347,7 +357,7 @@ class ElectronicSubmissionProduction(models.Model):
             or not self._has_envelope_environment()
             or self.state != "sending"
             or self.track_id
-            or document.fiscal_state != "unknown"
+            or not self._awaits_first_receipt()
             or document.preparation_state != "queued"
             or len(attempt) != 1
             or attempt.submission_id != self
@@ -530,3 +540,170 @@ class ElectronicSubmissionProduction(models.Model):
                 % {"environment": submission._environment_label()}
             )
         return raw
+
+    # An upload whose SII answer was lost has no TrackID to query. The signed
+    # DTE itself is looked up through QueryEstDte instead; only SII's explicit
+    # "not received" answer, old enough to exclude a still-processing envelope,
+    # frees the DTE for a resend.
+
+    def _job_reconcile_sii_submission(self):
+        """Look a lost upload up by DTE identity; never send anything here."""
+        self.ensure_one()
+        if (
+            self.state != "outcome_unknown"
+            or self.track_id
+            or not self._uses_envelope_upload()
+            or not self._has_envelope_environment()
+            or not self._unknown_sends_to_prove()
+        ):
+            return super()._job_reconcile_sii_submission()
+        self._check_production_operation_access()
+        submission = self.sudo().with_context(bin_size=False)
+        return submission._reconcile_unreceived_upload()
+
+    def _unknown_sends_to_prove(self):
+        """Dispatched sends a lookup must cover, or False if one has a result.
+
+        A send that completed or is still running has its own answer; only
+        sends whose outcome is unknown can be proven absent.
+        """
+        sends = self._dispatched_send_attempts()
+        if not sends or any(attempt.state != "unknown" for attempt in sends):
+            return False
+        return sends
+
+    @staticmethod
+    def _old_enough_to_trust_absence(sends):
+        """SII may not list a DTE until it has processed its envelope."""
+        cutoff = fields.Datetime.now() - NOT_RECEIVED_MIN_AGE
+        return all(
+            max(filter(None, (attempt.started_at, attempt.completed_at))) <= cutoff
+            for attempt in sends
+        )
+
+    def _reconcile_unreceived_upload(self):
+        sends = self._unknown_sends_to_prove()
+        signed = self.document_id._get_signed_artifact()
+        signed.ensure_one()
+        signed.action_verify_integrity()
+        dte_bytes = base64.b64decode(signed.content, validate=True)
+        attempt = self.env["l10n_cl.submission.attempt"].create(
+            {
+                "submission_id": self.id,
+                "operation": "reconcile",
+                "request_digest": hashlib.sha256(dte_bytes).hexdigest(),
+            }
+        )
+        try:
+            result = self._gateway().query_document(
+                self.company_id, self.environment, dte_bytes
+            )
+            response = self._create_response_artifact(
+                "status_response", result["raw_response"]
+            )
+        except Exception as error:  # a failed lookup must leave the DTE blocked
+            if isinstance(error, psycopg2.Error):
+                raise
+            message = _(
+                "The SII lookup of this DTE failed: %(error)s Automatic resend "
+                "stays blocked."
+            ) % {"error": error}
+            attempt._complete(
+                "failed",
+                error_code=(getattr(error, "code", None) or type(error).__name__)[:128],
+                error_summary=message[:4000],
+            )
+            self._write_internal({"sii_message": message[:4000]})
+            return True
+        return self._apply_document_status(attempt, sends, result, response)
+
+    def _apply_document_status(self, attempt, sends, result, response):
+        """Record the lookup; only a trusted absence moves the DTE to error."""
+        with self.env.cr.savepoint():
+            prefix = getattr(self.document_id, "_lock_national_fiscal_chain", None)
+            if prefix is not None:
+                prefix()
+            self._lock_production_chain()
+            attempt._lock_for_completion()
+            state, code, message = self._document_status_verdict(result, sends)
+            attempt._complete(
+                state,
+                response_digest=response.sha256,
+                error_code=code,
+                error_summary=message,
+            )
+            if code != RECONCILE_NOT_RECEIVED:
+                self._write_internal({"sii_message": message})
+                return True
+            self.document_id.action_record_transition(
+                "outcome_unknown",
+                "sii_document_not_received",
+                message=message,
+                correlation_key=self.idempotency_key,
+                artifact_id=response.id,
+            )
+            self._write_internal({"state": "error", "sii_message": message})
+        return True
+
+    def _document_status_verdict(self, result, sends):
+        """Return attempt state, code and message for one lookup answer."""
+        details = {
+            "state": result.get("transport_code") or "?",
+            "error": result.get("error_code") or "?",
+        }
+        if result.get("state") == DOCUMENT_RECEIVED:
+            return (
+                "completed",
+                RECONCILE_RECEIVED,
+                _(
+                    "SII reports that it holds this DTE (QueryEstDte %(state)s). "
+                    "Automatic resend stays blocked; review it in the SII portal."
+                )
+                % details,
+            )
+        if result.get("state") != DOCUMENT_NOT_RECEIVED:
+            return (
+                "unknown",
+                RECONCILE_INCONCLUSIVE,
+                _(
+                    "SII did not confirm whether it received this DTE (QueryEstDte "
+                    "%(state)s, error %(error)s). Automatic resend stays blocked."
+                )
+                % details,
+            )
+        # The rows may have changed while SII answered; trust only the locked state.
+        self.invalidate_recordset()
+        sends.invalidate_recordset()
+        if (
+            self.state != "outcome_unknown"
+            or self.track_id
+            or self._unknown_sends_to_prove() != sends
+        ):
+            return (
+                "unknown",
+                RECONCILE_INCONCLUSIVE,
+                _(
+                    "The submission changed during the SII lookup. Reconcile it "
+                    "again; automatic resend stays blocked."
+                ),
+            )
+        if not self._old_enough_to_trust_absence(sends):
+            return (
+                "unknown",
+                RECONCILE_TOO_RECENT,
+                _(
+                    "SII does not list this DTE yet, but SII may still be processing "
+                    "its upload. Reconcile again %(hours)s hours after the upload; "
+                    "automatic resend stays blocked."
+                )
+                % {"hours": int(NOT_RECEIVED_MIN_AGE.total_seconds() // 3600)},
+            )
+        return (
+            "completed",
+            RECONCILE_NOT_RECEIVED,
+            _(
+                "SII reports that it never received this DTE (QueryEstDte FAU, "
+                "error 3). Queue the submission again to resend the same signed "
+                "envelope."
+            ),
+        )
