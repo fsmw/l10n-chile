@@ -29,8 +29,13 @@ ENDPOINTS = {
     "production": "https://ws1.sii.cl/WSREGISTRORECLAMODTE/registroreclamodteservice",
 }
 ACTIONS = frozenset({"ACD", "RCD", "ERM", "RFP", "RFT"})
-# codResp 0 registers the action; SII also answers 1 when it accepted it.
-SUCCESS_CODES = frozenset({0, 1})
+# SII manual 1.2 (2017-08-07): only codResp 0 registers the action; 1 means a
+# wrong issuer RUT. Version 1.1 listed 1 as a second success code by mistake.
+SUCCESS_CODES = frozenset({0})
+# 7: an event already exists on the DTE, which is not proof that it is ours.
+PREVIOUS_EVENT_CODE = 7
+# -1: internal SII error; the receiver must retry the transaction later.
+RETRY_LATER_CODE = -1
 MAX_RESPONSE_BYTES = 1_000_000
 
 

@@ -11,6 +11,8 @@ from odoo.addons.l10n_cl_dte_gateway.services.certification_auth import (
 )
 from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
     ACTIONS,
+    PREVIOUS_EVENT_CODE,
+    RETRY_LATER_CODE,
     SiiClaimRegistryClient,
 )
 from odoo.exceptions import UserError, ValidationError
@@ -22,6 +24,8 @@ RESPONSE_ACTIONS = [
     ("RFP", "RFP - Claim partial lack of goods"),
     ("RFT", "RFT - Claim total lack of goods"),
 ]
+# An error never reached a registration, so the same response can be sent again.
+SENDABLE_STATES = frozenset({"pending", "error"})
 
 
 class IncomingDteResponse(models.Model):
@@ -152,8 +156,8 @@ class IncomingDteResponse(models.Model):
         """Queue the registration of the action in the SII claim registry."""
         self._check_manager()
         for response in self:
-            if response.state != "pending":
-                raise UserError(_("Only a pending response can be sent."))
+            if response.state not in SENDABLE_STATES:
+                raise UserError(_("Only a pending or failed response can be sent."))
             response.with_delay(identity_key=f"dte-claim-{response.id}")._job_send()
         return True
 
@@ -176,7 +180,7 @@ class IncomingDteResponse(models.Model):
             [self.id],
         )
         self.invalidate_recordset(["state"])
-        if self.state != "pending":
+        if self.state not in SENDABLE_STATES:
             return True
         document = self.incoming_document_id
         if self.environment == "demo":
@@ -206,9 +210,20 @@ class IncomingDteResponse(models.Model):
             diagnostics=result["description"],
             raw_response=result["raw_response"],
         )
+        return self._finish_registration(result)
+
+    def _finish_registration(self, result):
+        """Map the codResp of a registration to the response state."""
+        code = result["code"]
+        if code == RETRY_LATER_CODE:
+            return self._finish("error", str(code), result["description"])
+        if code == PREVIOUS_EVENT_CODE:
+            self._finish("outcome_unknown", str(code), result["description"])
+            self._job_poll()
+            return True
         return self._finish(
             "accepted" if result["success"] else "rejected",
-            str(result["code"]),
+            str(code),
             result["description"],
         )
 

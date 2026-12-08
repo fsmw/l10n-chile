@@ -137,6 +137,55 @@ class TestIncomingDte(TransactionCase):
         self.assertEqual(response.state, "accepted")
         self.assertEqual(len(response.attempt_ids), 2)
 
+    @staticmethod
+    def _answer(code, description="Respuesta SII", events=()):
+        return {
+            "code": code,
+            "description": description,
+            "events": [
+                {"code": event, "description": "", "responsible": "", "date": ""}
+                for event in events
+            ],
+            "success": code == 0,
+            "raw_response": b"<answer/>",
+        }
+
+    def test_previously_registered_event_is_confirmed_from_events(self):
+        """codResp 7 only says some event exists; the history must show ours."""
+        for listed, state in ((("ACD",), "accepted"), (("ERM",), "outcome_unknown")):
+            with self.subTest(listed=listed), self.cr.savepoint() as savepoint:
+                _document, response = self._response("ACD", "production")
+                answer = self._answer(7, "Evento registrado previamente")
+                events = self._answer(15, "Eventos", listed)
+                with (
+                    self._registry("register_action", return_value=answer),
+                    self._registry("list_events", return_value=events) as listing,
+                ):
+                    response.action_enqueue()
+                listing.assert_called_once()
+                self.assertEqual(response.state, state)
+                self.assertEqual(
+                    sorted(response.attempt_ids.mapped("operation")),
+                    ["events", "register"],
+                )
+                savepoint.rollback()
+
+    def test_internal_error_is_sent_again(self):
+        """codResp -1 asks the receiver to retry later, so it is not a claim refusal."""
+        document, response = self._response("RCD", "production")
+        with self._registry(
+            "register_action", return_value=self._answer(-1, "Error Interno")
+        ):
+            response.action_enqueue()
+        self.assertEqual(response.state, "error")
+        self.assertNotIn("response_rejected", document.event_ids.mapped("event_code"))
+        with self._registry("register_action", return_value=self._answer(0)):
+            response.action_enqueue()
+        self.assertEqual(response.state, "accepted")
+        self.assertEqual(len(response.attempt_ids), 2)
+        with self.assertRaises(UserError):
+            response.action_enqueue()
+
     @classmethod
     def _xml(cls):
         receiver = cls.company.partner_id.vat.encode()

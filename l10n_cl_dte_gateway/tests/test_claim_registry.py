@@ -32,6 +32,18 @@ Documento</descEvento><rutResponsable>76086428</rutResponsable>
 </listaEventosDoc></return></ns2:listarEventosHistDocResponse></S:Body>
 </S:Envelope>"""
 
+
+def _register_answer(code, description):
+    return (
+        b'<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/"><S:Body>'
+        b"<ns2:ingresarAceptacionReclamoDocResponse"
+        b' xmlns:ns2="http://ws.registroreclamodte.diii.sdi.sii.cl"><return>'
+        b"<codResp>%s</codResp><descResp>%s</descResp></return>"
+        b"</ns2:ingresarAceptacionReclamoDocResponse></S:Body></S:Envelope>"
+        % (str(code).encode(), description.encode())
+    )
+
+
 FAULT = b"""<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/"><S:Body>
 <S:Fault><faultcode>S:Server</faultcode><faultstring>Token invalido</faultstring>
 </S:Fault></S:Body></S:Envelope>"""
@@ -78,6 +90,22 @@ class TestClaimRegistry(TransactionCase):
                 "accionDoc": "ACD",
             },
         )
+
+    def test_only_code_zero_registers_the_action(self):
+        """SII 1.2 lists 0 as the only success; 1 means a wrong issuer RUT."""
+        for code, description in (
+            (1, "Rut Emisor Erroneo"),
+            (7, "Evento registrado previamente"),
+            (-1, "Error Interno"),
+        ):
+            with self.subTest(code=code):
+                result = parse_claim_response(
+                    _register_answer(code, description), "ingresarAceptacionReclamoDoc"
+                )
+                self.assertEqual(result["code"], code)
+                self.assertFalse(result["success"])
+        result = parse_claim_response(REGISTER_OK, "ingresarAceptacionReclamoDoc")
+        self.assertTrue(result["success"])
 
     def test_events_are_listed(self):
         client, _session = self._client(EVENTS)

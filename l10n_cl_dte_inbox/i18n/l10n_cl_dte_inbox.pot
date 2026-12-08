@@ -747,7 +747,7 @@ msgstr ""
 #. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_response.py:0
-msgid "Only a pending response can be sent."
+msgid "Only a pending or failed response can be sent."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
