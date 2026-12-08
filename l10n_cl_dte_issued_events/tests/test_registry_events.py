@@ -153,6 +153,69 @@ class TestRegistryEvents(ReceiverEventsCase):
             with self.assertRaisesRegex(UserError, "Synthetic outage"):
                 document.with_user(self.dte_manager).action_check_receiver_response()
 
+    def _cron(self, at, **registry):
+        documents = self.env["l10n_cl.electronic.document"]
+        with freeze_time(at), self.mock_registry(**registry) as call:
+            documents._cron_check_receiver_responses()
+        return [args.args[3] for args in call.call_args_list]
+
+    def test_failed_final_check_is_retried_and_finds_a_late_claim(self):
+        """The window closes only on a registry answer, not on an outage."""
+        document, move = self.issued_document(folio=510)
+        lost = SiiTransportError("Synthetic outage", dispatched=True)
+        self._cron(START + timedelta(days=7, hours=23), return_value=self.no_events())
+        self.assertEqual(document.receiver_next_check_at, START + timedelta(days=8))
+        self.assertEqual(self._cron(START + timedelta(days=8), side_effect=lost), [510])
+        self.assertFalse(document.receiver_tracking_done)
+        self.assertGreater(document.receiver_next_check_at, START + timedelta(days=8))
+        claim = self.registry_answer(("RCD", "2026-01-23 09:00:00"))
+        later = START + timedelta(days=9, hours=12)
+        self.assertEqual(self._cron(later, return_value=claim), [510])
+        with freeze_time(later):
+            document.invalidate_recordset(["receiver_state"])
+            self.assertEqual(document.receiver_state, "claimed_content")
+        self.assertTrue(document.receiver_tracking_done)
+        self.assertEqual(len(move.activity_ids), 1)
+
+    def test_inconclusive_final_answer_is_retried(self):
+        """Only codResp 15 and 16 describe the events of the document."""
+        for folio, code, description in (
+            (511, -1, "Error Interno"),
+            (512, 18, "Documento no ha sido recibido"),
+        ):
+            with self.subTest(code=code), self.cr.savepoint() as savepoint:
+                document, _move = self.issued_document(folio=folio)
+                answer = self.registry_answer(code=code, description=description)
+                self._cron(START + timedelta(days=8), return_value=answer)
+                self.assertFalse(document.receiver_tracking_done)
+                self.assertIn(str(code), document.receiver_check_message)
+                with self.assertRaisesRegex(UserError, description):
+                    self._check(document, answer, at=START + timedelta(days=8, hours=3))
+                self._cron(START + timedelta(days=10), return_value=self.no_events())
+                self.assertTrue(document.receiver_tracking_done)
+                savepoint.rollback()
+
+    def test_final_check_retries_stop_after_the_limit(self):
+        document, _move = self.issued_document(folio=513)
+        lost = SiiTransportError("Synthetic outage", dispatched=True)
+        self._cron(START + timedelta(days=8), side_effect=lost)
+        self.assertFalse(document.receiver_tracking_done)
+        self._cron(START + timedelta(days=38, hours=1), side_effect=lost)
+        self.assertTrue(document.receiver_tracking_done)
+        self.assertFalse(document.receiver_next_check_at)
+        self.assertEqual(self._cron(START + timedelta(days=40), side_effect=lost), [])
+
+    def test_purchase_invoice_is_not_in_the_registry(self):
+        """The SII registry serves 33, 34 and 43 only; 46 answers codResp 3."""
+        invoice, _move = self.issued_document(folio=514, code="46", with_move=False)
+        self.assertFalse(invoice.receiver_tracked)
+        with freeze_time(START + timedelta(days=9)):
+            invoice.invalidate_recordset(["receiver_state"])
+            self.assertEqual(invoice.receiver_state, "none")
+        self.assertEqual(
+            self._cron(START + timedelta(hours=1), return_value=self.no_events()), []
+        )
+
     def test_untracked_documents_are_not_queried(self):
         note, _move = self.issued_document(folio=509, code="61", with_move=False)
         self.assertFalse(note.receiver_tracked)

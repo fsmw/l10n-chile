@@ -14,12 +14,18 @@ from datetime import datetime, timedelta
 
 import pytz
 
-# Issued DTE types the acceptance and claim registry answers for.
-REGISTRY_DOCUMENT_CODES = ("33", "34", "43", "46")
+# Issued DTE types the acceptance and claim registry answers for (SII manual
+# 1.2); any other type, such as a purchase invoice 46, gets codResp 3.
+REGISTRY_DOCUMENT_CODES = ("33", "34", "43")
 REGISTRY_ENVIRONMENTS = ("certification", "production")
 LEGAL_WINDOW = timedelta(days=8)
 # One last registry check after the window closes captures last-day events.
 FINAL_CHECK_GRACE = timedelta(days=1)
+# listarEventosHistDoc describes the document only with codResp 15 (events)
+# or 16 (no events); others, such as -1 or 18 (not received), say nothing.
+CONCLUSIVE_LISTING_CODES = frozenset({15, 16})
+# A final check that keeps failing is retried this long after the window.
+FINAL_CHECK_RETRY_LIMIT = timedelta(days=30)
 BACKOFF_BASE = timedelta(hours=1)
 BACKOFF_MAX = timedelta(hours=24)
 CHILE_TZ = pytz.timezone("America/Santiago")
@@ -110,13 +116,21 @@ def registry_tracking_finished(codes):
     return bool(codes & {"RCD", "RFT"}) or {"ACD", "ERM"} <= codes
 
 
-def next_check(now, check_count, deadline):
-    """Return ``(next check, finished)`` with exponential backoff in the window."""
-    if not deadline or now >= deadline:
+def next_check(now, check_count, deadline, conclusive=True):
+    """Return ``(next check, finished)`` with exponential backoff.
+
+    The window closes only on a conclusive registry answer at or after the
+    deadline; failed final checks are retried until the retry limit.
+    """
+    if not deadline:
         return False, True
     exponent = min(max(check_count - 1, 0), 10)
     delay = min(BACKOFF_BASE * (2**exponent), BACKOFF_MAX)
-    return min(now + delay, deadline), False
+    if now < deadline:
+        return min(now + delay, deadline), False
+    if conclusive or now >= deadline + FINAL_CHECK_RETRY_LIMIT:
+        return False, True
+    return now + delay, False
 
 
 def chile_datetime_to_utc(value):

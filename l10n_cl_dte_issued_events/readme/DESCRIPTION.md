@@ -1,12 +1,14 @@
 Tracks how receivers answer the DTEs the company issues, without ever
 sending a response or writing accounting entries.
 
-- **SII registry events (Law 20.956).** For invoices (33, 34, 43 and 46)
+- **SII registry events (Law 20.956).** For invoices (33, 34 and 43)
   accepted by SII in Certification or Production, the module lists the
   events of the SII acceptance and claim registry (`listarEventosHistDoc`):
   ACD, ERM, RCD, RFP, RFT, PAG, CED, NCA, ENC and any other code SII
   returns. Each event is stored once per document, source, code and event
-  date.
+  date. Following stops once the registry answers (codResp 15 or 16) at or
+  after the end of the claim window; a failed last check is retried for up
+  to 30 days.
 - **Emailed responses.** When the DTE intake mailbox of `l10n_cl_dte_inbox`
   receives a `RespuestaDTE` (RecepcionEnvio or ResultadoDTE) or an
   `EnvioRecibos` (Law 19.983 receipt of goods) that refers to one of the
