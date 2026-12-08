@@ -525,12 +525,6 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The validated CAF does not contain a CAF element."
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
 msgid "This boleta belongs to a certification set."
 msgstr ""

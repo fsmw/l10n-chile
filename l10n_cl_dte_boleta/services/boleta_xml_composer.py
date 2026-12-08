@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
-import re
 
 from lxml import etree
 
@@ -17,10 +16,16 @@ from odoo.addons.l10n_cl_dte_core.tools.xml_safety import (
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import (
     SII_NAMESPACE,
+    _extract_caf_bytes,
     _extract_dd_bytes,
 )
 
 BOLETA_DOCUMENT_CODES = frozenset({"39", "41"})
+# XML predefined entities the SII requires in TED text (Instructivo Tecnico
+# A.2.4). The quotes use the numeric form, as the invoice TED does.
+TED_TEXT_ENTITIES = str.maketrans(
+    {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&#34;", "'": "&#39;"}
+)
 
 
 class BoletaXmlComposer:
@@ -136,25 +141,34 @@ class BoletaXmlComposer:
             raise ValidationError(_("The snapshot and CAF companies do not match."))
         caf_authorization._check_caf_integrity()
         caf_content = caf_authorization._decode_content(caf_authorization.caf_file)
-        caf_element = _extract_caf(caf_content)
+        # The SII requires the CAF exactly as it issued it; parsing and
+        # serializing it again would rewrite its character references.
+        caf_bytes = _extract_caf_bytes(caf_content)
+        _check_caf_xml(caf_bytes)
         issuer = snapshot["issuer"]
         receiver = snapshot["receiver"]
         first_line = snapshot["lines"][0]
-        dd = etree.Element("DD")
-        for name, value in (
-            ("RE", issuer["vat"]),
-            ("TD", document_code),
-            ("F", folio),
-            ("FE", snapshot["issue_date"]),
-            ("RR", receiver["vat"]),
-            ("RSR", receiver["name"]),
-            ("MNT", snapshot["totals"]["total"]),
-            ("IT1", first_line.get("description") or first_line["name"]),
-        ):
-            _add_plain_text(dd, name, value)
-        dd.append(caf_element)
-        _add_plain_text(dd, "TSTED", snapshot["ted_timestamp"])
-        dd_bytes = etree.tostring(dd, encoding="ISO-8859-1", xml_declaration=False)
+        dd_bytes = b"".join(
+            (
+                b"<DD>",
+                *(
+                    _ted_text(name, value)
+                    for name, value in (
+                        ("RE", issuer["vat"]),
+                        ("TD", document_code),
+                        ("F", folio),
+                        ("FE", snapshot["issue_date"]),
+                        ("RR", receiver["vat"]),
+                        ("RSR", receiver["name"]),
+                        ("MNT", snapshot["totals"]["total"]),
+                        ("IT1", first_line.get("description") or first_line["name"]),
+                    )
+                ),
+                caf_bytes,
+                _ted_text("TSTED", snapshot["ted_timestamp"]),
+                b"</DD>",
+            )
+        )
         frmt = SignatureService().sign_ted(
             caf_authorization.company_id, caf_authorization, dd_bytes
         )
@@ -222,20 +236,23 @@ def _add_optional_text(parent, name, value):
     return None
 
 
-def _add_plain_text(parent, name, value):
+def _ted_text(name, value):
+    """Serialize one TED text field with the entities the SII expects."""
     if value is None:
         raise ValidationError(_("The boleta TED field %s is required.") % name)
-    element = etree.SubElement(parent, name)
-    element.text = str(value)
-    return element
-
-
-def _extract_caf(caf_bytes):
-    match = re.search(rb"<CAF(?:\s[^>]*)?>.*?</CAF>", caf_bytes, flags=re.DOTALL)
-    if not match:
-        raise ValidationError(_("The validated CAF does not contain a CAF element."))
     try:
-        return safe_fromstring(match.group(0))
+        text = str(value).translate(TED_TEXT_ENTITIES).encode("ISO-8859-1")
+    except UnicodeEncodeError as error:
+        raise ValidationError(
+            _("Boleta text must be representable in ISO-8859-1.")
+        ) from error
+    tag = name.encode("ascii")
+    return b"<" + tag + b">" + text + b"</" + tag + b">"
+
+
+def _check_caf_xml(caf_bytes):
+    try:
+        safe_fromstring(caf_bytes)
     except etree.XMLSyntaxError as error:
         raise ValidationError(_("The CAF XML is malformed.")) from error
 
