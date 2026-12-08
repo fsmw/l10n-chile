@@ -501,6 +501,11 @@ msgid "Execution"
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__expiry_margin_days
+msgid "Expiry Margin (Days)"
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__failed
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__failed
 msgid "Failed"
@@ -515,6 +520,13 @@ msgstr ""
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__folio_start
 msgid "First folio the SII assistant reserved right before allocation."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__expiry_margin_days
+msgid ""
+"Folios of a CAF that expires within this many days do not count as "
+"available, so the next CAF is requested before the current one expires."
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request
@@ -1253,6 +1265,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
 msgid "The company RUT is missing or invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid "The expiry margin cannot be negative."
 msgstr ""
 
 #. module: l10n_cl_dte_caf_request

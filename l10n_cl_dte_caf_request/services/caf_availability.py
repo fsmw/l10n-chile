@@ -9,9 +9,14 @@ only source of truth; this module keeps no folio ledger of its own.
 from odoo import fields
 
 
-def usable_authorizations(env, company, document_code, environment):
-    """Return validated, unexpired CAFs that can still reserve folios."""
+def usable_authorizations(env, company, document_code, environment, usable_until=None):
+    """Return validated CAFs that can still reserve folios.
+
+    ``usable_until`` leaves out the CAFs that expire before that date; it
+    defaults to today.
+    """
     today = fields.Date.context_today(env["l10n_cl.caf.authorization"])
+    usable_until = max(usable_until or today, today)
     return (
         env["l10n_cl.caf.authorization"]
         .sudo()
@@ -24,15 +29,17 @@ def usable_authorizations(env, company, document_code, environment):
                 ("date_from", "<=", today),
                 "|",
                 ("date_to", "=", False),
-                ("date_to", ">=", today),
+                ("date_to", ">=", usable_until),
             ]
         )
     )
 
 
-def available_folios(env, company, document_code, environment):
+def available_folios(env, company, document_code, environment, usable_until=None):
     """Return the folios that the usable CAFs can still reserve."""
-    authorizations = usable_authorizations(env, company, document_code, environment)
+    authorizations = usable_authorizations(
+        env, company, document_code, environment, usable_until
+    )
     if not authorizations:
         return 0
     used = dict(

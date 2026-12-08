@@ -186,8 +186,9 @@ class CafRequestTestCase(CafTestCase):
             request.action_approve()
         return request
 
-    def import_caf(self, folio_start, folio_end, document_code="33"):
+    def import_caf(self, folio_start, folio_end, document_code="33", date_from=None):
         """Register and validate a CAF obtained outside this addon."""
+        date_from = date_from or fields.Date.today()
         authorization = (
             self.env["l10n_cl.caf.authorization"]
             .with_user(self.dte_manager)
@@ -200,9 +201,11 @@ class CafRequestTestCase(CafTestCase):
                     "issuer_vat": COMPANY_RUT,
                     "folio_start": folio_start,
                     "folio_end": folio_end,
-                    "date_from": fields.Date.today(),
+                    "date_from": date_from,
                     "caf_file": base64.b64encode(
-                        self.caf_bytes(folio_start, folio_end, document_code)
+                        self.caf_bytes(
+                            folio_start, folio_end, document_code, date_from=date_from
+                        )
                     ),
                 }
             )
