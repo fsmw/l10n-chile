@@ -156,3 +156,18 @@ class TestPosBoletaBrowser(TestPointOfSaleHttpCommon, SigningTestCase):
             self.start_pos_tour("l10n_cl_dte_pos_receipt_stamp", login="pos_user")
         order = self.main_pos_config.current_session_id.order_ids
         self.assertEqual(order.dte_related_document_ids.folio, 940)
+
+    def test_browser_sale_without_caf_prints_a_pending_boleta(self):
+        self.company.dte_pos_accounting_mode = "session_summary"
+        self.create_signing_profile()
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        with patch.object(
+            BoletaSnapshotService,
+            "_annual_135_uf_limit_for",
+            return_value=Decimal(999999999),
+        ):
+            self.start_pos_tour("l10n_cl_dte_pos_pending_boleta", login="pos_user")
+        order = self.main_pos_config.current_session_id.order_ids
+        self.assertEqual(order.state, "paid")
+        self.assertIn("CAF", order.dte_issuance_error)
+        self.assertFalse(order.dte_related_document_ids)

@@ -15,6 +15,8 @@ patch(PosOrder.prototype, {
                 resolution_year: this.dte_receipt_resolution_year,
                 environment: this.dte_receipt_environment,
             };
+        } else if (this.dte_issuance_error) {
+            result.l10n_cl_dte_pending = true;
         }
         return result;
     },
