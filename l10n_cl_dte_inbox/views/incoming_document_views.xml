@@ -143,7 +143,7 @@
                         name="action_enqueue"
                         type="object"
                         string="Send Response"
-                        invisible="state != 'pending'"
+                        invisible="state not in ('pending', 'error')"
                         groups="l10n_cl_dte_core.group_dte_manager"
                     />
                     <button

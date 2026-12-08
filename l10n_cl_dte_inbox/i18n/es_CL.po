@@ -773,8 +773,8 @@ msgstr "Solo un gestor de DTE puede validar DTE recibidos."
 #. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_response.py:0
-msgid "Only a pending response can be sent."
-msgstr "Solo una respuesta pendiente puede enviarse."
+msgid "Only a pending or failed response can be sent."
+msgstr "Solo una respuesta pendiente o fallida puede enviarse."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
