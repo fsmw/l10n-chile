@@ -14,6 +14,7 @@ from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
 )
 
 from ..services.receiver_states import (
+    CONCLUSIVE_LISTING_CODES,
     FINAL_CHECK_GRACE,
     LEGAL_WINDOW,
     RECEIVER_STATES,
@@ -138,7 +139,10 @@ class ElectronicDocument(models.Model):
                 ("fiscal_state", "=", "accepted"),
                 ("document_code", "in", REGISTRY_DOCUMENT_CODES),
                 ("receiver_tracking_done", "=", False),
+                # Documents already followed keep their retries after the grace.
+                "|",
                 ("receiver_deadline", ">=", now - FINAL_CHECK_GRACE),
+                ("receiver_check_count", ">", 0),
                 "|",
                 ("receiver_next_check_at", "=", False),
                 ("receiver_next_check_at", "<=", now),
@@ -175,7 +179,13 @@ class ElectronicDocument(models.Model):
                 "sii", [self._registry_event_values(item) for item in result["events"]]
             )
             message = result["description"] or str(result["code"])
-        self._schedule_receiver_check(now, message)
+            if result["code"] not in CONCLUSIVE_LISTING_CODES:
+                error = message = self.env._(
+                    "SII registry answer %(code)s: %(description)s",
+                    code=result["code"],
+                    description=result["description"] or "?",
+                )
+        self._schedule_receiver_check(now, message, conclusive=not error)
         return error
 
     def _receiver_registry_client(self):
@@ -191,9 +201,11 @@ class ElectronicDocument(models.Model):
             "actor_vat": item.get("responsible") or False,
         }
 
-    def _schedule_receiver_check(self, now, message):
+    def _schedule_receiver_check(self, now, message, conclusive=True):
         count = self.receiver_check_count + 1
-        upcoming, finished = next_check(now, count, self.receiver_deadline)
+        upcoming, finished = next_check(
+            now, count, self.receiver_deadline, conclusive=conclusive
+        )
         codes = (
             self.sudo()
             .receiver_event_ids.filtered(lambda event: event.source == "sii")

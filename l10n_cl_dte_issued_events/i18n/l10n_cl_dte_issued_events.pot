@@ -468,6 +468,12 @@ msgid "SII Registry"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/electronic_document.py:0
+msgid "SII registry answer %(code)s: %(description)s"
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__sha256
 msgid "Sha256"
 msgstr ""

@@ -78,10 +78,12 @@ class ReceiverEventsCase(DteInvoiceTestCase):
         return document, move
 
     @staticmethod
-    def registry_answer(*events):
+    def registry_answer(
+        *events, code=15, description="Listado de eventos del documento"
+    ):
         return {
-            "code": 15,
-            "description": "Listado de eventos del documento",
+            "code": code,
+            "description": description,
             "events": [
                 {
                     "code": code,
@@ -94,6 +96,13 @@ class ReceiverEventsCase(DteInvoiceTestCase):
             "success": False,
             "raw_response": b"<synthetic/>",
         }
+
+    @classmethod
+    def no_events(cls):
+        return cls.registry_answer(
+            code=16,
+            description="Documento no presenta eventos de reclamos o acuse de recibo",
+        )
 
     @staticmethod
     def mock_registry(**kwargs):
