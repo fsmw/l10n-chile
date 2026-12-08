@@ -1,6 +1,8 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import logging
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
@@ -10,7 +12,10 @@ from odoo.addons.l10n_cl_dte_issuance.services.dte_issuance_service import (
 
 from ..services.pos_boleta_issuance_adapter import PosBoletaIssuanceAdapter
 
+_logger = logging.getLogger(__name__)
+
 _NATIVE_INVOICE = object()
+_RECEIPT_STATES = ("signed", "queued")
 
 
 class PosOrder(models.Model):
@@ -57,6 +62,26 @@ class PosOrder(models.Model):
         string="DTE Status",
         compute="_compute_dte_issuance_state",
         readonly=True,
+    )
+
+    # The POS receipt prints these values; the POS loads every order field.
+    dte_receipt_document_code = fields.Char(
+        string="Receipt DTE Type", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_folio = fields.Integer(
+        string="Receipt DTE Folio", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_barcode = fields.Char(
+        string="Receipt SII Stamp", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_resolution_number = fields.Char(
+        string="Receipt SII Resolution Number", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_resolution_year = fields.Char(
+        string="Receipt SII Resolution Year", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_environment = fields.Char(
+        string="Receipt SII Environment", compute="_compute_dte_receipt_stamp"
     )
 
     @api.depends("dte_document_ids", "account_move.dte_document_ids")
@@ -108,6 +133,58 @@ class PosOrder(models.Model):
                 order.dte_issuance_state = state_map.get(
                     documents.fiscal_state, "queued"
                 )
+
+    @api.depends(
+        "dte_related_document_ids.preparation_state",
+        "dte_related_document_ids.artifact_ids",
+    )
+    def _compute_dte_receipt_stamp(self):
+        """Give the POS receipt the folio and SII stamp of the issued boleta."""
+        for order in self:
+            order.update(order._get_dte_receipt_stamp_values())
+
+    def _get_dte_receipt_stamp_values(self):
+        """Return the receipt values; never raise, the sale is already saved."""
+        self.ensure_one()
+        values = {
+            "dte_receipt_document_code": False,
+            "dte_receipt_folio": 0,
+            "dte_receipt_barcode": False,
+            "dte_receipt_resolution_number": False,
+            "dte_receipt_resolution_year": False,
+            "dte_receipt_environment": False,
+        }
+        documents = (
+            self.sudo()
+            ._get_pos_dte_documents()
+            .filtered(
+                lambda document: document.document_code in {"39", "41"}
+                and document.preparation_state in _RECEIPT_STATES
+            )
+        )
+        if len(documents) != 1:
+            return values
+        resolution = documents._dte_print_resolution()
+        values.update(
+            {
+                "dte_receipt_document_code": documents.document_code,
+                "dte_receipt_folio": documents.folio,
+                "dte_receipt_resolution_number": resolution["resolution_number"],
+                "dte_receipt_resolution_year": str(resolution["resolution_year"])
+                or False,
+                "dte_receipt_environment": documents.sii_environment,
+            }
+        )
+        try:
+            values["dte_receipt_barcode"] = documents._dte_print_ted_barcode()
+        except (UserError, TypeError, ValueError):
+            _logger.warning(
+                "POS order %s: could not render the SII stamp of DTE %s.",
+                self.id,
+                documents.id,
+                exc_info=True,
+            )
+        return values
 
     def _process_saved_order(self, draft):
         """Issue only after the native paid-order processing succeeds."""

@@ -57,6 +57,18 @@ msgstr ""
 "a un único código del SII."
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Ambiente: Certificación"
+msgstr "Ambiente: Certificación"
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Ambiente: Demostración (sin validez tributaria)"
+msgstr "Ambiente: Demostración (sin validez tributaria)"
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_order__dte_document_code__39
 msgid "Boleta electrónica"
 msgstr "Boleta electrónica"
@@ -281,6 +293,12 @@ msgid "Other"
 msgstr "Otro"
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "PDF417 TED"
+msgstr "PDF417 TED"
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_session__dte_pos_accounting_mode
 #: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_res_company__dte_pos_accounting_mode
 msgid "POS DTE Accounting Mode"
@@ -335,6 +353,36 @@ msgstr "En cola"
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_session__dte_readiness__ready
 msgid "Ready"
 msgstr "Listo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_folio
+msgid "Receipt DTE Folio"
+msgstr "Folio DTE del recibo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_document_code
+msgid "Receipt DTE Type"
+msgstr "Tipo de DTE del recibo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_environment
+msgid "Receipt SII Environment"
+msgstr "Ambiente SII del recibo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_resolution_number
+msgid "Receipt SII Resolution Number"
+msgstr "Número de resolución SII del recibo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_resolution_year
+msgid "Receipt SII Resolution Year"
+msgstr "Año de resolución SII del recibo"
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_barcode
+msgid "Receipt SII Stamp"
+msgstr "Timbre SII del recibo"
 
 #. module: l10n_cl_dte_pos
 #. odoo-python
@@ -502,6 +550,12 @@ msgstr ""
 "                        y afecta a las sesiones abiertas después del cambio."
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Timbre electrónico SII"
+msgstr "Timbre electrónico SII"
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model,name:l10n_cl_dte_pos.model_l10n_cl_dte_source_registry
 msgid "Typed DTE source registry"
 msgstr "Registro tipado de orígenes de DTE"
@@ -528,6 +582,12 @@ msgstr "Use un único origen de factura nativa del POS."
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "VAT"
 msgstr "IVA"
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Verifique en www.sii.cl"
+msgstr "Verifique en www.sii.cl"
 
 #. module: l10n_cl_dte_pos
 #. odoo-python

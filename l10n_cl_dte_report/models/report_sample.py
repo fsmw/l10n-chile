@@ -169,14 +169,7 @@ class DteReportSample(models.Model):
         else:
             composer = DteXmlComposer()
         composer.validate_document(content)
-        root = safe_fromstring(content)
-        namespace = {"sii": "http://www.sii.cl/SiiDte"}
-        header = root.find("sii:Documento/sii:Encabezado/sii:IdDoc", namespace)
-        if header is None or (
-            header.findtext("sii:TipoDTE", namespaces=namespace) != self.document_code
-            or header.findtext("sii:Folio", namespaces=namespace) != str(self.folio)
-        ):
-            raise ValidationError(_("The signed XML identity does not match the DTE."))
+        _check_signed_identity(content, self.document_code, self.folio)
         return content
 
     def action_print_thermal(self):
@@ -244,6 +237,18 @@ class DteReportSample(models.Model):
             ),
             "target": "self",
         }
+
+
+def _check_signed_identity(signed_xml, document_code, folio):
+    """Refuse signed XML whose IdDoc names another DTE type or folio."""
+    root = safe_fromstring(signed_xml)
+    namespace = {"sii": "http://www.sii.cl/SiiDte"}
+    header = root.find("sii:Documento/sii:Encabezado/sii:IdDoc", namespace)
+    if header is None or (
+        header.findtext("sii:TipoDTE", namespaces=namespace) != document_code
+        or header.findtext("sii:Folio", namespaces=namespace) != str(folio)
+    ):
+        raise ValidationError(_("The signed XML identity does not match the DTE."))
 
 
 def _extract_ted_bytes(signed_xml):
