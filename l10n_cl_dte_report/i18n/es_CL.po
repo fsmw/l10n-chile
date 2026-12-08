@@ -203,8 +203,13 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Ambiente:"
-msgstr "Ambiente:"
+msgid "Ambiente: Certificación"
+msgstr "Ambiente: Certificación"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Ambiente: Demostración (sin validez tributaria)"
+msgstr "Ambiente: Demostración (sin validez tributaria)"
 
 #. module: l10n_cl_dte_report
 #: model:ir.actions.report,name:l10n_cl_dte_report.action_boleta_receipt
