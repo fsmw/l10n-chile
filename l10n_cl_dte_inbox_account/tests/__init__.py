@@ -7,3 +7,4 @@ from . import test_bills
 from . import test_linking
 from . import test_security_evidence
 from . import test_functional
+from . import test_claimed_source
