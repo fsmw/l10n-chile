@@ -13,7 +13,11 @@ import psycopg2
 
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from .rcv_candidates import RcvCandidateFinder, is_generic_export
+from .rcv_candidates import (
+    RcvCandidateFinder,
+    is_claimed_purchase,
+    is_generic_export,
+)
 from .rcv_fiscal_evidence import RcvFiscalEvidence, rcv_amounts
 from .rcv_tax_rules import RcvTaxRules, move_period
 
@@ -130,6 +134,9 @@ class RcvMatcher:
         ):
             values["manual_link_state"] = False
         move, outcome = self._select_move(document, candidates)
+        if is_claimed_purchase(document) and (not outcome or not candidates):
+            values.update(self._claimed_outcome(move))
+            return values, move, evidence
         if outcome:
             values.update(outcome)
             return values, move, evidence
@@ -167,6 +174,21 @@ class RcvMatcher:
                 "review", "conflicting_existing_link", message
             )
         return candidates, None
+
+    def _claimed_outcome(self, move):
+        """A claimed purchase must have no journal entry, or a reversed one."""
+        env = self.env
+        if not move or move.payment_state == "reversed":
+            outcome = self._outcome("matched", "claimed_not_booked")
+        else:
+            message = env._(
+                "The SII lists this purchase as claimed, outside the purchase "
+                "register, but it has a journal entry: cancel it, or reverse it "
+                "if its period is closed."
+            )
+            outcome = self._outcome("review", "claimed_document_booked", message)
+        outcome["move_id"] = move.id or False
+        return outcome
 
     def _missing_outcome(self, document):
         env = self.env

@@ -23,6 +23,8 @@ RECONCILIATION_STATES = [
 ]
 REASON_CODES = [
     ("fiscal_match", "Fiscal match"),
+    ("claimed_not_booked", "Claimed and not booked"),
+    ("claimed_document_booked", "Claimed but booked"),
     ("tax_allocation_difference", "VAT allocation differs"),
     ("tax_allocation_unclassified", "VAT allocation not classified"),
     ("rcv_source_inconsistency_resolved", "Source document confirms the VAT"),

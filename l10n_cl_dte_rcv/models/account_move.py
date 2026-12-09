@@ -24,6 +24,7 @@ class AccountMove(models.Model):
         [
             ("not_checked", "Not Checked"),
             ("matched", "Reported in the RCV"),
+            ("claimed", "Claimed in the RCV"),
             ("not_in_sii", "Not Reported in the RCV"),
             ("indeterminate", "RCV Incomplete"),
         ],
