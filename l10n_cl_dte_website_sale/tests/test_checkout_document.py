@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import Command, http
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -303,6 +303,73 @@ class TestCheckoutDocument(AccountTestInvoicingCommon):
         values = order._prepare_invoice()
         self.assertNotIn("l10n_latam_document_type_id", values)
         self.assertEqual(values["partner_id"], partner.id)
+
+    # --- Invoicing several orders at once ------------------------------------
+
+    def _buyer(self, name, **values):
+        return self.env["res.partner"].create(
+            {**self._address_values(self.chile), "name": name, **values}
+        )
+
+    def _invoice_together(self, orders):
+        """Invoice through the wizard with its default consolidated billing."""
+        orders.action_confirm()
+        wizard = (
+            self.env["sale.advance.payment.inv"]
+            .with_context(active_model="sale.order", active_ids=orders.ids)
+            .create({"advance_payment_method": "delivered"})
+        )
+        self.assertTrue(wizard.consolidated_billing)
+        wizard.create_invoices()
+        return orders.invoice_ids
+
+    def test_anonymous_boletas_are_never_merged(self):
+        first = self._cart(partner=self._buyer("Comprador Uno"))
+        second = self._cart(partner=self._buyer("Comprador Dos"))
+        invoices = self._invoice_together(first | second)
+        self.assertEqual(len(invoices), 2)
+        for order, other in ((first, second), (second, first)):
+            invoice = order.invoice_ids
+            self.assertEqual(len(invoice), 1)
+            self.assertEqual(invoice.partner_id, self.env.ref("l10n_cl.par_cfa"))
+            self.assertEqual(invoice.l10n_latam_document_type_id.code, "39")
+            self.assertEqual(invoice.invoice_line_ids.sale_line_ids.order_id, order)
+            self.assertIn(order.partner_id, invoice.message_partner_ids)
+            self.assertNotIn(other.partner_id, invoice.message_partner_ids)
+
+    def test_facturas_to_one_receiver_are_still_consolidated(self):
+        orders = self._cart() | self._cart()
+        for order in orders:
+            self._request(order, **self._factura_form())
+        invoices = self._invoice_together(orders)
+        self.assertEqual(len(invoices), 1)
+        self.assertEqual(invoices.l10n_latam_document_type_id.code, "33")
+
+    def test_anonymous_boleta_is_invoiced_when_other_orders_have_nothing(self):
+        delivered = self._create_product(
+            name="Synthetic delivered service",
+            type="service",
+            lst_price=1000.0,
+            invoice_policy="delivery",
+        )
+        identified = self._cart(
+            product=delivered, partner=self._buyer("Comprador RUT", vat=CUSTOMER_RUT)
+        )
+        anonymous = self._cart(partner=self._buyer("Comprador Anonimo"))
+        invoices = self._invoice_together(identified | anonymous)
+        self.assertEqual(invoices, anonymous.invoice_ids)
+        self.assertFalse(identified.invoice_ids)
+
+    def test_batch_with_nothing_to_invoice_still_says_so(self):
+        delivered = self._create_product(
+            name="Synthetic undelivered service",
+            type="service",
+            lst_price=1000.0,
+            invoice_policy="delivery",
+        )
+        orders = self._cart(product=delivered) | self._cart(product=delivered)
+        with self.assertRaises(UserError):
+            self._invoice_together(orders)
 
 
 @tagged("post_install", "-at_install")
