@@ -212,8 +212,31 @@ class SaleOrder(models.Model):
         return values
 
     def _create_invoices(self, grouped=False, final=False, date=None):
-        """Let customers follow invoices issued to another fiscal receiver."""
-        moves = super()._create_invoices(grouped=grouped, final=final, date=date)
+        """Invoice each anonymous boleta alone and let customers follow theirs.
+
+        Consolidated billing groups orders by invoice partner, and every
+        anonymous boleta goes to the generic final consumer. Merged, one boleta
+        would hold several sales and each buyer would follow the others' order.
+        """
+        anonymous = self.filtered(
+            lambda order: order._l10n_cl_dte_invoices_final_consumer()
+        )
+        if grouped or not anonymous:
+            moves = super()._create_invoices(grouped=grouped, final=final, date=date)
+        else:
+            # Each part may have nothing to invoice; only the whole batch may not.
+            quiet = self.with_context(raise_if_nothing_to_invoice=False)
+            moves = self.env["account.move"]
+            for orders, by_order in (
+                (quiet - anonymous, False),
+                (anonymous.with_env(quiet.env), True),
+            ):
+                if orders:
+                    moves |= super(SaleOrder, orders)._create_invoices(
+                        grouped=by_order, final=final, date=date
+                    )
+            if not moves and self.env.context.get("raise_if_nothing_to_invoice", True):
+                raise UserError(self._nothing_to_invoice_error_message())
         for move in moves:
             receiver = move.partner_id.commercial_partner_id
             orders = move.line_ids.sale_line_ids.order_id.filtered("website_id")
@@ -224,6 +247,17 @@ class SaleOrder(models.Model):
             if customers:
                 move.sudo().message_subscribe(partner_ids=customers.ids)
         return moves
+
+    def _l10n_cl_dte_invoices_final_consumer(self):
+        """Whether this order is invoiced as a boleta to the generic consumer."""
+        self.ensure_one()
+        return (
+            self._l10n_cl_dte_checkout_applies()
+            and (self.l10n_cl_dte_document_kind or "boleta") == "boleta"
+            and not self._l10n_cl_dte_has_own_rut(
+                self.partner_invoice_id.commercial_partner_id
+            )
+        )
 
     def _l10n_cl_dte_invoice_receiver(self, kind):
         self.ensure_one()
