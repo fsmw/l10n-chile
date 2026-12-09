@@ -53,6 +53,17 @@ class TestIncomingAccountBills(IncomingAccountCase):
                 self.assertEqual(move.amount_total, 1190)
                 self.assertEqual(move.state, "draft")
 
+    def test_supplier_notes_post_with_the_dte_note_addon(self):
+        """Supplier notes reference the supplier's DTE, not one of the company."""
+        if "dte_note_target_document_id" not in self.env["account.move"]._fields:
+            self.skipTest("Requires l10n_cl_dte_note")
+        for code in ("61", "56"):
+            with self.subTest(code=code):
+                source = self.source(content=self.signed_note(code))
+                move = self.bill(self.wizard(source))
+                move.action_post()
+                self.assertEqual(move.state, "posted")
+
     def test_invoice_with_other_currency_is_booked_in_pesos(self):
         def add_other_currency(root):
             totals = root.find(
