@@ -54,6 +54,18 @@ class DispatchIssuanceAdapter:
             raise UserError(_("Freeze the dispatch snapshot before issuing its DTE."))
         if not source.partner_id.vat:
             raise UserError(_("The receiver needs a tax identifier (RUT)."))
+        # A guide frozen before the references were validated may hold one
+        # SII would reject; block it here, before a folio is reserved.
+        errors = source.env["l10n_cl.dte.dispatch.validator"]._validate_references(
+            source.reference_ids
+        )
+        if errors:
+            raise UserError(
+                _(
+                    "The dispatch references cannot be sent to SII:\n%s",
+                    "\n".join(errors),
+                )
+            )
         company = source.company_id
         if not company.partner_id.vat or not company.dte_sii_activity_code:
             raise UserError(

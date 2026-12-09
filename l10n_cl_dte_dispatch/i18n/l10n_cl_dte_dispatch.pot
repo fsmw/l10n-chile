@@ -16,6 +16,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_dispatch
 #. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "A dispatch guide supports at most 40 references."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
 #: code:addons/l10n_cl_dte_dispatch/models/dispatch.py:0
 msgid "A frozen dispatch cannot be changed."
 msgstr ""
@@ -53,6 +59,11 @@ msgid "Chilean Electronic Tax Document"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch_reference__referenced_folio
+msgid "Cited document number (FolioRef)."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
 #: model:ir.model.fields,field_description:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch__company_id
 msgid "Company"
 msgstr ""
@@ -87,6 +98,11 @@ msgstr ""
 #. module: l10n_cl_dte_dispatch
 #: model:ir.model,name:l10n_cl_dte_dispatch.model_l10n_cl_dte_dispatch_validator
 msgid "DTE 52 local validator"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch_reference__reference_date
+msgid "Date of the cited document (FchRef)."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
@@ -346,8 +362,43 @@ msgid "Reason"
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch_reference__reason
+msgid "Reason of the reference (RazonRef)."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
 #: model:ir.model.fields,field_description:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch__reference_ids
 msgid "Reference"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "Reference %s: enter a date between 2002-08-01 and 2050-12-31."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "Reference %s: the document type needs 1 to 3 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "Reference %s: the folio needs 1 to 18 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "Reference %s: the reason cannot exceed 90 characters."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "Reference %s: the reference code must be 1, 2 or 3."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
@@ -394,6 +445,20 @@ msgstr ""
 #. module: l10n_cl_dte_dispatch
 #: model:ir.model.fields.selection,name:l10n_cl_dte_dispatch.selection__l10n_cl_dte_dispatch__state__reviewed
 msgid "Reviewed"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch_reference__referenced_document_type
+msgid ""
+"SII document type of the cited document (TpoDocRef), for example 801 for a "
+"purchase order."
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#: model:ir.model.fields,help:l10n_cl_dte_dispatch.field_l10n_cl_dte_dispatch_reference__reference_code
+msgid ""
+"SII reference code (CodRef): 1 cancels, 2 corrects text and 3 corrects "
+"amounts of the cited document. Leave empty otherwise."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
@@ -484,6 +549,20 @@ msgstr ""
 msgid ""
 "The dispatch cannot be reviewed:\n"
 "%s"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_issuance_adapter.py:0
+msgid ""
+"The dispatch references cannot be sent to SII:\n"
+"%s"
+msgstr ""
+
+#. module: l10n_cl_dte_dispatch
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch/services/dispatch_validator.py:0
+msgid "The dispatch type must be 1, 2 or 3."
 msgstr ""
 
 #. module: l10n_cl_dte_dispatch
