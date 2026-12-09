@@ -245,11 +245,13 @@ class TestReceivedPurchase(ReceivedPurchaseCase):
             wizard.with_user(self.manager).action_confirm()
         self.customer_invoice(wizard)
 
-    def test_inbox_response_and_vendor_bills_unchanged(self):
+    def test_no_registry_response_and_vendor_bills_unchanged(self):
+        """The SII acceptance and claim registry serves 33, 34 and 43, not 46."""
         source = self.purchase_source()
         self.customer_invoice(self.purchase_wizard(source))
-        action = source.with_user(self.dte_manager).action_create_response()
-        self.assertEqual(action["res_model"], "l10n_cl.incoming.dte.response.wizard")
+        self.assertFalse(source.registry_response_allowed)
+        with self.assertRaises(UserError):
+            source.with_user(self.dte_manager).action_create_response()
         bill = self.bill(self.wizard(self.source()))
         self.assertEqual(bill.move_type, "in_invoice")
         self.assertEqual(bill.amount_total, 1190)

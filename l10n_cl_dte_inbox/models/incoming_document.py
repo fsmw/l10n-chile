@@ -7,6 +7,9 @@ import json
 import re
 
 from odoo import _, api, fields, models
+from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
+    DOCUMENT_CODES as REGISTRY_DOCUMENT_CODES,
+)
 from odoo.exceptions import AccessError, UserError, ValidationError
 from psycopg2.errors import SerializationFailure, UniqueViolation
 
@@ -89,6 +92,11 @@ class IncomingDte(models.Model):
     event_ids = fields.One2many("l10n_cl.incoming.dte.event", "incoming_document_id")
     response_ids = fields.One2many(
         "l10n_cl.incoming.dte.response", "incoming_document_id"
+    )
+    registry_response_allowed = fields.Boolean(
+        compute="_compute_registry_response_allowed",
+        help="Whether the SII acceptance and claim registry serves this "
+        "document type (33, 34 and 43).",
     )
     schema_state = fields.Selection(CHECK_STATES, default="not_checked", readonly=True)
     schema_name = fields.Char(readonly=True)
@@ -310,10 +318,28 @@ class IncomingDte(models.Model):
             record._create_event("reviewed", "received", "reviewed")
         return True
 
+    @api.depends("document_code")
+    def _compute_registry_response_allowed(self):
+        for record in self:
+            record.registry_response_allowed = (
+                record.document_code in REGISTRY_DOCUMENT_CODES
+            )
+
+    def _check_registry_response_allowed(self):
+        for record in self:
+            if not record.registry_response_allowed:
+                raise UserError(
+                    _(
+                        "The SII acceptance and claim registry only serves "
+                        "document types 33, 34 and 43."
+                    )
+                )
+
     def action_create_response(self):
         self.ensure_one()
         if self.state != "reviewed":
             raise UserError(_("Review the incoming DTE before preparing a response."))
+        self._check_registry_response_allowed()
         return {
             "type": "ir.actions.act_window",
             "name": _("Prepare Incoming DTE Response"),

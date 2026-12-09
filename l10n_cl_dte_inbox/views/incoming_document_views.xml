@@ -42,7 +42,7 @@
                         name="action_create_response"
                         type="object"
                         string="Prepare Response"
-                        invisible="state != 'reviewed'"
+                        invisible="state != 'reviewed' or not registry_response_allowed"
                         groups="l10n_cl_dte_core.group_dte_manager"
                     />
                     <field

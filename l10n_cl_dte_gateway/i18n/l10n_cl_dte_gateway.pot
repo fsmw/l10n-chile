@@ -1944,6 +1944,12 @@ msgstr ""
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
+msgid "The SII claim registry only serves document types 33, 34 and 43."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/claim_registry.py:0
 msgid "The SII claim registry returned a SOAP fault: %(fault)s"
 msgstr ""
 

@@ -95,6 +95,7 @@ class IncomingDteResponse(models.Model):
             )
         if response_code.strip() not in ACTIONS:
             raise UserError(_("Choose ACD, RCD, ERM, RFP or RFT."))
+        document._check_registry_response_allowed()
         material = json.dumps(
             {
                 "incoming_xml_sha256": document.xml_sha256,

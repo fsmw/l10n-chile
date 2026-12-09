@@ -35,4 +35,7 @@ revocation status, signer authorization or SII acceptance. The signer certificat
 fingerprint is retained when present, with trust explicitly unverified. **Mark
 Reviewed** records a human review; it is not acceptance. No purchase invoice is
 created automatically, no response is transmitted and no certification stage is
-completed by importing or reviewing. Response transport remains disabled.
+completed by importing or reviewing. After review, **Prepare Response** records an
+ACD, RCD, ERM, RFP or RFT action and **Send Response** registers it in the SII
+acceptance and claim registry. That registry serves only invoices 33, 34 and 43,
+so other document types cannot be answered there.
