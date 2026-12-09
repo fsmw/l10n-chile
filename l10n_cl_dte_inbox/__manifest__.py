@@ -4,7 +4,7 @@
 {
     "name": "Chile - DTE Inbox",
     "summary": "Register and review incoming Chilean tax documents",
-    "version": "18.0.1.2.1",
+    "version": "18.0.1.2.2",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",
@@ -26,6 +26,7 @@
         "views/incoming_import_views.xml",
         "views/fetchmail_server_views.xml",
         "views/menus.xml",
+        "data/ir_cron.xml",
     ],
     "installable": True,
     "application": False,

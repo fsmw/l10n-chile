@@ -6,7 +6,11 @@
 ``ingresarAceptacionReclamoDoc`` registers ACD, RCD, ERM, RFP or RFT for a
 supplier DTE (Law 20.956); ``listarEventosHistDoc`` lists the events on a DTE.
 Both are SOAP 1.1 RPC operations authenticated with the SII token cookie.
+``consultarFechaRecepcionSii`` returns when the SII received a DTE, which
+starts the eight days to accept or claim it (Law 19.983).
 """
+
+from datetime import datetime
 
 import requests
 from lxml import etree
@@ -166,7 +170,7 @@ class SiiClaimRegistryClient:
                 _lt("The SII claim registry answer exceeds the allowed size."),
                 dispatched=True,
             )
-        return parse_claim_response(content, operation)
+        return PARSERS.get(operation, parse_claim_response)(content, operation)
 
     @staticmethod
     def _envelope(operation, parameters):
@@ -178,3 +182,43 @@ class SiiClaimRegistryClient:
         for name, value in parameters.items():
             etree.SubElement(method, name).text = value
         return etree.tostring(root, encoding="UTF-8", xml_declaration=True)
+
+    def reception_date(self, company, issuer_vat, document_code, folio):
+        """Return when the SII received a DTE, in Chile local time, or None."""
+        return self._call(
+            company, "consultarFechaRecepcionSii", issuer_vat, document_code, folio
+        )
+
+
+# consultarFechaRecepcionSii answers "dd-mm-yyyy hh:mm:ss" or nothing at all.
+RECEPTION_FORMATS = ("%d-%m-%Y %H:%M:%S", "%d-%m-%Y %H:%M")
+
+
+def parse_reception_date(content, operation):
+    """Read the naive Chile local reception time; None when SII has none."""
+    root = parse_xml(content)
+    faults = root.xpath("//*[local-name()='Fault']")
+    if faults:
+        raise ValidationError(
+            _lt(
+                "The SII claim registry returned a SOAP fault: %(fault)s",
+                fault=_child_text(faults[0], "faultstring") or "?",
+            )
+        )
+    returns = root.xpath(
+        "//*[local-name()=$op]/*[local-name()='return']", op=operation + "Response"
+    )
+    if len(returns) != 1:
+        raise ValidationError(_lt("The SII claim registry answer is malformed."))
+    value = (returns[0].text or "").strip()
+    if not value:
+        return None
+    for pattern in RECEPTION_FORMATS:
+        try:
+            return datetime.strptime(value, pattern)
+        except ValueError:
+            continue
+    raise ValidationError(_lt("The SII claim registry answer is malformed."))
+
+
+PARSERS = {"consultarFechaRecepcionSii": parse_reception_date}

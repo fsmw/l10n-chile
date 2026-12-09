@@ -12,6 +12,16 @@ from psycopg2.errors import SerializationFailure, UniqueViolation
 
 from ..services.incoming_parser import parse_incoming_dte
 from ..services.incoming_validation import IncomingValidationService, normalize_vat
+from ..services.response_window import (
+    FETCH_BATCH,
+    FETCH_LOOKBACK,
+    WINDOW_DOCUMENT_CODES,
+    WINDOW_ENVIRONMENTS,
+    fetch_pending_receptions,
+    fetch_sii_reception,
+    response_deadline,
+    window_state,
+)
 from .incoming_import import CHECK_STATES, ENVIRONMENTS
 
 
@@ -104,6 +114,28 @@ class IncomingDte(models.Model):
         readonly=True, groups="l10n_cl_dte_core.group_dte_manager"
     )
     validated_at = fields.Datetime(readonly=True)
+    sii_received_at = fields.Datetime(
+        string="SII Reception",
+        readonly=True,
+        help="When the SII received this DTE. The eight calendar days to "
+        "accept or claim it at the SII registry start here (Ley 19.983).",
+    )
+    response_deadline = fields.Datetime(
+        compute="_compute_response_deadline",
+        store=True,
+        help="After this moment the SII refuses acceptances and claims and the "
+        "DTE is irrevocably accepted.",
+    )
+    response_window = fields.Selection(
+        [
+            ("unknown", "Unknown"),
+            ("open", "Open"),
+            ("closing", "Closing Soon"),
+            ("closed", "Closed"),
+        ],
+        compute="_compute_response_window",
+        help="Window to accept or claim the DTE at the SII registry.",
+    )
     import_line_ids = fields.One2many(
         "l10n_cl.incoming.dte.import.line", "incoming_document_id", readonly=True
     )
@@ -281,6 +313,56 @@ class IncomingDte(models.Model):
             item = result["documents"][0]
             item["diagnostics"] += result["diagnostics"]
             record._apply_validation(item)
+        return True
+
+    @api.depends("sii_received_at")
+    def _compute_response_deadline(self):
+        for record in self:
+            record.response_deadline = (
+                response_deadline(record.sii_received_at)
+                if record.sii_received_at
+                else False
+            )
+
+    @api.depends("response_deadline")
+    def _compute_response_window(self):
+        now = fields.Datetime.now()
+        for record in self:
+            record.response_window = window_state(record.response_deadline, now)
+
+    def action_fetch_sii_reception(self):
+        """Ask the SII registry when it received each DTE."""
+        if not self.env.user.has_group("l10n_cl_dte_core.group_dte_manager"):
+            raise AccessError(_("Only a DTE manager can query the SII registry."))
+        for record in self:
+            if record.sii_environment not in WINDOW_ENVIRONMENTS:
+                raise UserError(
+                    _("The SII reception date is only available in SII modes.")
+                )
+            received = fetch_sii_reception(record)
+            if not received:
+                raise UserError(
+                    _("The SII has no reception date for %(name)s yet.")
+                    % {"name": record.name}
+                )
+            record._write_internal({"sii_received_at": received})
+        return True
+
+    @api.model
+    def _cron_fetch_sii_reception(self, limit=FETCH_BATCH):
+        """Fill the SII reception of recent DTEs the registry serves."""
+        since = fields.Date.context_today(self) - FETCH_LOOKBACK
+        documents = self.sudo().search(
+            [
+                ("sii_received_at", "=", False),
+                ("sii_environment", "in", WINDOW_ENVIRONMENTS),
+                ("document_code", "in", WINDOW_DOCUMENT_CODES),
+                ("issue_date", ">=", since),
+            ],
+            order="issue_date, id",
+            limit=limit,
+        )
+        fetch_pending_receptions(documents)
         return True
 
     def _create_event(self, event_code, from_state, to_state, payload_digest=False):
