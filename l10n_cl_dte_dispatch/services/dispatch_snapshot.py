@@ -50,6 +50,10 @@ class DteDispatchSnapshot(models.AbstractModel):
         }
         if dispatch.destination_commune:
             snapshot["destination_commune"] = dispatch.destination_commune
+        # Added only when present, so guides without references keep their digest.
+        references = dispatch.reference_ids._dte_values()
+        if references:
+            snapshot["references"] = references
         return snapshot
 
     @api.model

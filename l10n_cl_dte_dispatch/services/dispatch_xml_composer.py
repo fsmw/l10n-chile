@@ -13,6 +13,8 @@ from odoo.addons.l10n_cl_dte_xml.services.dte_wire_format import (
 )
 from odoo.addons.l10n_cl_dte_xml.services.ted_composer import DteTedComposer
 
+from .dispatch_validator import DISPATCH_TYPES
+
 SII_NAMESPACE = "http://www.sii.cl/SiiDte"
 DOCUMENT_CODE = "52"
 VAT_RATE_PERCENT = 19
@@ -55,7 +57,7 @@ class DteDispatchXmlComposer(models.AbstractModel):
         line_snapshots = [
             self._line_snapshot(line, uom_xml_ids.get(line.uom_id.id)) for line in lines
         ]
-        return {
+        snapshot = {
             "document_code": DOCUMENT_CODE,
             "folio": int(folio),
             "company_id": dispatch.company_id.id,
@@ -69,6 +71,14 @@ class DteDispatchXmlComposer(models.AbstractModel):
             "lines": line_snapshots,
             "totals": self.compute_totals(line_snapshots),
         }
+        references = dispatch.reference_ids._dte_values()
+        if references:
+            snapshot["references"] = references
+        # A legacy frozen guide may hold a value outside the XSD enumeration;
+        # TipoDespacho is optional, so such a guide is sent without it.
+        if dispatch.dispatch_type_code in DISPATCH_TYPES:
+            snapshot["dispatch_type"] = dispatch.dispatch_type_code
+        return snapshot
 
     @api.model
     def serialize_unsigned_guide(self, snapshot, *, wire_layout=False):
@@ -95,6 +105,8 @@ class DteDispatchXmlComposer(models.AbstractModel):
         self._append_totals(header, snapshot["totals"])
         for index, line in enumerate(snapshot["lines"], start=1):
             self._append_line(document, index, line)
+        for index, reference in enumerate(snapshot.get("references", ()), start=1):
+            self._append_reference(document, index, reference)
         if snapshot.get("ted_xml"):
             etree.SubElement(document, f"{{{SII_NAMESPACE}}}{TED_PLACEHOLDER}")
         _text(document, "TmstFirma", snapshot["document_timestamp"])
@@ -192,6 +204,7 @@ class DteDispatchXmlComposer(models.AbstractModel):
         _text(id_doc, "TipoDTE", DOCUMENT_CODE)
         _text(id_doc, "Folio", snapshot["folio"])
         _text(id_doc, "FchEmis", snapshot["issue_date"])
+        _optional_text(id_doc, "TipoDespacho", snapshot.get("dispatch_type"))
         _text(id_doc, "IndTraslado", snapshot["transfer_indicator"])
 
     @api.model
@@ -262,3 +275,14 @@ class DteDispatchXmlComposer(models.AbstractModel):
             "MontoItem",
             0 if line["tax_category"] == UNVALUED else self._line_amount(line),
         )
+
+    @api.model
+    def _append_reference(self, document, index, reference):
+        """Append one ``Referencia`` after the lines, in the XSD order."""
+        node = etree.SubElement(document, f"{{{SII_NAMESPACE}}}Referencia")
+        _text(node, "NroLinRef", index)
+        _text(node, "TpoDocRef", reference["document_type"])
+        _text(node, "FolioRef", reference["folio"])
+        _text(node, "FchRef", reference["date"])
+        _optional_text(node, "CodRef", reference.get("reference_code"))
+        _optional_text(node, "RazonRef", reference.get("reason"))
