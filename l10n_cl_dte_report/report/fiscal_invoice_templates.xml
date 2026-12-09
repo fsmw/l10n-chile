@@ -134,7 +134,7 @@
                                                 </tr>
                                             </table>
                                         </div>
-                                        <div class="dte-fiscal-copy-label" t-out="copy.upper()" />
+                                        <div class="dte-fiscal-copy-label" t-out="data.get('copy_labels', {}).get(copy) or copy.upper()" />
                                     </td>
                                 </tr>
                             </table>

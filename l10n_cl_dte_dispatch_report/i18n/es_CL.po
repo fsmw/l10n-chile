@@ -78,6 +78,11 @@ msgid "Dispatch guide %(name)s has no signed DTE to print."
 msgstr "La guía de despacho %(name)s no tiene un DTE firmado para imprimir."
 
 #. module: l10n_cl_dte_dispatch_report
+#: model:ir.model,name:l10n_cl_dte_dispatch_report.model_l10n_cl_dte_dispatch
+msgid "Electronic dispatch guide (DTE 52)"
+msgstr "Guía de despacho electrónica (DTE 52)"
+
+#. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "GUÍA DE DESPACHO ELECTRÓNICA"
 msgstr "GUÍA DE DESPACHO ELECTRÓNICA"

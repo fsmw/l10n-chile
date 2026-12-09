@@ -10,7 +10,7 @@
         <field name="report_file">l10n_cl_dte_dispatch_report.dispatch_guide</field>
         <field
             name="paperformat_id"
-            ref="l10n_cl_dte_report.paperformat_dte_print_sample"
+            ref="l10n_cl_dte_report.paperformat_fiscal_invoice"
         />
         <field
             name="binding_model_id"
@@ -20,8 +20,9 @@
         <field name="groups_id" eval="[(4, ref('l10n_cl_dte_core.group_dte_user'))]" />
         <field name="print_report_name">'GD-%s' % object.name</field>
     </record>
-    <!-- Same layout as the print sample, keyed by dispatch guide. -->
+    <!-- The SII printed layout of the fiscal invoice print, with the
+         guide's own cedible legend. -->
     <template id="dispatch_guide">
-        <t t-call="l10n_cl_dte_dispatch_report.dispatch_print" />
+        <t t-call="l10n_cl_dte_report.fiscal_invoice_pdf" />
     </template>
 </odoo>

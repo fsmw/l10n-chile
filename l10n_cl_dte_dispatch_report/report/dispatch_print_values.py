@@ -47,6 +47,16 @@ def _line_values(detail):
     }
 
 
+def _reference_values(reference):
+    return {
+        "type": _text(reference, "s:TpoDocRef"),
+        "folio": _text(reference, "s:FolioRef"),
+        "date": _text(reference, "s:FchRef"),
+        "code": _text(reference, "s:CodRef"),
+        "reason": _text(reference, "s:RazonRef"),
+    }
+
+
 def extract_guide_print_values(xml_bytes):
     """Return the values a guide printout needs, read from its signed XML.
 
@@ -66,6 +76,7 @@ def extract_guide_print_values(xml_bytes):
         "folio": _text(header, "s:IdDoc/s:Folio"),
         "issue_date": _text(header, "s:IdDoc/s:FchEmis"),
         "transfer_indicator": _text(header, "s:IdDoc/s:IndTraslado"),
+        "dispatch_type": _text(header, "s:IdDoc/s:TipoDespacho"),
         "issuer": {
             "vat": _text(issuer, "s:RUTEmisor"),
             "name": _text(issuer, "s:RznSoc"),
@@ -75,6 +86,9 @@ def extract_guide_print_values(xml_bytes):
             "vat": _text(receiver, "s:RUTRecep"),
             "name": _text(receiver, "s:RznSocRecep"),
             "address": _text(receiver, "s:DirRecep"),
+            "activity": _text(receiver, "s:GiroRecep"),
+            "commune": _text(receiver, "s:CmnaRecep"),
+            "city": _text(receiver, "s:CiudadRecep"),
         },
         "transport": (
             {key: _text(transport, f"s:{tag}") for key, tag in TRANSPORT_TAGS.items()}
@@ -86,6 +100,10 @@ def extract_guide_print_values(xml_bytes):
         },
         "lines": [
             _line_values(line) for line in document.findall("s:Detalle", NAMESPACES)
+        ],
+        "references": [
+            _reference_values(reference)
+            for reference in document.findall("s:Referencia", NAMESPACES)
         ],
         "ted": _literal_ted(xml_bytes),
     }
