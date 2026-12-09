@@ -4,7 +4,8 @@
 """Client for the SII registry of acceptances and claims on received DTEs.
 
 ``ingresarAceptacionReclamoDoc`` registers ACD, RCD, ERM, RFP or RFT for a
-supplier DTE (Law 20.956); ``listarEventosHistDoc`` lists the events on a DTE.
+supplier DTE (Law 20.956); ``listarEventosHistDoc`` lists the events on a DTE;
+``consultarDocDteCedible`` tells whether an issued DTE can be assigned.
 Both are SOAP 1.1 RPC operations authenticated with the SII token cookie.
 """
 
@@ -115,6 +116,12 @@ class SiiClaimRegistryClient:
             document_code,
             folio,
             accionDoc=action,
+        )
+
+    def check_cedibility(self, company, issuer_vat, document_code, folio):
+        """Ask whether an issued DTE can be assigned (consultarDocDteCedible)."""
+        return self._call(
+            company, "consultarDocDteCedible", issuer_vat, document_code, folio
         )
 
     def list_events(self, company, issuer_vat, document_code, folio):

@@ -14,6 +14,9 @@ from odoo.tools import SQL
 from odoo.addons.l10n_cl_dte_gateway.services.certification_auth import (
     SiiTransportError,
 )
+from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
+    SiiClaimRegistryClient,
+)
 from odoo.addons.l10n_cl_dte_signing.services.certificate_identity import normalize_rut
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
 
@@ -59,6 +62,10 @@ EDITABLE_FIELDS = frozenset(
     }
 )
 REAL_ENVIRONMENTS = ("certification", "production")
+# consultarDocDteCedible answers that allow the assignment (SII manual 1.2):
+# 23 no claims, 25 eight days passed (tacit receipt), 22 no claim or receipt
+# event yet, which the sworn declaration of a non-electronic receipt covers.
+CEDIBLE_REGISTRY_CODES = frozenset({22, 23, 25})
 
 
 class DteAssignment(models.Model):
@@ -295,6 +302,7 @@ class DteAssignment(models.Model):
         if self.state != "draft":
             raise UserError(self.env._("The AEC of this assignment is already signed."))
         self.move_id._get_dte_assignable_document(ignore=self)
+        self._check_sii_cedibility()
         dte_bytes = self._signed_dte_bytes()
         service = SignatureService()
         profile, holder = service.signing_identity(
@@ -324,6 +332,24 @@ class DteAssignment(models.Model):
             }
         )
         return True
+
+    def _check_sii_cedibility(self):
+        """Refuse a DTE the SII registry reports as claimed or not assignable."""
+        result = SiiClaimRegistryClient(self.environment).check_cedibility(
+            self.company_id,
+            self.company_id.partner_id.vat,
+            self.document_code,
+            self.folio,
+        )
+        if result["code"] not in CEDIBLE_REGISTRY_CODES:
+            raise UserError(
+                self.env._(
+                    "The SII registry did not confirm that this DTE can be "
+                    "assigned (%(code)s: %(description)s).",
+                    code=result["code"],
+                    description=result["description"],
+                )
+            )
 
     def _aec_timestamp(self):
         """Signature time in Chile; tests patch this for reproducible files."""
