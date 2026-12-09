@@ -26,6 +26,17 @@
                     column_invisible="parent.dte_document_type_code != '43'"
                 />
             </xpath>
+            <!-- A commission or other charge of a DTE 43 bears the agent's own
+                 sales VAT, so its line offers sales taxes instead of purchase
+                 taxes. The rest of the domain is the base one. -->
+            <xpath
+                expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']"
+                position="attributes"
+            >
+                <attribute
+                    name="domain"
+                >[('type_tax_use', '=?', (parent.dte_document_type_code == '43' and dte_liquidation_charge and 'sale') or parent.invoice_filter_type_domain), ('company_id', 'parent_of', parent.company_id), ('country_id', '=', parent.tax_country_id)]</attribute>
+            </xpath>
             <xpath expr="//div[@name='dte_issuance_unavailable']" position="after">
                 <div
                     name="dte_liquidation_issuance_info"
