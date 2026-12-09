@@ -421,6 +421,21 @@ msgstr "El descuento global del DTE es inválido."
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"The invoice VAT %(vat)s differs from %(expected)s, the taxable net amount "
+"times the VAT rate that SII requires. This happens when taxes are rounded "
+"per line: set the tax rounding method to Round Globally, reset the invoice "
+"to draft and post it again."
+msgstr ""
+"El IVA de la factura, %(vat)s, difiere de %(expected)s, el monto neto afecto"
+" por la tasa de IVA que exige el SII. Esto ocurre cuando los impuestos se "
+"redondean por línea: configure el método de redondeo de impuestos en "
+"Redondear globalmente, restablezca la factura a borrador y vuelva a "
+"publicarla."
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "The invoice contains characters outside ISO-8859-1."
 msgstr "La factura contiene caracteres fuera de ISO-8859-1."
