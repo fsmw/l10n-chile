@@ -18,6 +18,11 @@ msgid "%(field)s has a code outside the SII table: %(value)s"
 msgstr "%(field)s tiene un código fuera de la tabla del SII: %(value)s"
 
 #. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
+msgid ". Afterwards the DTE is irrevocably accepted."
+msgstr ". Después, el DTE queda aceptado de forma irrevocable."
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_wizard__response_code__acd
 msgid "ACD - Accept the document content"
 msgstr "ACD - Aceptar el contenido del documento"
@@ -37,6 +42,15 @@ msgstr "Acción registrada en el registro del SII de DTE recibidos."
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__actor_id
 msgid "Actor"
 msgstr "Actor"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__response_deadline
+msgid ""
+"After this moment the SII refuses acceptances and claims and the DTE is "
+"irrevocably accepted."
+msgstr ""
+"Después de este momento el SII rechaza aceptaciones y reclamos, y el DTE "
+"queda aceptado de forma irrevocable."
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__attempt_ids
@@ -73,6 +87,11 @@ msgid "Channel"
 msgstr "Canal"
 
 #. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
+msgid "Check SII Reception"
+msgstr "Consultar recepción en el SII"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_intake
 msgid "Chilean DTE Intake"
 msgstr "Recepción de DTE chilenos"
@@ -82,6 +101,16 @@ msgstr "Recepción de DTE chilenos"
 #: code:addons/l10n_cl_dte_inbox/models/incoming_response.py:0
 msgid "Choose ACD, RCD, ERM, RFP or RFT."
 msgstr "Elija ACD, RCD, ERM, RFP o RFT."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__response_window__closed
+msgid "Closed"
+msgstr "Vencido"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__response_window__closing
+msgid "Closing Soon"
+msgstr "Por vencer"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__company_id
@@ -179,6 +208,11 @@ msgstr "La recepción de DTE requiere un servidor IMAP."
 #: model:ir.model.fields,help:l10n_cl_dte_inbox.field_fetchmail_server__l10n_cl_dte_user_id
 msgid "DTE manager recorded as the importer of the received DTEs."
 msgstr "Administrador de DTE registrado como importador de los DTE recibidos."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.actions.server,name:l10n_cl_dte_inbox.ir_cron_fetch_sii_reception_ir_actions_server
+msgid "DTE: Fetch SII Reception of Incoming DTEs"
+msgstr "DTE: consultar la recepción en el SII de los DTE recibidos"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__sii_environment__demo
@@ -754,6 +788,12 @@ msgstr "Solo un gestor de DTE puede preparar una respuesta a un DTE recibido."
 #. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
+msgid "Only a DTE manager can query the SII registry."
+msgstr "Solo un gestor de DTE puede consultar el registro del SII."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Only a DTE manager can review incoming DTEs."
 msgstr "Solo un gestor de DTE puede revisar DTE recibidos."
 
@@ -793,6 +833,11 @@ msgstr "Solo una respuesta incierta puede comprobarse."
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Only received DTEs can be marked as reviewed."
 msgstr "Solo los DTE recibidos pueden marcarse como revisados."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__response_window__open
+msgid "Open"
+msgstr "Vigente"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__operation
@@ -925,6 +970,11 @@ msgid "Response Code"
 msgstr "Código de respuesta"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__response_deadline
+msgid "Response Deadline"
+msgstr "Plazo de respuesta"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response__response_digest
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_attempt__response_digest
 msgid "Response Digest"
@@ -935,6 +985,11 @@ msgstr "Resumen de la respuesta"
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_response_wizard__response_text
 msgid "Response Text"
 msgstr "Texto de respuesta"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__response_window
+msgid "Response Window"
+msgstr "Estado del plazo de respuesta"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -987,6 +1042,11 @@ msgstr "Mensaje del SII"
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__sii_portal
 msgid "SII Portal"
 msgstr "Portal del SII"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__sii_received_at
+msgid "SII Reception"
+msgstr "Recepción en el SII"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__sii_webservice
@@ -1131,6 +1191,19 @@ msgstr "La estructura de firma del DTE no es compatible."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
+msgid "The SII has no reception date for %(name)s yet."
+msgstr "El SII aún no tiene fecha de recepción para %(name)s."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
+msgid "The SII reception date is only available in SII modes."
+msgstr ""
+"La fecha de recepción del SII solo está disponible en los modos del SII."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid "The TED CAF does not match the issuer, type or folio."
 msgstr "El CAF del TED no coincide con el emisor, el tipo ni el folio."
@@ -1164,6 +1237,11 @@ msgstr "El total del TED no coincide con el encabezado del DTE."
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid "The XML signature transform is unsupported."
 msgstr "La transformación de firma XML no es compatible."
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
+msgid "The eight days to accept or claim this DTE at the SII end on"
+msgstr "Los ocho días para aceptar o reclamar este DTE en el SII terminan el"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -1328,6 +1406,7 @@ msgid "Trust Not Verified"
 msgstr "Confianza no verificada"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__response_window__unknown
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response_attempt__state__unknown
 msgid "Unknown"
 msgstr "Desconocido"
@@ -1376,6 +1455,20 @@ msgstr "Validado el"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Validation Diagnostics"
 msgstr "Diagnósticos de validación"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__sii_received_at
+msgid ""
+"When the SII received this DTE. The eight calendar days to accept or claim "
+"it at the SII registry start here (Ley 19.983)."
+msgstr ""
+"Cuándo recibió el SII este DTE. Desde aquí corren los ocho días corridos "
+"para aceptarlo o reclamarlo en el registro del SII (Ley 19.983)."
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__response_window
+msgid "Window to accept or claim the DTE at the SII registry."
+msgstr "Plazo para aceptar o reclamar el DTE en el registro del SII."
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__xml_file

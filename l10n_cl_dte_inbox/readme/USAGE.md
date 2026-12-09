@@ -30,6 +30,15 @@ signatures remain visible as invalid records. **Validate XML** checks historical
 incoming evidence again without changing its XML. The receiving environment is
 snapshotted and does not follow subsequent company setting changes.
 
+For DTE 33, 34 and 43 received in Certification or Production, an hourly job asks
+the SII registry (`consultarFechaRecepcionSii`) when the SII received each DTE
+issued in the last 15 days. **SII Reception** starts the eight calendar days of
+Ley 19.983 to accept or claim the DTE; **Response Deadline** shows when they end,
+in Chile time, and **Response Window** turns *Closing Soon* in the last two days.
+After the deadline the SII refuses acceptances and claims and the DTE is
+irrevocably accepted. **Check SII Reception** asks again on demand. The local
+import time is not used: it can be later than the SII reception.
+
 Schema compliance and cryptographic integrity do not establish certificate trust,
 revocation status, signer authorization or SII acceptance. The signer certificate
 fingerprint is retained when present, with trust explicitly unverified. **Mark
