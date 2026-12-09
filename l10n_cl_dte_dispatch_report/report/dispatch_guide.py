@@ -22,13 +22,11 @@ class ReportDispatchGuide(models.AbstractModel):
             "doc_ids": dispatches.ids,
             "doc_model": dispatches._name,
             "docs": dispatches,
-            "guides": {
-                dispatch.id: self._guide_values(dispatch) for dispatch in dispatches
-            },
         }
 
     @api.model
-    def _guide_values(self, dispatch):
+    def _signed_guide(self, dispatch):
+        """Return the print values of the signed guide and its DTE record."""
         documents = dispatch.sudo().document_ids.filtered(
             lambda document: document.preparation_state in {"signed", "queued"}
             and document.fiscal_state != "rejected"
@@ -38,7 +36,8 @@ class ReportDispatchGuide(models.AbstractModel):
                 _("Dispatch guide %(name)s has no signed DTE to print.")
                 % {"name": dispatch.name}
             )
-        artifact = documents.sorted("id")[-1]._get_signed_artifact()
+        document = documents.sorted("id")[-1]
+        artifact = document._get_signed_artifact()
         artifact.action_verify_integrity()
         signed = base64.b64decode(
             artifact.with_context(bin_size=False).content, validate=True
@@ -46,5 +45,5 @@ class ReportDispatchGuide(models.AbstractModel):
         printer = self.env["report.l10n_cl_dte_dispatch_report.dispatch_print"]
         values = extract_guide_print_values(signed)
         values["barcode"] = printer._barcode(values["ted"])
-        values["environment"] = documents.sorted("id")[-1].sii_environment
-        return values
+        values["environment"] = document.sii_environment
+        return values, document
