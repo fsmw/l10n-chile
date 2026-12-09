@@ -10,6 +10,9 @@ EXPORT_DOCUMENT_CODE = "110"
 # RUT the SII uses as the recipient of export invoices to foreign customers.
 GENERIC_EXPORT_RUT = "55555555-5"
 REJECTED_DTE_STATE = "rejected"
+# SII state of the purchases the receiver claimed: they are outside the
+# purchase register and give no VAT credit.
+CLAIMED_SII_STATE = "RECLAMADO"
 
 
 def normalize_folio(value):
@@ -39,6 +42,11 @@ def is_generic_export(document):
         and document.document_type_code == EXPORT_DOCUMENT_CODE
         and normalize_vat(document.counterpart_vat) == GENERIC_EXPORT_RUT
     )
+
+
+def is_claimed_purchase(document):
+    """Tell whether the RCV lists ``document`` as a claimed purchase."""
+    return document.operation == "purchase" and document.sii_state == CLAIMED_SII_STATE
 
 
 def partner_vat(document):

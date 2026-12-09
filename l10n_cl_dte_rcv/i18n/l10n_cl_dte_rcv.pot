@@ -186,6 +186,22 @@ msgid "Chilean local date for which the daily read was scheduled."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__claimed_not_booked
+msgid "Claimed and not booked"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__claimed_document_booked
+msgid "Claimed but booked"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__claimed
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_account_invoice_filter_dte_rcv
+msgid "Claimed in the RCV"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__document_type_codes
 msgid "Comma-separated document type codes reported by the SII."
 msgstr ""
@@ -1525,6 +1541,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
 msgid "The SII is limiting queries; try again later."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The SII lists this purchase as claimed, outside the purchase register, but "
+"it has a journal entry: cancel it, or reverse it if its period is closed."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv

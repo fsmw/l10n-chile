@@ -9,6 +9,7 @@ from dateutil.relativedelta import relativedelta
 
 from .rcv_candidates import (
     EXPORT_DOCUMENT_CODE,
+    is_claimed_purchase,
     is_generic_export,
     normalize_folio,
     partner_vat,
@@ -53,11 +54,13 @@ class RcvMoveCheck:
             lambda move: move.l10n_latam_document_type_id.code
             and move.l10n_latam_document_type_id.code not in RECEIPT_DOCUMENT_CODES
         )
-        observed = self._observed(sync, moves)
+        observed, claimed = self._observed(sync, moves)
         covered = fully_covered(sync)
         by_state = defaultdict(lambda: self.env["account.move"])
         for move in moves:
-            if move in observed:
+            if move in claimed:
+                state = "claimed"
+            elif move in observed:
                 state = "matched"
             else:
                 state = "not_in_sii" if covered else "indeterminate"
@@ -86,7 +89,8 @@ class RcvMoveCheck:
         )
 
     def _observed(self, sync, moves):
-        """Return the entries that an RCV document links or identifies."""
+        """Return the entries that an RCV document links or identifies, and
+        those of them that the RCV lists as claimed purchases."""
         numbers = {move.l10n_latam_document_number or "" for move in moves}
         folios = numbers | {normalize_folio(number) for number in numbers}
         documents = self.env["l10n_cl.dte.rcv.document"].search(
@@ -98,6 +102,12 @@ class RcvMoveCheck:
                 ("folio", "in", sorted(folios)),
             ]
         )
+        claimed = documents.filtered(is_claimed_purchase)
+        return self._identified(moves, documents), self._identified(moves, claimed)
+
+    @staticmethod
+    def _identified(moves, documents):
+        """Return the entries that ``documents`` link or identify."""
         keys = {
             (doc.document_type_code, partner_vat(doc), normalize_folio(doc.folio))
             for doc in documents

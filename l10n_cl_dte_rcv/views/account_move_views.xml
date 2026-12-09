@@ -29,7 +29,7 @@
                     groups="l10n_cl_dte_core.group_dte_user"
                     invisible="move_type not in ('in_invoice', 'in_refund', 'out_invoice', 'out_refund')"
                     decoration-success="dte_rcv_state == 'matched'"
-                    decoration-danger="dte_rcv_state == 'not_in_sii'"
+                    decoration-danger="dte_rcv_state in ('not_in_sii', 'claimed')"
                     decoration-warning="dte_rcv_state == 'indeterminate'"
                     widget="badge"
                 />
@@ -52,6 +52,12 @@
                     name="dte_rcv_not_in_sii"
                     string="Not Reported in the RCV"
                     domain="[('dte_rcv_state', '=', 'not_in_sii')]"
+                    groups="l10n_cl_dte_core.group_dte_user"
+                />
+                <filter
+                    name="dte_rcv_claimed"
+                    string="Claimed in the RCV"
+                    domain="[('dte_rcv_state', '=', 'claimed')]"
                     groups="l10n_cl_dte_core.group_dte_user"
                 />
                 <filter

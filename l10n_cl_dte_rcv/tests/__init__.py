@@ -10,3 +10,4 @@ from . import test_rcv_security
 from . import test_rcv_sii_read
 from . import test_rcv_matching
 from . import test_rcv_matching_access
+from . import test_rcv_claimed
