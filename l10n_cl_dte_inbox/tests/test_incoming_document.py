@@ -172,3 +172,22 @@ class TestIncomingDte(TransactionCase):
                     response.with_user(manager).action_enqueue()
                 self.assertEqual(response.state, "accepted")
                 point.rollback()
+
+    def test_responses_only_for_registry_document_types(self):
+        """The SII registry answers ACD, RCD, ERM, RFP and RFT for 33, 34 and 43."""
+        invoice = self.env["l10n_cl.incoming.dte"]._import_xml(self._xml())
+        note = self.env["l10n_cl.incoming.dte"]._import_xml(
+            self._xml().replace(b"<TipoDTE>33</TipoDTE>", b"<TipoDTE>61</TipoDTE>")
+        )
+        (invoice | note).action_mark_reviewed()
+        self.assertEqual(note.document_code, "61")
+        self.assertTrue(invoice.registry_response_allowed)
+        self.assertFalse(note.registry_response_allowed)
+        self.assertEqual(invoice.action_create_response()["target"], "new")
+        with self.assertRaisesRegex(UserError, "33, 34"):
+            note.action_create_response()
+        with self.assertRaisesRegex(UserError, "33, 34"):
+            self.env["l10n_cl.incoming.dte.response"]._create_from_document(
+                note, "RCD", "Reviewed", "SII registroreclamodteservice"
+            )
+        self.assertFalse(note.response_ids)

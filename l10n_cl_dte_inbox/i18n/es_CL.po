@@ -902,6 +902,11 @@ msgid "Receiver Vat"
 msgstr "RUT del receptor"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__registry_response_allowed
+msgid "Registry Response Allowed"
+msgstr "Respuesta en el registro permitida"
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_response__state__rejected
 msgid "Rejected"
 msgstr "Rechazado"
@@ -1128,6 +1133,16 @@ msgstr "El receptor del DTE no coincide con la empresa actual."
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid "The DTE signature structure is unsupported."
 msgstr "La estructura de firma del DTE no es compatible."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
+msgid ""
+"The SII acceptance and claim registry only serves document types 33, 34 and "
+"43."
+msgstr ""
+"El registro de aceptación y reclamo del SII solo atiende los tipos de "
+"documento 33, 34 y 43."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -1376,6 +1391,15 @@ msgstr "Validado el"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Validation Diagnostics"
 msgstr "Diagnósticos de validación"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte__registry_response_allowed
+msgid ""
+"Whether the SII acceptance and claim registry serves this document type (33,"
+" 34 and 43)."
+msgstr ""
+"Indica si el registro de aceptación y reclamo del SII atiende este tipo de "
+"documento (33, 34 y 43)."
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_wizard__xml_file

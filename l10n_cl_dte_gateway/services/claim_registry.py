@@ -23,6 +23,8 @@ from .sii_authentication import CertificationAuthentication, ProductionSiiAuthen
 _lt = LazyTranslate(__name__, default_lang="en_US")
 SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
 SERVICE_NAMESPACE = "http://ws.registroreclamodte.diii.sdi.sii.cl"
+# Document types the registry serves (SII manual 1.2); others get codResp 3.
+DOCUMENT_CODES = frozenset({"33", "34", "43"})
 ENDPOINTS = {
     "certification": "https://ws2.sii.cl/WSREGISTRORECLAMODTECERT/"
     "registroreclamodteservice",
@@ -124,6 +126,13 @@ class SiiClaimRegistryClient:
         )
 
     def _call(self, company, operation, issuer_vat, document_code, folio, **extra):
+        if str(document_code) not in DOCUMENT_CODES:
+            raise ValidationError(
+                _lt(
+                    "The SII claim registry only serves document types "
+                    "33, 34 and 43."
+                )
+            )
         number, verifier = normalize_rut(issuer_vat).split("-")
         auth = self.authentication_factory()
         try:

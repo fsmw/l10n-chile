@@ -96,3 +96,18 @@ class TestClaimRegistry(TransactionCase):
             SiiClaimRegistryClient("demo")
         with self.assertRaises(ValidationError):
             parse_claim_response(REGISTER_OK, "listarEventosHistDoc")
+
+    def test_only_registry_document_types_are_sent(self):
+        """SII 1.2 serves 33, 34 and 43; any other type answers codResp 3."""
+        client, session = self._client(REGISTER_OK)
+        for code in ("46", "52", "56", "61", "39"):
+            with self.subTest(code=code):
+                with self.assertRaises(ValidationError):
+                    client.register_action(Mock(), "76086428-5", code, 1, "ACD")
+                with self.assertRaises(ValidationError):
+                    client.list_events(Mock(), "76086428-5", code, 1)
+        session.post.assert_not_called()
+        for code in ("33", "34", "43", 33):
+            with self.subTest(code=code):
+                client.register_action(Mock(), "76086428-5", code, 1, "ACD")
+        self.assertEqual(session.post.call_count, 4)

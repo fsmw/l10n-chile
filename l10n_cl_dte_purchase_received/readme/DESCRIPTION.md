@@ -14,5 +14,6 @@ native customer invoice draft built from the signed XML:
 
 The draft keeps the buyer's folio and document type 46, is linked to the
 immutable inbox evidence through the shared binding, and is never offered for
-DTE issuance from our side. The inbox acceptance and claim actions stay
-available.
+DTE issuance from our side. The SII acceptance and claim registry serves only
+invoices 33, 34 and 43, so the inbox offers no acceptance or claim response for a
+DTE 46.
