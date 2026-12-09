@@ -12,6 +12,9 @@ import requests
 
 from odoo import fields
 
+from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
+    SiiClaimRegistryClient,
+)
 from odoo.addons.l10n_cl_dte_gateway.tests.test_production_readiness import (
     TestDteProductionReadiness,
 )
@@ -54,6 +57,11 @@ def upload_status(state="EOK", code="0", track_id="38936"):
         f"<TRACKID>{track_id}</TRACKID><ESTADO_ENVIO>{state}</ESTADO_ENVIO>"
         "<DESC_ESTADO>Synthetic state</DESC_ESTADO></SII:RESP_BODY></SII:RESPUESTA>",
     )
+
+
+def cedibility(code=23, description="DTE Cedible, sin reclamos"):
+    """A consultarDocDteCedible answer of the SII claim registry."""
+    return {"code": code, "description": description, "events": []}
 
 
 def assignment_registry(code="0", glosa="Documento Cedido"):
@@ -122,6 +130,11 @@ class FactoringTestCase(DteInvoiceTestCase):
 
     def setUp(self):
         super().setUp()
+        self.cedibility = self.startPatcher(
+            patch.object(
+                SiiClaimRegistryClient, "check_cedibility", return_value=cedibility()
+            )
+        )
         self.company = self.company.with_user(self.dte_manager)
         TestDteProductionReadiness.configure_company_production(self)
         self.company.sudo().write({"dte_sii_environment": "production"})

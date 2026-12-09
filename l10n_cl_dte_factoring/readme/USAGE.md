@@ -5,7 +5,11 @@ Requirements:
 - the company has its RUT, street, city and email, and one active signing
   profile for the SII mode; the certificate holder must be authorized by the
   company in the SII to assign documents;
-- the factoring company has a Chilean RUT, street, city and email.
+- the factoring company has a Chilean RUT, street, city and email;
+- the SII claim registry (`consultarDocDteCedible`) reports the DTE as
+  assignable: no claim (23), eight days passed (25) or no claim or receipt
+  event yet (22). A DTE claimed by the customer (24), annulled by a credit
+  note within eight days (21), or any other answer is refused.
 
 Steps, as a DTE manager:
 
@@ -13,8 +17,9 @@ Steps, as a DTE manager:
    and review the amount, the last due date and the sworn declaration
    (pre-filled with the SII wording; required when the merchandise receipt is
    not electronic). Save.
-2. Press **Sign AEC**. The AEC is signed, validated against `AEC_v10.xsd` and
-   stored as evidence.
+2. Press **Sign AEC**. The SII registry is asked whether the DTE can be
+   assigned; then the AEC is signed, validated against `AEC_v10.xsd` and stored
+   as evidence.
 3. Press **Send to SII**. The upload runs as a queue job and stores the SII
    receipt and its TrackID.
 4. Press **Check SII Status** until the assignment is *Assigned* (`EOK`) or

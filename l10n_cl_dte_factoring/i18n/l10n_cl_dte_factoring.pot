@@ -975,6 +975,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_factoring
 #. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid ""
+"The SII registry did not confirm that this DTE can be assigned (%(code)s: "
+"%(description)s)."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
 #: code:addons/l10n_cl_dte_factoring/services/rtc_transport.py:0
 msgid "The SII response exceeds the allowed size."
 msgstr ""
