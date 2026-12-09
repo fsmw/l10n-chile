@@ -1,16 +1,36 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, models
+from odoo import _, api, models
 from odoo.exceptions import AccessError
 
 
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    @api.depends("pos_order_ids.dte_document_ids")
+    def _compute_dte_issuance_available(self):
+        result = super()._compute_dte_issuance_available()
+        for move in self.filtered("dte_issuance_available"):
+            if move._get_pos_orders_with_boleta():
+                move.dte_issuance_available = False
+        return result
+
+    def _get_pos_orders_with_boleta(self):
+        """Return the POS orders of this invoice that issued their own boleta."""
+        self.ensure_one()
+        if self.dte_document_ids or self.l10n_latam_document_type_id.code not in {
+            "39",
+            "41",
+        }:
+            return self.env["pos.order"]
+        return self.sudo().pos_order_ids.filtered("dte_document_ids")
+
     def _check_dte_source_access(self, document_code):
         self.ensure_one()
         self.check_access("read")
+        # Existing DTEs keep resuming; only a new issuance is refused.
+        self._get_pos_orders_with_boleta()._check_pos_dte_order_has_no_boleta()
         if self.browse().has_access("write") or document_code not in {"39", "41", "61"}:
             return super()._check_dte_source_access(document_code)
         # Waive only the model ACL, never a deployment's write record rules.
