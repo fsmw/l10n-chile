@@ -4,7 +4,7 @@
 import hashlib
 import json
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 
 from odoo import _, fields
@@ -22,12 +22,64 @@ class InvoiceSnapshotService:
     # SII additional taxes charged on top of VAT (ILA, meat and flour, ...).
     # Withholdings that reduce the total (code 15 and others) are not issued here.
     ADDITIONAL_TAX_CODES = frozenset({17, 18, 19, 23, 24, 25, 26, 27, 271})
+    VAT_RATE = Decimal("19")
 
     def validate_invoice_source(self, move, document_code):
         """Validate source and fiscal master data before reserving a folio."""
         move.ensure_one()
         document_code = str(document_code)
         self._validate_invoice(move, document_code)
+        if document_code == "33":
+            self._validate_vat_amount(move)
+
+    def _validate_vat_amount(self, move):
+        """Formato DTE field 112: IVA equals the net amount times the VAT rate.
+
+        SII accepts a DTE whose IVA differs and requires a credit or debit
+        note to correct it, so the difference is refused before the folio.
+        Only per-line tax rounding on a peso invoice is refused: there the
+        fix is a setting. Odoo can also differ by a peso when rounding
+        globally (tax-included or decimal prices, other currencies) because
+        it computes VAT on unrounded bases; that is left to the issuer.
+        """
+        company = move.company_id
+        if (
+            company.tax_calculation_rounding_method != "round_per_line"
+            or move.currency_id != company.currency_id
+        ):
+            return
+        lines = move.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        taxable_net = sum(
+            (
+                self._decimal(-line.balance)
+                for line in lines
+                if self._line_taxes(line.tax_ids)[0]
+            ),
+            Decimal(0),
+        )
+        if not taxable_net:
+            return
+        additional = sum(
+            (Decimal(item["amount"]) for item in self._additional_taxes(move)),
+            Decimal(0),
+        )
+        vat = self._decimal(move.amount_tax_signed) - additional
+        expected = (taxable_net * self.VAT_RATE / 100).quantize(
+            Decimal(1), rounding=ROUND_HALF_UP
+        )
+        if vat != expected:
+            raise ValidationError(
+                _(
+                    "The invoice VAT %(vat)s differs from %(expected)s, the taxable "
+                    "net amount times the VAT rate that SII requires. This happens "
+                    "when taxes are rounded per line: set the tax rounding method "
+                    "to Round Globally, reset the invoice to draft and post it "
+                    "again."
+                )
+                % {"vat": int(vat), "expected": int(expected)}
+            )
 
     def capture_invoice(self, move, caf_authorization, folio_number, document_code):
         """Return a serializable snapshot for the selected document type."""

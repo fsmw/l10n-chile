@@ -397,6 +397,16 @@ msgstr ""
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
+#: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
+msgid ""
+"The invoice VAT %(vat)s differs from %(expected)s, the taxable net amount "
+"times the VAT rate that SII requires. This happens when taxes are rounded "
+"per line: set the tax rounding method to Round Globally, reset the invoice "
+"to draft and post it again."
+msgstr ""
+
+#. module: l10n_cl_dte_xml
+#. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/xml_composer.py:0
 msgid "The invoice contains characters outside ISO-8859-1."
 msgstr ""
