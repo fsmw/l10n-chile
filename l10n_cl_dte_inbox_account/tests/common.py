@@ -358,6 +358,21 @@ class IncomingAccountCase(DteInvoiceTestCase):
         self.assertFalse(wizard.has_blockers, wizard.diagnostic_text)
         return wizard
 
+    def claim(self, source, code, state="accepted"):
+        """Register a registry action on ``source`` and leave it in ``state``."""
+        manager = source.with_user(self.dte_manager).with_context(
+            allowed_company_ids=[self.recipient.id]
+        )
+        response = manager.env["l10n_cl.incoming.dte.response"]._create_from_document(
+            manager, code, f"Synthetic {code}", "Synthetic contract"
+        )
+        # Demo registers the action locally, as the SII registry would.
+        response._job_send()
+        self.assertEqual(response.state, "accepted")
+        if state != "accepted":
+            response._write_internal({"state": state})
+        return response
+
     def assert_code(self, code, callable_, *args, **kwargs):
         with self.assertRaises(IncomingAccountError) as result:
             callable_(*args, **kwargs)

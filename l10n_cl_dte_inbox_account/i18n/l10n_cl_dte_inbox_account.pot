@@ -735,6 +735,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_inbox_account
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
+msgid ""
+"The company claimed this DTE in the SII registry, or the claim is still "
+"unresolved; it cannot be booked as a bill."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox_account
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/models/res_company.py:0
 msgid "The incoming DTE configuration role is required."
 msgstr ""

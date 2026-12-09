@@ -3,7 +3,15 @@
 
 from odoo.exceptions import AccessError
 
-from .common import GROUP, VENDOR_DOCUMENT_CODES, VENDOR_MOVE_TYPES, reject, vat
+from .common import (
+    CLAIM_CODES,
+    CLAIM_STATES,
+    GROUP,
+    VENDOR_DOCUMENT_CODES,
+    VENDOR_MOVE_TYPES,
+    reject,
+    vat,
+)
 
 
 class IncomingAccountPolicyService:
@@ -49,6 +57,20 @@ class IncomingAccountPolicyService:
             reject(self.env, "unsupported_feature")
         if incoming.sii_environment != company.dte_sii_environment:
             reject(self.env, "environment_mismatch")
+        self.check_not_claimed(incoming)
+
+    def check_not_claimed(self, incoming):
+        """Refuse a DTE whose content or delivery the company claimed.
+
+        A claim (RCD or RFT) disputes the DTE before the SII, which leaves it
+        out of the purchase register until the issuer corrects it.
+        """
+        claims = incoming.sudo().response_ids.filtered(
+            lambda response: response.response_code in CLAIM_CODES
+            and response.state in CLAIM_STATES
+        )
+        if claims:
+            reject(self.env, "source_claimed")
 
     def resolve_supplier(self, company, issuer_vat):
         normalized = vat(issuer_vat)

@@ -18,6 +18,7 @@ from ..services.common import (
 )
 from ..services.comparison_service import IncomingAccountComparisonService
 from ..services.evidence_service import IncomingAccountEvidenceService
+from ..services.policy_service import IncomingAccountPolicyService
 
 
 class AccountMove(models.Model):
@@ -220,6 +221,9 @@ class AccountMove(models.Model):
                 or move.company_id.currency_id.rounding != 1
             ):
                 reject(self.env, "identity_mismatch")
+            IncomingAccountPolicyService(self.env).check_not_claimed(
+                binding.incoming_document_id
+            )
             IncomingAccountComparisonService(self.env).compare_move(document, move)
 
     def action_open_incoming_dte(self):

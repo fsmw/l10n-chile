@@ -767,6 +767,16 @@ msgstr "La identidad fiscal de la factura vinculada no puede cambiar."
 
 #. module: l10n_cl_dte_inbox_account
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox_account/services/common.py:0
+msgid ""
+"The company claimed this DTE in the SII registry, or the claim is still "
+"unresolved; it cannot be booked as a bill."
+msgstr ""
+"La compañía reclamó este DTE en el registro del SII, o el reclamo aún no se "
+"resuelve; no se puede contabilizar como factura."
+
+#. module: l10n_cl_dte_inbox_account
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox_account/models/res_company.py:0
 msgid "The incoming DTE configuration role is required."
 msgstr "Se requiere el rol de configuración de DTE recibidos."

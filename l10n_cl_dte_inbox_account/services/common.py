@@ -25,6 +25,11 @@ VENDOR_MOVE_TYPES = {
 VENDOR_DOCUMENT_CODES = frozenset(VENDOR_MOVE_TYPES)
 VENDOR_BILL_TYPES = frozenset(VENDOR_MOVE_TYPES.values())
 
+# Registry actions by which the receiver disputes the DTE, and the response
+# states in which that claim is registered or may already be registered.
+CLAIM_CODES = frozenset({"RCD", "RFT"})
+CLAIM_STATES = frozenset({"sending", "submitted", "accepted", "outcome_unknown"})
+
 # SII additional taxes charged on top of VAT (ILA, meat and flour, ...).
 ADDITIONAL_TAX_CODES = frozenset(
     {"17", "18", "19", "23", "24", "25", "26", "27", "271"}
@@ -86,6 +91,10 @@ def diagnostic(
         ),
         "environment_mismatch": env._(
             "The incoming environment differs from the active company environment."
+        ),
+        "source_claimed": env._(
+            "The company claimed this DTE in the SII registry, or the claim is"
+            " still unresolved; it cannot be booked as a bill."
         ),
         "unsupported_feature": env._(
             "The XML contains economics outside the supported vendor bill scope."
