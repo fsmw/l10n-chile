@@ -6,7 +6,7 @@ import hashlib
 import json
 from io import BytesIO
 
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -122,12 +122,6 @@ class DteReportSamplePackage(models.Model):
             raise ValidationError(
                 _("Generate every individual DTE sample before packaging it.")
             )
-        for sample in self.sample_ids:
-            pdf_bytes = base64.b64decode(sample.pdf_content, validate=True)
-            if hashlib.sha256(pdf_bytes).hexdigest() != sample.pdf_sha256:
-                raise ValidationError(
-                    _("A stored print sample does not match its recorded SHA-256.")
-                )
         if any(sample.company_id != self.company_id for sample in self.sample_ids):
             raise ValidationError(
                 _("All print samples must belong to the package company.")
@@ -135,16 +129,23 @@ class DteReportSamplePackage(models.Model):
         ordered_samples = self.sample_ids.sorted(
             key=lambda sample: (sample.document_code, sample.folio, sample.id)
         )
-        report = self.env.ref("l10n_cl_dte_report.action_dte_print_sample")
-        pdf, _content_type = self.env["ir.actions.report"]._render_qweb_pdf(
-            report.id, res_ids=ordered_samples.ids
-        )
-        if not pdf.startswith(b"%PDF"):
-            raise ValidationError(_("The sample package did not produce a PDF."))
-        if len(PdfReader(BytesIO(pdf)).pages) != len(ordered_samples):
-            raise ValidationError(
-                _("The package must render exactly one page per DTE sample.")
-            )
+        # Join the generated samples as they are: each one is the print of its
+        # DTE type, and the manifest records its PDF digest.
+        writer = PdfWriter()
+        page_counts = {}
+        for sample in ordered_samples:
+            pdf_bytes = base64.b64decode(sample.pdf_content, validate=True)
+            if hashlib.sha256(pdf_bytes).hexdigest() != sample.pdf_sha256:
+                raise ValidationError(
+                    _("A stored print sample does not match its recorded SHA-256.")
+                )
+            reader = PdfReader(BytesIO(pdf_bytes))
+            for page in reader.pages:
+                writer.add_page(page)
+            page_counts[sample.id] = len(reader.pages)
+        output = BytesIO()
+        writer.write(output)
+        pdf = output.getvalue()
         manifest = {
             "schema": "l10n_cl_dte_report.package/1",
             "company_id": self.company_id.id,
@@ -155,6 +156,7 @@ class DteReportSamplePackage(models.Model):
                     "folio": sample.folio,
                     "signed_xml_sha256": sample.signed_artifact_id.sha256,
                     "pdf_sha256": sample.pdf_sha256,
+                    "pages": page_counts[sample.id],
                 }
                 for sample in ordered_samples
             ],
