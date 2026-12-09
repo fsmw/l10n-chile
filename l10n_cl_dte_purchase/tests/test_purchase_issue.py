@@ -110,6 +110,16 @@ class TestPurchaseIssue(DteInvoiceTestCase):
         self.create_signing_profile()
         return bill.with_user(self.dte_manager).issue_dte()
 
+    def _accept(self, document):
+        for state, role in (
+            ("submitted", "sii_response"),
+            ("accepted", "status_response"),
+        ):
+            evidence = self.create_artifact(document, role, state.encode())
+            document.action_record_transition(
+                state, "test_" + state, artifact_id=evidence.id
+            )
+
     def _signed(self, document):
         content = base64.b64decode(document.sudo()._get_signed_artifact().content)
         return content, etree.fromstring(content)
@@ -189,14 +199,7 @@ class TestPurchaseIssue(DteInvoiceTestCase):
             self.skipTest("Requires l10n_cl_dte_note")
         bill = self._retained_bill()
         target = self._issue(bill)
-        for state, role in (
-            ("submitted", "sii_response"),
-            ("accepted", "status_response"),
-        ):
-            evidence = self.create_artifact(target, role, state.encode())
-            target.action_record_transition(
-                state, "test_" + state, artifact_id=evidence.id
-            )
+        self._accept(target)
         self.validate_authorization(document_code="61", folio_start=770, folio_end=770)
         wizard = (
             self.env["account.move.reversal"]
@@ -294,6 +297,29 @@ class TestPurchaseIssue(DteInvoiceTestCase):
             )
             for node in totals.findall("s:ImptoReten", NS)
         ]
+
+    def test_46_credit_note_without_its_reference_is_refused(self):
+        """A 61 on the company's own 46 is a DTE to issue, not a supplier note."""
+        if "dte_note_target_document_id" not in self.env["account.move"]._fields:
+            self.skipTest("Requires l10n_cl_dte_note")
+        bill = self._retained_bill()
+        self._accept(self._issue(bill))
+        credit = bill._reverse_moves(
+            [
+                {
+                    "invoice_date": bill.invoice_date,
+                    "date": bill.invoice_date,
+                    "l10n_latam_document_type_id": self.document_types["61"].id,
+                    "l10n_latam_document_number": "771",
+                }
+            ]
+        )
+        self.assertEqual(credit.move_type, "in_refund")
+        self.assertFalse(credit.dte_note_target_document_id)
+        with self.assertRaisesRegex(
+            ValidationError, "must reference the accepted electronic document"
+        ):
+            credit.action_post()
 
     def test_total_retention_omits_ivanoret(self):
         _content, root = self._signed(self._issue(self._retained_bill(), folio=530))

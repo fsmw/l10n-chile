@@ -207,6 +207,17 @@ class AccountMove(models.Model):
             )
         return doc_type
 
+    def _is_dte_note_issued_by_company(self):
+        """Tell whether this 61 or 56 is a note the company issues.
+
+        A note to a customer, or one that reverses or debits an entry with a
+        DTE the company issued (such as its own 46), adjusts that DTE. A note
+        received from a supplier is booked with the supplier's folio.
+        """
+        self.ensure_one()
+        origin = self.reversed_entry_id or self.debit_origin_id
+        return self.is_sale_document() or bool(origin.dte_document_ids)
+
     @api.constrains(
         "dte_note_target_document_id",
         "dte_note_operation",
@@ -226,6 +237,7 @@ class AccountMove(models.Model):
             if (
                 move.state == "posted"
                 and code in {"61", "56"}
+                and move._is_dte_note_issued_by_company()
                 and not move.dte_note_target_document_id
             ):
                 raise ValidationError(
