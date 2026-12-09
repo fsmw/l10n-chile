@@ -15,6 +15,11 @@ from odoo.addons.l10n_cl_dte_core.tools.xml_safety import (
     safe_xml_schema,
 )
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
+from odoo.addons.l10n_cl_dte_xml.services.field_limits import (
+    fit_issuer,
+    fit_receiver,
+    fit_ted_receiver,
+)
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import (
     SII_NAMESPACE,
     _extract_dd_bytes,
@@ -49,7 +54,7 @@ class BoletaXmlComposer:
             identification, "IndMntNeto", snapshot.get("net_amount_indicator")
         )
         _add_optional_text(identification, "MedioPago", snapshot.get("payment_method"))
-        issuer_data = snapshot["issuer"]
+        issuer_data = fit_issuer(snapshot["issuer"])
         issuer = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Emisor")
         for field, value in (
             ("RUTEmisor", issuer_data["vat"]),
@@ -64,7 +69,7 @@ class BoletaXmlComposer:
         ):
             _add_optional_text(issuer, xml_name, issuer_data.get(key))
 
-        receiver_data = snapshot["receiver"]
+        receiver_data = fit_receiver(snapshot["receiver"])
         receiver = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Receptor")
         _add_text(receiver, "RUTRecep", receiver_data["vat"])
         _add_optional_text(receiver, "CdgIntRecep", receiver_data.get("internal_code"))
@@ -138,7 +143,7 @@ class BoletaXmlComposer:
         caf_content = caf_authorization._decode_content(caf_authorization.caf_file)
         caf_element = _extract_caf(caf_content)
         issuer = snapshot["issuer"]
-        receiver = snapshot["receiver"]
+        receiver = fit_ted_receiver(snapshot["receiver"])
         first_line = snapshot["lines"][0]
         dd = etree.Element("DD")
         for name, value in (
