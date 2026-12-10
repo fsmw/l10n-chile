@@ -329,9 +329,33 @@ class InvoiceSnapshotService:
     def _line_clp_amounts(self, line):
         """Return the line subtotal and unit price in pesos."""
         subtotal = self._integer_amount(-line.balance, "invoice line subtotal")
-        if line.currency_id == line.company_currency_id:
-            return subtotal, self._decimal_text(line.price_unit)
-        return subtotal, self.peso_unit_price(subtotal, line.quantity, line.discount)
+        return subtotal, self.line_unit_price(line, subtotal)
+
+    @staticmethod
+    def price_includes_tax(line):
+        """Whether the line price includes one of its taxes."""
+        return any(line.tax_ids.mapped("price_include"))
+
+    def line_unit_price(self, line, subtotal):
+        """Return the net unit price in pesos (PrcItem) of an invoice line.
+
+        A peso price without included taxes is issued as entered. A price in
+        another currency or with taxes included is derived from the net peso
+        subtotal, so that PrcItem, DescuentoMonto and MontoItem add up.
+        """
+        foreign = line.currency_id != line.company_currency_id
+        if not foreign and not self.price_includes_tax(line):
+            return self._decimal_text(line.price_unit)
+        if not foreign and self._decimal(line.discount) >= 100:
+            # A free line has no net amount to derive its price from.
+            taxes = line.tax_ids.compute_all(
+                line.price_unit,
+                currency=line.currency_id,
+                product=line.product_id,
+                partner=line.partner_id,
+            )
+            return self._decimal_text(taxes["total_excluded"])
+        return self.peso_unit_price(subtotal, line.quantity, line.discount)
 
     def peso_unit_price(self, subtotal, quantity, discount):
         """Return the unit price in pesos that gives ``subtotal`` for a line."""
@@ -339,7 +363,10 @@ class InvoiceSnapshotService:
         discount = self._decimal(discount)
         if not quantity or discount >= 100:
             raise ValidationError(
-                _("A foreign-currency line needs a quantity and a price.")
+                _(
+                    "A line in another currency or with taxes included in its "
+                    "price needs a quantity and a price."
+                )
             )
         gross = Decimal(subtotal) / (1 - discount / 100)
         return self._decimal_text((gross / quantity).quantize(Decimal("0.000001")))

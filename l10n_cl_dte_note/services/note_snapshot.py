@@ -523,8 +523,8 @@ class NoteSnapshotService:
         quantity = Decimal(str(line.quantity))
         unit_price = Decimal(str(line.price_unit))
         original_unit_price = Decimal(str(original.get("unit_price") or "0"))
-        if is_foreign(move):
-            # The snapshot holds peso prices; compare in the note currency.
+        if not self._priced_as_issued(move, line):
+            # The snapshot holds net peso prices; compare the entered prices.
             original_unit_price = (
                 Decimal(str(source_line.price_unit)) if source_line else None
             )
@@ -582,14 +582,21 @@ class NoteSnapshotService:
         return dict(enumerate(lines, start=1))
 
     @staticmethod
-    def _peso_unit_price(move, line, original, source_line, subtotal):
-        """Unit price of a note detail; in pesos for another currency.
+    def _priced_as_issued(move, line):
+        """Whether the detail's entered price is its net peso PrcItem."""
+        return not is_foreign(move) and not InvoiceSnapshotService.price_includes_tax(
+            line
+        )
 
-        A foreign-currency detail that keeps the referenced price and discount
-        keeps its peso unit price; any other derives it from its peso amount
-        as the invoice does.
+    @classmethod
+    def _peso_unit_price(cls, move, line, original, source_line, subtotal):
+        """Net peso unit price (PrcItem) of a note detail.
+
+        A detail in another currency or with taxes included that keeps the
+        referenced price and discount keeps the issued unit price; any other
+        derives it from its net peso amount as the invoice does.
         """
-        if not is_foreign(move):
+        if cls._priced_as_issued(move, line):
             return format(Decimal(str(line.price_unit)).normalize(), "f")
         if (
             source_line

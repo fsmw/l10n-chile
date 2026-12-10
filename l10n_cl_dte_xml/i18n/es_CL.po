@@ -49,14 +49,18 @@ msgstr "Un DTE admite como máximo 60 líneas de detalle."
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
-msgid "A foreign-currency line needs a quantity and a price."
-msgstr "Una línea en moneda extranjera requiere cantidad y precio."
+msgid "A global discount cannot carry an additional SII tax."
+msgstr "Un descuento global no puede llevar un impuesto adicional del SII."
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
-msgid "A global discount cannot carry an additional SII tax."
-msgstr "Un descuento global no puede llevar un impuesto adicional del SII."
+msgid ""
+"A line in another currency or with taxes included in its price needs a "
+"quantity and a price."
+msgstr ""
+"Una línea en otra moneda o con impuestos incluidos en el precio requiere "
+"cantidad y precio."
 
 #. module: l10n_cl_dte_xml
 #. odoo-python

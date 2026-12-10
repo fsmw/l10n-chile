@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
+from decimal import Decimal
 from unittest.mock import patch
 
 from lxml import etree
@@ -146,6 +147,18 @@ class TestPurchaseIssue(DteInvoiceTestCase):
         self.assertEqual(detail.findtext("s:CodImpAdic", namespaces=NS), "15")
         self.assertIn(b"<TD>46</TD>", content)
         self.assertIn(f"<RR>{SUPPLIER_VAT}</RR>".encode(), content)
+
+    def test_tax_included_price_issues_its_net_unit_price(self):
+        vat_included = self.purchase_vat.copy(
+            {"name": "Synthetic purchase VAT 19% included"}
+        )
+        vat_included.price_include_override = "tax_included"
+        bill = self._bill([("Trigo", 10, 5950, vat_included | self.total_retention)])
+        self.assertEqual(bill.amount_untaxed, 50000)
+        _content, root = self._signed(self._issue(bill))
+        detail = root.find("s:Documento/s:Detalle", NS)
+        self.assertEqual(Decimal(detail.findtext("s:PrcItem", namespaces=NS)), 5000)
+        self.assertEqual(detail.findtext("s:MontoItem", namespaces=NS), "50000")
 
     def test_exempt_line_is_reported_as_mntexe(self):
         taxes = self.purchase_vat | self.total_retention

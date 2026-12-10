@@ -262,7 +262,7 @@ class PurchaseInvoiceSnapshotService(InvoiceSnapshotService):
     def _line_clp_amounts(self, line):
         """Vendor bill lines are debits: their balance is the CLP subtotal."""
         subtotal = self._integer_amount(line.balance, "invoice line subtotal")
-        return subtotal, self._decimal_text(line.price_unit)
+        return subtotal, self.line_unit_price(line, subtotal)
 
     def _line_taxes(self, taxes):
         """Return whether the line bears VAT and its SII retention code."""
