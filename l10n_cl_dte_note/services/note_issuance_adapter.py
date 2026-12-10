@@ -29,10 +29,10 @@ class NoteIssuanceAdapter(DteIssuanceAdapter):
         move.dte_note_target_document_id._lock_note_chain(
             move.dte_note_target_document_id
         )
-        source_key = f"account.move:{move.id}:type-{document_code}"
+        # The live (not rejected) note of this type, whatever its issuance key.
         move.invalidate_recordset(["dte_document_ids"])
         existing = move.dte_document_ids.filtered(
-            lambda document: document.source_key == source_key
+            lambda document: document.document_code == document_code
         )
         if existing:
             return

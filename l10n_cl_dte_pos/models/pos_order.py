@@ -123,7 +123,11 @@ class PosOrder(models.Model):
             return self.env["l10n_cl.electronic.document"]
         documents = self.dte_document_ids
         if self.account_move:
-            documents |= self.account_move.dte_document_ids
+            # Every DTE of the invoice, a rejected one included, decides the
+            # order's DTE status.
+            documents |= self.env["l10n_cl.electronic.document"].search(
+                [("source_move_id", "=", self.account_move.id)]
+            )
         return documents
 
     def _issue_pos_boleta_if_required(self):

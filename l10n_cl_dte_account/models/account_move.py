@@ -29,8 +29,14 @@ DTE_PROTECTED_FIELDS = frozenset(
 class AccountMove(models.Model):
     _inherit = "account.move"
 
+    # A DTE that SII rejected never became a fiscal document: it stays as
+    # evidence (see dte_document_count) but no longer binds the move, so the
+    # move can be corrected and issue a new DTE.
     dte_document_ids = fields.One2many(
-        "l10n_cl.electronic.document", "source_move_id", string="Electronic Documents"
+        "l10n_cl.electronic.document",
+        "source_move_id",
+        string="Electronic Documents",
+        domain=[("fiscal_state", "!=", "rejected")],
     )
     dte_document_count = fields.Integer(
         string="DTE Documents", compute="_compute_dte_document_count"
@@ -77,7 +83,9 @@ class AccountMove(models.Model):
             raise UserError(_("Select a Chilean DTE document type before issuing."))
         document_code = self.l10n_latam_document_type_id.code
         adapter = self._get_dte_issuance_adapter(document_code)
-        document = DteIssuanceService().issue(self, adapter, document_code)
+        document = DteIssuanceService().issue(
+            self, adapter, document_code, reissue_rejected=True
+        )
         self._sync_dte_folio(document)
         return document
 
@@ -133,8 +141,16 @@ class AccountMove(models.Model):
 
     @api.depends("dte_document_ids")
     def _compute_dte_document_count(self):
+        """Count every DTE of the move, the rejected ones included."""
+        counts = dict(
+            self.env["l10n_cl.electronic.document"]._read_group(
+                [("source_move_id", "in", self.ids)],
+                ["source_move_id"],
+                ["__count"],
+            )
+        )
         for move in self:
-            move.dte_document_count = len(move.dte_document_ids)
+            move.dte_document_count = counts.get(move, 0)
 
     def _dte_protected_fields(self):
         """Extension point for addons that add fiscal fields to the move."""
@@ -171,7 +187,7 @@ class AccountMove(models.Model):
             "l10n_cl_dte_core.action_electronic_document"
         )
         action["domain"] = [("source_move_id", "=", self.id)]
-        documents = self.dte_document_ids
+        documents = self.env["l10n_cl.electronic.document"].search(action["domain"])
         if len(documents) == 1:
             action["views"] = [(False, "form")]
             action["res_id"] = documents.id
