@@ -83,7 +83,6 @@ class ExportReferenceService:
                 )
             if any(
                 note.document_code == "111"
-                and note.fiscal_state != "rejected"
                 and previous.get("adjustment", {}).get("cancelled_credit_id")
                 == target.id
                 for note, previous in self._notes(root)
@@ -181,10 +180,16 @@ class ExportReferenceService:
             )
 
     def _notes(self, root):
+        """Notes of the export that may change it; a rejected one never did."""
         documents = (
             self.env["l10n_cl.electronic.document"]
             .sudo()
-            .search([("export_root_document_id", "=", root.id)])
+            .search(
+                [
+                    ("export_root_document_id", "=", root.id),
+                    ("fiscal_state", "!=", "rejected"),
+                ]
+            )
         )
         reader = NoteReferenceService(self.env)
         for document in documents:
