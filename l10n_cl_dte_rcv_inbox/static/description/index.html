@@ -435,7 +435,10 @@ and access to the company. Every day, the scheduled action <em>SII RCV:
 Prepare Missing Vendor Bill Drafts</em> prepares the draft of each
 registered purchase missing in accounting, with the rights of that user.
 It never creates suppliers and never posts; the reason a draft could not
-be prepared is shown on the RCV document.</p>
+be prepared is shown on the RCV document. Each run handles up to 200
+purchases per company: new purchases first, then those that failed
+before, starting with the least recently attempted, so a backlog of
+failures never stops new drafts.</p>
 <p>Use <em>Find Received DTE</em> on an RCV purchase, or <em>Find Received DTEs</em> on a
 selection, to link purchases stored before the module was installed.</p>
 </div>

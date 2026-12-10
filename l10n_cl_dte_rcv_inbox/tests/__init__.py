@@ -5,3 +5,4 @@ from . import test_rcv_auto_drafts
 from . import test_rcv_drafts
 from . import test_rcv_inbox_link
 from . import test_rcv_source_evidence
+from . import test_rcv_auto_draft_backlog
