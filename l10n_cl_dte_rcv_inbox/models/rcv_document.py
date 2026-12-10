@@ -174,23 +174,42 @@ class RcvDocument(models.Model):
         return created
 
     @api.model
+    def _rcv_draft_batch(self, company, batch_size):
+        """Return the purchases to draft: new ones first, then failed retries.
+
+        A purchase whose last automatic draft failed keeps its error until a
+        draft succeeds. Retrying those first would let a backlog of permanent
+        failures fill every batch, so new purchases come first and failures
+        are retried with the least recently attempted first.
+        """
+        domain = [
+            ("company_id", "=", company.id),
+            ("operation", "=", "purchase"),
+            ("sii_state", "=", REGISTERED_STATE),
+            ("reconciliation_state", "=", "missing"),
+            ("document_type_code", "in", sorted(VENDOR_DOCUMENT_CODES)),
+        ]
+        documents = self.search(
+            domain + [("dte_rcv_draft_error", "=", False)],
+            order="tax_period, id",
+            limit=batch_size,
+        )
+        if len(documents) < batch_size:
+            documents |= self.search(
+                domain + [("dte_rcv_draft_error", "!=", False)],
+                order="write_date, id",
+                limit=batch_size - len(documents),
+            )
+        return documents
+
+    @api.model
     def _create_company_rcv_drafts(self, company, batch_size):
         user = company.dte_rcv_draft_user_id
         env = self.env(
             user=user,
             context=dict(self.env.context, allowed_company_ids=[company.id]),
         )
-        documents = env[self._name].search(
-            [
-                ("company_id", "=", company.id),
-                ("operation", "=", "purchase"),
-                ("sii_state", "=", REGISTERED_STATE),
-                ("reconciliation_state", "=", "missing"),
-                ("document_type_code", "in", sorted(VENDOR_DOCUMENT_CODES)),
-            ],
-            order="tax_period, id",
-            limit=batch_size,
-        )
+        documents = env[self._name]._rcv_draft_batch(company, batch_size)
         service = RcvDraftService(env)
         return len(
             [
