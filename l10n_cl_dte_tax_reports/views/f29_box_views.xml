@@ -41,6 +41,7 @@
                         <group>
                             <field name="move_scope" />
                             <field name="document_type_ids" widget="many2many_tags" />
+                            <field name="vat_retention" />
                             <field name="amount_source" />
                             <field name="sign" />
                             <field name="total_effect" />

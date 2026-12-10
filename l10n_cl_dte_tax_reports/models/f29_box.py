@@ -5,6 +5,11 @@ from odoo import api, fields, models
 
 SALE_MOVE_TYPES = ("out_invoice", "out_refund")
 PURCHASE_MOVE_TYPES = ("in_invoice", "in_refund")
+# SII tax codes: VAT, total retention of a purchase invoice (46) and the
+# partial retentions (30-48) of the products under a change of subject.
+VAT_CODE = 14
+TOTAL_RETENTION_CODE = 15
+PARTIAL_RETENTION_CODES = tuple(range(30, 49))
 
 
 class L10nClF29Box(models.Model):
@@ -58,10 +63,21 @@ class L10nClF29Box(models.Model):
             ("tax", "Tax Lines with Tags"),
             ("base", "Base Lines with Tags"),
             ("untaxed", "Untaxed Amount of the Documents"),
+            ("vat_not_retained", "VAT Not Retained by the Buyer"),
             ("none", "No Amount (Count Only)"),
         ],
         required=True,
         default="tax",
+    )
+    vat_retention = fields.Selection(
+        [
+            ("total", "Total Retention (SII code 15)"),
+            ("partial", "Partial or No Retention"),
+        ],
+        string="Buyer VAT Retention",
+        help="Restrict the box to documents whose VAT the buyer retained in "
+        "full, or only in part (or not at all), as on the purchase invoices "
+        "(46) our buyers issue for our sales.",
     )
     tag_names = fields.Text(
         help="Tax report tag names, one per line, without the +/- sign "
@@ -132,6 +148,12 @@ class L10nClF29Box(models.Model):
             domain.append(
                 ("l10n_latam_document_type_id", "in", self.document_type_ids.ids)
             )
+        if self.vat_retention:
+            operator = "any" if self.vat_retention == "total" else "not any"
+            retention_domain = [
+                ("tax_line_id.l10n_cl_sii_code", "=", TOTAL_RETENTION_CODE)
+            ]
+            domain.append(("line_ids", operator, retention_domain))
         return domain
 
     def _compute_values(self, company, date_from, date_to, factor):
@@ -144,12 +166,28 @@ class L10nClF29Box(models.Model):
             amount = direction * sum(moves.mapped("amount_untaxed_signed"))
             if self.amount_source == "none":
                 amount = 0.0
+        elif self.amount_source == "vat_not_retained":
+            moves = self.env["account.move"].search(move_domain)
+            amount = self._vat_not_retained(moves)
         else:
             moves, amount = self._compute_tag_values(move_domain)
         amount *= int(self.sign)
         if self.apply_proportional_factor:
             amount = amount * factor / 100.0
         return len(moves), company.currency_id.round(amount)
+
+    def _vat_not_retained(self, moves):
+        """VAT of the documents less the VAT the buyer retained.
+
+        Only VAT and partial retention tax lines count: additional taxes
+        (liquor, luxury goods) on the same documents are not VAT.
+        """
+        codes = (VAT_CODE, *PARTIAL_RETENTION_CODES)
+        lines = moves.line_ids.filtered(
+            lambda line: line.tax_line_id.l10n_cl_sii_code in codes
+        )
+        direction = -1 if self.move_scope == "sale" else 1
+        return direction * sum(lines.mapped("balance"))
 
     def _compute_tag_values(self, move_domain):
         tags = self._get_tags()

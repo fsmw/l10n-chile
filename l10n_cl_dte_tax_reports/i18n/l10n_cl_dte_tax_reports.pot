@@ -113,6 +113,11 @@ msgid "Box"
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__vat_retention
+msgid "Buyer VAT Retention"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.view_eight_column_balance_form
 msgid "Cancel"
 msgstr ""
@@ -549,6 +554,11 @@ msgid "PPM rate"
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__vat_retention__partial
+msgid "Partial or No Retention"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
 #. odoo-python
 #: code:addons/l10n_cl_dte_tax_reports/models/f29_report.py:0
 msgid "Please enter a valid year."
@@ -576,6 +586,21 @@ msgstr ""
 #. module: l10n_cl_dte_tax_reports
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_tax_reports.res_config_settings_view_form
 msgid "Proportional factor"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_received46_partial
+msgid "Purchase invoices received with partial retention (VAT not retained)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_received46_partial_net
+msgid "Purchase invoices received with partial retention (net amount)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:l10n_cl.f29.box,name:l10n_cl_dte_tax_reports.f29_box_sale_received46_total
+msgid "Purchase invoices received with total retention"
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
@@ -618,6 +643,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_eight_column_balance_line__report_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report_line__report_id
 msgid "Report"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields,help:l10n_cl_dte_tax_reports.field_l10n_cl_f29_box__vat_retention
+msgid ""
+"Restrict the box to documents whose VAT the buyer retained in full, or only "
+"in part (or not at all), as on the purchase invoices (46) our buyers issue "
+"for our sales."
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
@@ -768,6 +801,11 @@ msgid "Total Payable"
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__vat_retention__total
+msgid "Total Retention (SII code 15)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
 #: model:ir.model.fields,field_description:l10n_cl_dte_tax_reports.field_l10n_cl_f29_report__total_withholdings
 msgid "Total Withholdings"
 msgstr ""
@@ -844,6 +882,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__section__sale
 #: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_report_line__section__sale
 msgid "VAT Debits (Sales)"
+msgstr ""
+
+#. module: l10n_cl_dte_tax_reports
+#: model:ir.model.fields.selection,name:l10n_cl_dte_tax_reports.selection__l10n_cl_f29_box__amount_source__vat_not_retained
+msgid "VAT Not Retained by the Buyer"
 msgstr ""
 
 #. module: l10n_cl_dte_tax_reports
