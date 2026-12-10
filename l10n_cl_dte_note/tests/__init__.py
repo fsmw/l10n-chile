@@ -10,3 +10,4 @@ from . import test_note_production
 from . import test_note_additional_taxes
 from . import test_note_certification
 from . import test_note_foreign_currency
+from . import test_note_tax_included_price

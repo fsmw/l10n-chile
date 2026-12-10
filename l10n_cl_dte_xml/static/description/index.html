@@ -392,6 +392,13 @@ serialization or schemas.</p>
 <p>Discounted detail lines include both the percentage and its CLP amount.
 The discount amount uses decimal half-up rounding; the snapshot line
 subtotal is preserved.</p>
+<p><tt class="docutils literal">PrcItem</tt> is always a net peso price. A peso line whose price includes
+one of its taxes, or a line in another currency, issues the unit price
+derived from its net peso subtotal, so <tt class="docutils literal">PrcItem</tt>, <tt class="docutils literal">DescuentoMonto</tt>
+and <tt class="docutils literal">MontoItem</tt> add up (the product may differ from <tt class="docutils literal">MontoItem</tt> by
+less than one peso); a free line (100% discount) issues its list price
+net of the included taxes. Amounts stay net: the document does not use
+<tt class="docutils literal">MntBruto</tt>.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h1><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h1>

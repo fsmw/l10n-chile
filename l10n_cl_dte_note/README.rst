@@ -53,6 +53,10 @@ date of a draft note changes); a note whose rate was changed by hand is
 refused. Like the invoice, it is issued in pesos from the
 company-currency side of its entry. A goods return keeps the original
 price in the invoice currency and the peso unit price of the invoice.
+The same applies to an invoice whose prices include taxes: a goods
+return keeps the entered original price and issues the invoice's net
+unit price, and other details issue the net unit price derived from
+their amount.
 
 Create the credit or debit note using the standard Odoo accounting
 wizard. The note retains one referenced DTE, its fiscal reason,

@@ -44,13 +44,15 @@ msgstr ""
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
-msgid "A foreign-currency line needs a quantity and a price."
+msgid "A global discount cannot carry an additional SII tax."
 msgstr ""
 
 #. module: l10n_cl_dte_xml
 #. odoo-python
 #: code:addons/l10n_cl_dte_xml/services/invoice_snapshot.py:0
-msgid "A global discount cannot carry an additional SII tax."
+msgid ""
+"A line in another currency or with taxes included in its price needs a "
+"quantity and a price."
 msgstr ""
 
 #. module: l10n_cl_dte_xml

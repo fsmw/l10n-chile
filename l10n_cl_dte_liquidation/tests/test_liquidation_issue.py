@@ -1,6 +1,8 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from decimal import Decimal
+
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
@@ -78,6 +80,23 @@ class TestLiquidationIssue(LiquidationTestCase):
         self.assertIn(b"<TD>43</TD>", content)
         self.assertIn(b"<MNT>128520</MNT>", content)
         self.assertIn(f"<RR>{PRINCIPAL_VAT}</RR>".encode(), content)
+
+    def test_tax_included_sale_price_issues_its_net_unit_price(self):
+        vat_included = self.purchase_vat.copy(
+            {"name": "Synthetic purchase VAT 19% included"}
+        )
+        vat_included.price_include_override = "tax_included"
+        bill = self.settlement(
+            [
+                self.operation("Venta consignada", 10, 11900, vat_included),
+                self.charge("Comision 10%", 10000, self.sale_vat),
+            ]
+        )
+        self.assertEqual(bill.amount_untaxed, 90000)
+        _content, root = self.signed(self._issue(bill))
+        detail = root.find("s:Liquidacion/s:Detalle", NS)
+        self.assertEqual(Decimal(self._text(detail, "s:PrcItem")), 10000)
+        self.assertEqual(self._text(detail, "s:MontoItem"), "100000")
 
     def test_exempt_sale_and_exempt_other_charge(self):
         bill = self.settlement(
