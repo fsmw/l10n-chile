@@ -22,13 +22,23 @@
         <field name="model">l10n_cl.incoming.dte.import</field>
         <field name="arch" type="xml">
             <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_reprocess"
+                        type="object"
+                        string="Process Again"
+                        class="btn-primary"
+                        invisible="state != 'invalid'"
+                        groups="l10n_cl_dte_core.group_dte_manager"
+                    />
+                </header>
                 <sheet>
                     <div
                         class="alert alert-danger"
                         role="alert"
                         invisible="state != 'invalid'"
                     >
-                        No DTE was imported from this file. Review the file and document diagnostics below.
+                        No DTE was imported from this file. Review the file and document diagnostics below. Once a local cause is fixed (for example the company RUT or a missing schema), use Process Again: this attempt is kept unchanged.
                     </div>
                     <div class="alert alert-info" role="alert">
                         Local signature verification checks XML integrity. Certificate trust, signer authorization and SII acceptance are not established by this import.
@@ -44,6 +54,7 @@
                             <field name="channel" />
                             <field name="imported_at" />
                             <field name="actor_id" />
+                            <field name="retry_of_id" invisible="not retry_of_id" />
                         </group>
                         <group>
                             <field name="state" />

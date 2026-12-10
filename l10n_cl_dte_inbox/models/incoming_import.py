@@ -24,6 +24,18 @@ ENVIRONMENTS = [
 ]
 
 
+def _diagnostic_kinds(diagnostics):
+    """Stages and severities of diagnostics; their messages are translated."""
+    return tuple(
+        sorted(
+            {
+                (item.get("stage") or "", item.get("severity") or "error")
+                for item in diagnostics
+            }
+        )
+    )
+
+
 class IncomingDteImport(models.Model):
     _name = "l10n_cl.incoming.dte.import"
     _description = "Incoming DTE Import Evidence"
@@ -79,14 +91,29 @@ class IncomingDteImport(models.Model):
     document_count = fields.Integer(readonly=True)
     imported_count = fields.Integer(readonly=True)
     duplicate_count = fields.Integer(readonly=True)
+    retry_of_id = fields.Many2one(
+        "l10n_cl.incoming.dte.import",
+        string="Retry Of",
+        readonly=True,
+        index="btree_not_null",
+        ondelete="restrict",
+        help="Earlier invalid attempt of the same file, kept unchanged as evidence.",
+    )
 
-    _sql_constraints = [
-        (
-            "incoming_import_digest_uniq",
-            "unique(company_id, environment, xml_sha256)",
-            "This incoming XML file is already registered.",
+    def init(self):
+        # A file is imported once per company and environment, but an invalid
+        # attempt does not block importing it again once its cause is fixed.
+        self.env.cr.execute(
+            "ALTER TABLE l10n_cl_incoming_dte_import "
+            "DROP CONSTRAINT IF EXISTS "
+            "l10n_cl_incoming_dte_import_incoming_import_digest_uniq"
         )
-    ]
+        self.env.cr.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS "
+            "l10n_cl_incoming_dte_import_imported_digest_uniq "
+            "ON l10n_cl_incoming_dte_import (company_id, environment, xml_sha256) "
+            "WHERE state = 'imported'"
+        )
 
     @api.model_create_multi
     def create(self, vals_list):  # pylint: disable=method-required-super  # noqa: ARG002
@@ -104,28 +131,41 @@ class IncomingDteImport(models.Model):
             raise ValidationError(_("The incoming XML exceeds 20 MiB."))
         digest = hashlib.sha256(content).hexdigest()
         company = self.env.company
-        environment = company.dte_sii_environment
-        existing = self.search(
-            [
-                ("company_id", "=", company.id),
-                ("environment", "=", environment),
-                ("xml_sha256", "=", digest),
-            ],
-            limit=1,
-        )
+        same_file = [
+            ("company_id", "=", company.id),
+            ("environment", "=", company.dte_sii_environment),
+            ("xml_sha256", "=", digest),
+        ]
+        existing = self.search(same_file + [("state", "=", "imported")], limit=1)
         if existing:
             return existing
+        # An invalid attempt is inspected again: its cause may have been local
+        # (a missing schema, the company RUT) and fixed since.
+        previous = self.search(same_file + [("state", "=", "invalid")], limit=1)
         result = IncomingValidationService(self.env).inspect(content)
         planned = self._plan_documents(result)
         invalid = any(
             item.get("severity") != "warning" for item in result["diagnostics"]
         ) or any(item["diagnostics"] for item in result["documents"])
+        if (
+            invalid
+            and previous
+            and previous._failure_fingerprint() == self._result_fingerprint(result)
+        ):
+            return previous
         # A race on file/identity uniqueness must retry the whole RPC with a fresh
         # PostgreSQL snapshot. Never leave a partially registered envelope.
         try:
             with self.env.cr.savepoint():
                 return self._store_import(
-                    content, channel, filename, digest, result, planned, invalid
+                    content,
+                    channel,
+                    filename,
+                    digest,
+                    result,
+                    planned,
+                    invalid,
+                    retry_of=previous,
                 )
         except UniqueViolation as error:
             raise SerializationFailure(
@@ -211,7 +251,7 @@ class IncomingDteImport(models.Model):
 
     @api.model
     def _store_import(
-        self, content, channel, filename, digest, result, planned, invalid
+        self, content, channel, filename, digest, result, planned, invalid, retry_of
     ):
         batch = (
             super(IncomingDteImport, self.sudo())
@@ -239,6 +279,7 @@ class IncomingDteImport(models.Model):
                     "duplicate_count": 0
                     if invalid
                     else sum(bool(record) for record in planned),
+                    "retry_of_id": retry_of.id,
                 }
             )
             .with_env(self.env)
@@ -273,6 +314,85 @@ class IncomingDteImport(models.Model):
             }
             self.env["l10n_cl.incoming.dte.import.line"]._create_internal(values)
         return batch
+
+    @api.model
+    def _result_fingerprint(self, result):
+        """Language-independent outcome of an inspection, to spot a repeat."""
+        documents = sorted(result["documents"], key=lambda item: item["position"])
+        return (
+            result["schema_state"],
+            result["signature_state"],
+            _diagnostic_kinds(result["diagnostics"]),
+            tuple(
+                (
+                    item["position"],
+                    item["schema_state"],
+                    item["signature_state"],
+                    item["ted_state"],
+                    _diagnostic_kinds(item["diagnostics"]),
+                )
+                for item in documents
+            ),
+        )
+
+    def _failure_fingerprint(self):
+        """The fingerprint of a stored invalid attempt (see above)."""
+        self.ensure_one()
+        batch = self.sudo()
+        return (
+            batch.schema_state,
+            batch.signature_state,
+            _diagnostic_kinds(json.loads(batch.diagnostics or "[]")),
+            tuple(
+                (
+                    line.sequence,
+                    line.schema_state,
+                    line.signature_state,
+                    line.ted_state,
+                    _diagnostic_kinds(json.loads(line.diagnostics or "[]")),
+                )
+                for line in batch.line_ids.sorted("sequence")
+            ),
+        )
+
+    def action_reprocess(self):
+        """Inspect an invalid file again once the cause of its failure is fixed."""
+        self.ensure_one()
+        if not self.env.user.has_group("l10n_cl_dte_core.group_dte_manager"):
+            raise AccessError(_("Only a DTE manager can process incoming DTEs again."))
+        if self.state != "invalid":
+            raise UserError(_("Only an invalid file can be processed again."))
+        company = self.company_id
+        if self.environment != company.dte_sii_environment:
+            environments = dict(ENVIRONMENTS)
+            raise UserError(
+                _(
+                    "This file was received in the %(file)s SII environment and"
+                    " %(company)s now works in the %(current)s SII environment;"
+                    " it cannot be processed again.",
+                    file=_(environments[self.environment]),
+                    company=company.display_name,
+                    current=_(environments[company.dte_sii_environment]),
+                )
+            )
+        content = base64.b64decode(self.sudo().raw_xml)
+        batch = self.with_company(company)._import_xml(
+            content, self.channel, self.filename
+        )
+        if batch == self:
+            raise UserError(
+                _(
+                    "The file is still invalid for the same reasons. Fix the"
+                    " causes shown in its diagnostics before processing it again."
+                )
+            )
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "res_id": batch.id,
+            "view_mode": "form",
+            "target": "current",
+        }
 
     def write(self, values):  # pylint: disable=method-required-super  # noqa: ARG002
         raise UserError(_("Incoming import evidence is immutable."))

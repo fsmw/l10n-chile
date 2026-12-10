@@ -233,6 +233,11 @@ msgid "ERM - Acknowledge receipt of goods or services"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__retry_of_id
+msgid "Earlier invalid attempt of the same file, kept unchanged as evidence."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__email
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__channel__email
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__email
@@ -680,7 +685,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
 msgid ""
 "No DTE was imported from this file. Review the file and document diagnostics"
-" below."
+" below. Once a local cause is fixed (for example the company RUT or a "
+"missing schema), use Process Again: this attempt is kept unchanged."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
@@ -728,6 +734,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid "Only a DTE manager can process incoming DTEs again."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Only a DTE manager can review incoming DTEs."
 msgstr ""
@@ -754,6 +766,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_response.py:0
 msgid "Only a reviewed incoming DTE can have a response."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid "Only an invalid file can be processed again."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
@@ -821,6 +839,11 @@ msgstr ""
 #. module: l10n_cl_dte_inbox
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Prepare Response"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
+msgid "Process Again"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
@@ -930,6 +953,11 @@ msgstr ""
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__result
 msgid "Result"
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__retry_of_id
+msgid "Retry Of"
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
@@ -1170,6 +1198,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid ""
+"The file is still invalid for the same reasons. Fix the causes shown in its "
+"diagnostics before processing it again."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid ""
 "The file re-wraps the original envelope; only the original envelope and its "
@@ -1240,6 +1276,14 @@ msgid "This DTE identity already exists with different signed XML."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid ""
+"This file was received in the %(file)s SII environment and %(company)s now "
+"works in the %(current)s SII environment; it cannot be processed again."
+msgstr ""
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_incoming_identity_company_environment_uniq
 msgid "This incoming DTE identity is already registered."
 msgstr ""
@@ -1247,11 +1291,6 @@ msgstr ""
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_response_response_idempotency_uniq
 msgid "This incoming DTE response is already prepared."
-msgstr ""
-
-#. module: l10n_cl_dte_inbox
-#: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_import_incoming_import_digest_uniq
-msgid "This incoming XML file is already registered."
 msgstr ""
 
 #. module: l10n_cl_dte_inbox
