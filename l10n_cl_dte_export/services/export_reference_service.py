@@ -72,6 +72,11 @@ class ExportReferenceService:
             raise ValidationError(
                 env._("Export notes need a correction code and a reason.")
             )
+        if correction == TEXT and not move.currency_id.is_zero(move.amount_total):
+            # Text corrections skip the rate and capacity checks: no amount.
+            raise ValidationError(
+                env._("A text correction must not change fiscal amounts.")
+            )
         target = move.dte_export_target_id
         if target.document_code == "112":
             credit = self.root_snapshot(target)

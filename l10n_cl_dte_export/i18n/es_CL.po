@@ -36,6 +36,12 @@ msgid "A supporting reference is repeated."
 msgstr "Se repite una referencia de apoyo."
 
 #. module: l10n_cl_dte_export
+#. odoo-python
+#: code:addons/l10n_cl_dte_export/services/export_reference_service.py:0
+msgid "A text correction must not change fiscal amounts."
+msgstr "Una corrección de texto no debe modificar los montos tributarios."
+
+#. module: l10n_cl_dte_export
 #: model:l10n_cl.dte.export.catalog,name:l10n_cl_dte_export.export_catalog_transport_04
 msgid "AEREO"
 msgstr "AEREO"
