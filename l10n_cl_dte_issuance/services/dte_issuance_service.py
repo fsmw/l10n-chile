@@ -7,6 +7,13 @@ import json
 from odoo import _
 from odoo.exceptions import AccessError, UserError
 
+REISSUE_SUFFIX = ":reissue-"
+
+
+def _like_literal(value):
+    """Escape a value for use as a literal prefix in an SQL LIKE pattern."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
 
 class DteIssuanceService:
     """Orchestrate durable DTE issuance independently of XML format."""
@@ -14,14 +21,21 @@ class DteIssuanceService:
     def _protected_document_fields(self, env):
         return env["l10n_cl.dte.source.registry"]._dte_protected_document_fields()
 
-    def issue(self, source, adapter, document_code):
-        """Keep fiscal preparation, evidence, folio and queue writes atomic."""
+    def issue(self, source, adapter, document_code, reissue_rejected=False):
+        """Keep fiscal preparation, evidence, folio and queue writes atomic.
+
+        A DTE that SII rejected is resumed as it is (for review) unless the
+        caller asks to ``reissue_rejected``: then a new DTE with a new folio
+        replaces it and the rejected one stays as evidence.
+        """
         source.ensure_one()
         self._check_issuance_access(source)
         self._check_source_access(source, document_code)
         source = source.sudo()
         with source.env.cr.savepoint():
-            return self._issue(source, adapter, document_code)
+            return self._issue(
+                source, adapter, document_code, reissue_rejected=reissue_rejected
+            )
 
     def prepare(self, source, adapter, document_code):
         """Sign a DTE and retain its evidence without dispatching it."""
@@ -47,28 +61,47 @@ class DteIssuanceService:
         else:
             source.check_access("write")
 
-    def _issue(self, source, adapter, document_code):
-        document = self._prepare(source, adapter, document_code)
+    def _issue(self, source, adapter, document_code, reissue_rejected=False):
+        document = self._prepare(
+            source, adapter, document_code, reissue_rejected=reissue_rejected
+        )
         return self._enqueue_prepared(source, adapter, document)
 
-    def _prepare(self, source, adapter, document_code):
+    def _find_existing(self, source, base_key, reissue_rejected):
+        """Return ``(document to resume, key of a new document)``.
+
+        The live DTE of the source is resumed. When every DTE of the source was
+        rejected, the latest one is resumed, or, on request, a new key derived
+        from it lets a new DTE replace it.
+        """
+        documents = source.env["l10n_cl.electronic.document"].search(
+            [
+                ("company_id", "=", source.company_id.id),
+                "|",
+                ("source_key", "=", base_key),
+                ("source_key", "=like", _like_literal(base_key + REISSUE_SUFFIX) + "%"),
+            ],
+            order="id desc",
+        )
+        live = documents.filtered(lambda item: item.fiscal_state != "rejected")[:1]
+        if live or not documents:
+            return live, base_key
+        if not reissue_rejected:
+            return documents[:1], base_key
+        return documents.browse(), f"{base_key}{REISSUE_SUFFIX}{documents[0].id}"
+
+    def _prepare(self, source, adapter, document_code, reissue_rejected=False):
         source.ensure_one()
         document_model = source.env["l10n_cl.electronic.document"]
         company = source.company_id
         environment = company.dte_sii_environment
-        source_key = adapter.source_key(source, document_code)
-        document = document_model.search(
-            [("company_id", "=", company.id), ("source_key", "=", source_key)],
-            limit=1,
-        )
+        base_key = adapter.source_key(source, document_code)
+        document, source_key = self._find_existing(source, base_key, reissue_rejected)
         if document:
             return self._resume_prepared(document)
 
         adapter.validate_source(source, document_code)
-        document = document_model.search(
-            [("company_id", "=", company.id), ("source_key", "=", source_key)],
-            limit=1,
-        )
+        document, source_key = self._find_existing(source, base_key, reissue_rejected)
         if document:
             return self._resume_prepared(document)
         caf = adapter.select_caf(source, environment, document_code)

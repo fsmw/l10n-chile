@@ -26,6 +26,15 @@ current scope. The annual 135 UF rule is checked against the local UF rate as
 of December 31 of the previous year. Above that limit, a named receiver and
 payment method are required; an anonymous receiver is rejected.
 
+A DTE that the SII rejected is not a fiscal document. It stays in the invoice's
+DTE list as evidence, but it no longer locks the invoice. Reset the invoice to
+draft if it needs a correction, post it again and choose **Issue DTE**: a new
+DTE is issued with the next folio of the CAF, and the invoice number follows the
+new folio. The rejected folio stays used in Odoo; annul it in the SII portal if
+needed. Credit and debit notes are issued against the accepted DTE, and a
+rejected note is issued again the same way. Boletas issued automatically by the
+point of sale keep the rejected document for review instead.
+
 The generated trust key, CAF private key, and signing certificate are synthetic
 local test material. Never use them in Certification or Production. Those modes
 remain unavailable until their real SII transport adapters are installed.

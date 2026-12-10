@@ -9,3 +9,4 @@ from . import test_golden_xml
 from . import test_note_production
 from . import test_note_additional_taxes
 from . import test_note_certification
+from . import test_note_rejected_reissue
