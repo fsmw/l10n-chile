@@ -429,7 +429,10 @@ used for the common-use VAT credit (100% by default).</p>
 default boxes use the tax report tags of the <tt class="docutils literal">l10n_cl</tt> chart:</p>
 <ul class="simple">
 <li>VAT debit: <tt class="docutils literal">IVA Debito Fiscal</tt> (documents 33/30, 39/35, 56/55,
-61/60).</li>
+61/60). Point of sale boletas booked at session close have no
+invoice; they are added by <tt class="docutils literal">l10n_cl_dte_pos_tax_reports</tt>
+(installed automatically on new databases with <tt class="docutils literal">l10n_cl_dte_pos</tt>;
+install it from <em>Apps</em> on an existing one).</li>
 <li>Exempt documents (34/32/41/38) and exports (110/111/112): untaxed
 amount.</li>
 <li>VAT credit: <tt class="docutils literal">IVA Pagado Compras Recuperables</tt>,

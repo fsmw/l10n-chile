@@ -80,7 +80,10 @@ Usage
    default boxes use the tax report tags of the ``l10n_cl`` chart:
 
    - VAT debit: ``IVA Debito Fiscal`` (documents 33/30, 39/35, 56/55,
-     61/60).
+     61/60). Point of sale boletas booked at session close have no
+     invoice; they are added by ``l10n_cl_dte_pos_tax_reports``
+     (installed automatically on new databases with ``l10n_cl_dte_pos``;
+     install it from *Apps* on an existing one).
    - Exempt documents (34/32/41/38) and exports (110/111/112): untaxed
      amount.
    - VAT credit: ``IVA Pagado Compras Recuperables``,
