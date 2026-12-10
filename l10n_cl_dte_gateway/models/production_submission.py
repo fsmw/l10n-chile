@@ -3,6 +3,9 @@
 
 import base64
 import hashlib
+import logging
+import random
+import time
 from collections.abc import Mapping
 from contextlib import contextmanager
 from copy import deepcopy
@@ -12,6 +15,10 @@ from lxml import etree
 
 from odoo import _, api, fields, models, modules
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.service.model import (
+    MAX_TRIES_ON_CONCURRENCY_FAILURE,
+    PG_CONCURRENCY_EXCEPTIONS_TO_RETRY,
+)
 
 from odoo.addons.l10n_cl_dte_signing.services.certificate_identity import normalize_rut
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import (
@@ -27,6 +34,9 @@ from ..services.production_gateway import (
     environment_label,
 )
 from ..services.production_response_parser import parse_upload, parse_xml
+from .electronic_submission import UnrecordedUploadOutcome
+
+_logger = logging.getLogger(__name__)
 
 SII = "{http://www.sii.cl/SiiDte}"
 BINDING = "transport_request_artifact_id"
@@ -256,11 +266,57 @@ class ElectronicSubmissionProduction(models.Model):
         if not claim:
             return True
         attempt_id, request_bytes = claim
-        with self._independent_transaction() as submission:
-            submission._send_claimed(attempt_id, request_bytes)
+        try:
+            with self._independent_transaction() as submission:
+                submission._send_claimed(attempt_id, request_bytes)
+        except UnrecordedUploadOutcome as unrecorded:
+            self._record_upload_outcome_again(unrecorded)
         self.invalidate_recordset()
         self.document_id.invalidate_recordset()
         return True
+
+    def _record_upload_outcome_again(self, unrecorded):
+        """Record a rolled-back upload outcome in fresh transactions; no resend.
+
+        The conflicting transaction kept the snapshot taken before the upload,
+        so only a new transaction can see the rows that changed meanwhile.
+        """
+        self.ensure_one()
+        for tryno in range(1, MAX_TRIES_ON_CONCURRENCY_FAILURE + 1):
+            time.sleep(random.uniform(0.0, 2**tryno))
+            try:
+                with self._independent_transaction() as submission:
+                    return submission._retry_upload_outcome(unrecorded)
+            except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+                if tryno < MAX_TRIES_ON_CONCURRENCY_FAILURE:
+                    continue
+                self._log_unrecorded_upload(
+                    unrecorded, "the stale-claim cron will mark it unknown"
+                )
+                raise
+        return True
+
+    def _retry_upload_outcome(self, unrecorded):
+        self.invalidate_recordset()
+        attempt = self.env["l10n_cl.submission.attempt"].browse(unrecorded.attempt_id)
+        attempt.invalidate_recordset(["state"])
+        if self.state != "sending" or attempt.state != "started":
+            # Another worker or the stale-claim cron settled this send.
+            self._log_unrecorded_upload(unrecorded, "the send was already settled")
+            return True
+        return self._record_upload_outcome(attempt, unrecorded.result)
+
+    def _log_unrecorded_upload(self, unrecorded, reason):
+        """Keep the TrackID of an upload SII received for manual reconciliation."""
+        result = unrecorded.result
+        track_id = isinstance(result, Mapping) and result.get("track_id")
+        _logger.error(
+            "SII received submission %s (TrackID %s) but its outcome was not "
+            "recorded: %s.",
+            self.id,
+            track_id or "unknown",
+            reason,
+        )
 
     def _send_claimed(self, attempt_id, request_bytes):
         """Transmit a committed claim once; a stale or foreign claim is ignored."""
