@@ -14,6 +14,9 @@ are downloaded. Boleta envelopes use the existing local
 the validation evidence; this does not assert official acceptance. XML with
 DTD/entities, foreign wrappers, duplicate IDs, more than
 2000 DTEs or files exceeding 20 MiB is blocked.
+In Production, a DTE stamped with an SII Certification CAF (key 100) is invalid:
+it has no fiscal value. **Validate XML** applies the rule of the environment the
+record was received in.
 
 Imports are atomic: if the file or any DTE is invalid, no incoming documents are
 registered from that upload. Inspect file diagnostics and open the individual

@@ -273,7 +273,9 @@ class IncomingDte(models.Model):
                 raise ValidationError(
                     _("The stored incoming XML digest does not match its evidence.")
                 )
-            result = IncomingValidationService(self.env).inspect(content)
+            result = IncomingValidationService(self.env).inspect(
+                content, record.sii_environment
+            )
             if len(result["documents"]) != 1:
                 raise ValidationError(
                     _("The stored incoming record must contain one DTE.")

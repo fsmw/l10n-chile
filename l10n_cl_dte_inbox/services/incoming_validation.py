@@ -58,6 +58,9 @@ IDDOC_FIELDS_BEFORE_TRANSACTION_TYPES = frozenset(
     }
 )
 TRANSACTION_TYPE_SCHEMAS = frozenset({"DTE_v10.xsd", "EnvioDTE_v10.xsd"})
+# SII signs Certification CAFs with key 100. A DTE stamped with one has no
+# fiscal value and must not enter a Production inbox.
+CERTIFICATION_CAF_KEY_ID = "100"
 
 
 def xml_bytes(element):
@@ -77,7 +80,12 @@ class IncomingValidationService:
         self.signer.env = env
         self.schemas = {}
 
-    def inspect(self, content):
+    def inspect(self, content, environment=None):
+        """Inspect incoming XML for an SII mode, by default the company's.
+
+        Revalidation passes the stored record's mode, which is a snapshot.
+        """
+        environment = environment or self.env.company.sudo().dte_sii_environment
         result = {
             "schema_name": False,
             "diagnostics": [],
@@ -104,7 +112,7 @@ class IncomingValidationService:
                 )
             )
         for position, node in enumerate(nodes, 1):
-            document = self._inspect_document(node)
+            document = self._inspect_document(node, environment)
             document["position"] = position
             result["documents"].append(document)
         if result["kind"] == "DTE":
@@ -153,7 +161,7 @@ class IncomingValidationService:
             self._check_envelope(root, result)
         return result
 
-    def _inspect_document(self, node):
+    def _inspect_document(self, node, environment):
         content = xml_bytes(node)
         result = {
             "xml": content,
@@ -221,6 +229,7 @@ class IncomingValidationService:
         except ValidationError as error:
             result["ted_state"] = "invalid"
             result["diagnostics"].append(self._error("ted", str(error)))
+        self._check_environment(node, environment, result["diagnostics"])
         # Canonical identity content detects conflicting revisions independently
         # of harmless ancestor namespace declarations introduced by an envelope.
         result["identity_digest"] = hashlib.sha256(
@@ -259,6 +268,22 @@ class IncomingValidationService:
         ):
             raise ValidationError(
                 self.env._("The TED total does not match the DTE header.")
+            )
+
+    def _check_environment(self, node, environment, diagnostics):
+        key_id = node.findtext(
+            f"{{{SII_NS}}}Documento/{{{SII_NS}}}TED/{{{SII_NS}}}DD/"
+            f"{{{SII_NS}}}CAF/{{{SII_NS}}}DA/{{{SII_NS}}}IDK"
+        )
+        if environment == "production" and key_id == CERTIFICATION_CAF_KEY_ID:
+            diagnostics.append(
+                self._error(
+                    "environment",
+                    self.env._(
+                        "The DTE was stamped with an SII Certification CAF and "
+                        "has no fiscal value in Production."
+                    ),
+                )
             )
 
     def _check_caf_identity(self, caf, identity):
