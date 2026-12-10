@@ -14,6 +14,9 @@ from odoo.addons.l10n_cl_dte_gateway.services.claim_registry import (
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase
 from odoo.tests.common import new_test_user
+from odoo.tools import mute_logger
+from psycopg2 import errorcodes
+from psycopg2.errors import SerializationFailure
 
 
 class TestIncomingDte(TransactionCase):
@@ -40,6 +43,22 @@ class TestIncomingDte(TransactionCase):
         first = model._import_xml(self._xml())
         second = model._import_xml(self._xml())
         self.assertEqual(first, second)
+
+    @mute_logger("odoo.sql_db")
+    def test_concurrent_import_asks_for_a_full_retry(self):
+        model = self.env["l10n_cl.incoming.dte"]
+        model._import_xml(self._xml())
+
+        def unseen(records, *_args, **_kwargs):
+            # The concurrent import committed after this transaction's lookups.
+            return records.browse()
+
+        with (
+            patch.object(type(model), "search", unseen),
+            self.assertRaises(SerializationFailure) as caught,
+        ):
+            model._import_xml(self._xml())
+        self.assertEqual(caught.exception.pgcode, errorcodes.SERIALIZATION_FAILURE)
 
     def test_import_rejects_wrong_receiver(self):
         xml = self._xml().replace(b"66666666-6", b"76000000-0")
