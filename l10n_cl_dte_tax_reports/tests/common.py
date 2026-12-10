@@ -89,6 +89,8 @@ class TaxReportsTestCase(AccountTestInvoicingCommon):
         if not sale and code != "46":
             cls.folio += 1
             values["l10n_latam_document_number"] = str(cls.folio)
+        if kwargs.get("number"):
+            values["l10n_latam_document_number"] = kwargs["number"]
         move = cls.env["account.move"].create(values)
         move.action_post()
         return move

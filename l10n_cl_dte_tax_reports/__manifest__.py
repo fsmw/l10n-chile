@@ -4,7 +4,7 @@
 {
     "name": "Chile - Reportes tributarios F29 y balance de 8 columnas",
     "summary": "F29 monthly VAT worksheet and the Chilean eight-column balance.",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Accounting/Localizations",
     "author": "FSMW, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

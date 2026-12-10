@@ -8,6 +8,13 @@
 
    - VAT debit: `IVA Debito Fiscal` (documents 33/30, 39/35, 56/55, 61/60).
    - Exempt documents (34/32/41/38) and exports (110/111/112): untaxed amount.
+   - Purchase invoices (46) our buyers issue for our sales, booked as customer
+     invoices: with total retention (a tax with SII code 15) the count and net
+     amount go to 515/587 and add no debit; otherwise the net amount goes to
+     720 and the count and the VAT the buyer did not retain (VAT less the
+     partial retention taxes, SII codes 30-48) to 516/517, which adds to the
+     total debits. A 46 without any retention counts as partial with its full
+     VAT. Debit and credit notes received for these invoices are not covered.
    - VAT credit: `IVA Pagado Compras Recuperables`,
      `IVA Pagado Compras Supermercado`, `IVA Pagado Compras Uso Común`
      (proportional), `Compras Activo Fijo`, `Compras Activo Fijo Uso Común`

@@ -96,6 +96,57 @@
         <field name="sign">1</field>
         <field name="total_effect">none</field>
     </record>
+    <record id="f29_box_sale_received46_total" model="l10n_cl.f29.box">
+        <field name="name">Purchase invoices received with total retention</field>
+        <field name="sequence">62</field>
+        <field name="section">sale</field>
+        <field name="move_scope">sale</field>
+        <field name="count_code">515</field>
+        <field name="amount_code">587</field>
+        <field
+            name="document_type_ids"
+            eval="[Command.set([ref('l10n_cl.dc_fc_f_dte'), ref('l10n_cl.dc_fc_f_dtn')])]"
+        />
+        <field name="vat_retention">total</field>
+        <field name="amount_source">untaxed</field>
+        <field name="sign">1</field>
+        <field name="total_effect">none</field>
+    </record>
+    <record id="f29_box_sale_received46_partial_net" model="l10n_cl.f29.box">
+        <field
+            name="name"
+        >Purchase invoices received with partial retention (net amount)</field>
+        <field name="sequence">64</field>
+        <field name="section">sale</field>
+        <field name="move_scope">sale</field>
+        <field name="amount_code">720</field>
+        <field
+            name="document_type_ids"
+            eval="[Command.set([ref('l10n_cl.dc_fc_f_dte'), ref('l10n_cl.dc_fc_f_dtn')])]"
+        />
+        <field name="vat_retention">partial</field>
+        <field name="amount_source">untaxed</field>
+        <field name="sign">1</field>
+        <field name="total_effect">none</field>
+    </record>
+    <record id="f29_box_sale_received46_partial" model="l10n_cl.f29.box">
+        <field
+            name="name"
+        >Purchase invoices received with partial retention (VAT not retained)</field>
+        <field name="sequence">66</field>
+        <field name="section">sale</field>
+        <field name="move_scope">sale</field>
+        <field name="count_code">516</field>
+        <field name="amount_code">517</field>
+        <field
+            name="document_type_ids"
+            eval="[Command.set([ref('l10n_cl.dc_fc_f_dte'), ref('l10n_cl.dc_fc_f_dtn')])]"
+        />
+        <field name="vat_retention">partial</field>
+        <field name="amount_source">vat_not_retained</field>
+        <field name="sign">1</field>
+        <field name="total_effect">debit</field>
+    </record>
     <record id="f29_box_purchase_invoice" model="l10n_cl.f29.box">
         <field name="name">Invoices received with recoverable VAT</field>
         <field name="sequence">70</field>
