@@ -10,9 +10,9 @@ Chile - DTE Inbox
    !! source digest: sha256:2b1b825693a59bf7fe271eb79e10a77937e0ef116df836503f76805b8944ed54
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Alpha
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
@@ -30,11 +30,6 @@ Chile - DTE Inbox
 
 Register incoming Chilean electronic tax documents as immutable XML
 evidence.
-
-.. IMPORTANT::
-   This is an alpha version, the data model and design can change at any time without warning.
-   Only for development or testing purpose, do not use in production.
-   `More details on development status <https://odoo-community.org/page/development-status>`_
 
 **Table of contents**
 
@@ -71,6 +66,19 @@ location. Fix the source and upload a new file; existing evidence cannot
 be overwritten. Reimporting identical bytes returns the existing import.
 Valid new envelopes reuse existing identical DTEs; a matching fiscal
 identity with different signed content is a conflict.
+
+When the cause of an invalid import was local, such as a wrong company
+RUT or a schema whose addon was not installed, fix it and press
+**Process Again** on the invalid import (DTE managers only), or upload
+or receive the same file again. The file is inspected again in the
+company and environment it was received in: if it is now valid, a new
+import registers its DTEs and links to the invalid attempt, which is
+kept unchanged; if it fails for the same reasons, the existing attempt
+is returned and no new record is created. A file received in another SII
+environment than the company's current one cannot be processed again. A
+reception response (``l10n_cl_dte_receiver_responses``) is prepared per
+import, so the new import can be answered again; nothing is sent
+automatically.
 
 Each accepted incoming record links back to its source imports. Original
 file bytes remain in the import, while each extracted DTE retains the

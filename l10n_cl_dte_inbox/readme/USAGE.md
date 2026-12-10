@@ -22,6 +22,17 @@ upload a new file; existing evidence cannot be overwritten. Reimporting identica
 bytes returns the existing import. Valid new envelopes reuse existing identical
 DTEs; a matching fiscal identity with different signed content is a conflict.
 
+When the cause of an invalid import was local, such as a wrong company RUT or a
+schema whose addon was not installed, fix it and press **Process Again** on the
+invalid import (DTE managers only), or upload or receive the same file again. The
+file is inspected again in the company and environment it was received in: if it
+is now valid, a new import registers its DTEs and links to the invalid attempt,
+which is kept unchanged; if it fails for the same reasons, the existing attempt is
+returned and no new record is created. A file received in another SII environment
+than the company's current one cannot be processed again. A reception response
+(`l10n_cl_dte_receiver_responses`) is prepared per import, so the new import can
+be answered again; nothing is sent automatically.
+
 Each accepted incoming record links back to its source imports. Original file
 bytes remain in the import, while each extracted DTE retains the inherited XML
 namespaces needed to check its signature. Legacy single-document integrations

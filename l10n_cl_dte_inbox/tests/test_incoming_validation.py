@@ -594,3 +594,97 @@ class TestIncomingValidation(DteInvoiceTestCase):
                     hinted,
                     messages,
                 )
+
+    # Reprocessing an invalid file -------------------------------------------
+
+    def _without_schema(self):
+        return patch(
+            "odoo.addons.l10n_cl_dte_inbox.services.incoming_validation.file_path",
+            side_effect=FileNotFoundError,
+        )
+
+    def _evidence(self, batch):
+        return (
+            batch.state,
+            batch.imported_count,
+            batch.duplicate_count,
+            batch.diagnostics,
+            batch.line_ids.mapped("result"),
+            batch.line_ids.mapped("diagnostics"),
+            batch.line_ids.incoming_document_id,
+        )
+
+    def test_invalid_file_imports_again_once_the_local_cause_is_fixed(self):
+        content = self._signed()
+        with self._without_schema():
+            failed = self.imports._import_xml(content)
+        self.assertEqual(failed.state, "invalid")
+        evidence = self._evidence(failed)
+        # The schema is available again (its module was installed).
+        batch = self.imports._import_xml(content)
+        self.assertNotEqual(batch, failed)
+        self.assertEqual(batch.state, "imported", batch.diagnostics)
+        self.assertEqual(batch.retry_of_id, failed)
+        self.assertTrue(batch.line_ids.incoming_document_id)
+        self.assertEqual(self._evidence(failed), evidence)
+        self.assertEqual(self.imports._import_xml(content), batch)
+
+    def test_same_failure_returns_the_same_batch(self):
+        content = self._signed()
+        with self._without_schema():
+            failed = self.imports._import_xml(content)
+            self.assertEqual(self.imports._import_xml(content), failed)
+            with self.assertRaisesRegex(UserError, "same reasons"):
+                failed.action_reprocess()
+        digest = hashlib.sha256(content).hexdigest()
+        self.assertEqual(self.imports.search_count([("xml_sha256", "=", digest)]), 1)
+
+    def test_a_different_failure_is_new_evidence(self):
+        content = self._signed()
+        with self._without_schema():
+            failed = self.imports._import_xml(content)
+        self.receiver.sudo().vat = "77777777-7"
+        second = self.imports._import_xml(content)
+        self.assertNotEqual(second, failed)
+        self.assertEqual(second.state, "invalid")
+        self.assertEqual(second.retry_of_id, failed)
+        self.assertIn("current company", second.line_ids.diagnostics)
+
+    def test_reprocess_action_after_fixing_the_company_rut(self):
+        content = self._signed()
+        self.receiver.sudo().vat = "77777777-7"
+        failed = self.imports._import_xml(content)
+        self.assertIn("current company", failed.line_ids.diagnostics)
+        self.receiver.sudo().vat = "76234567-6"
+        # Reprocessed in the file's company, whatever company is active.
+        action = (
+            failed.with_user(self.dte_manager)
+            .with_context(allowed_company_ids=[self.company.id, self.recipient.id])
+            .action_reprocess()
+        )
+        batch = self.imports.browse(action["res_id"])
+        self.assertEqual(batch.state, "imported", batch.diagnostics)
+        self.assertEqual(batch.company_id, self.recipient)
+        self.assertEqual(batch.retry_of_id, failed)
+        self.assertEqual(batch.actor_id, self.dte_manager)
+        self.assertEqual(batch.channel, failed.channel)
+
+    def test_reprocess_refuses_a_file_of_another_environment(self):
+        with self._without_schema():
+            failed = self.imports._import_xml(self._signed())
+        self.recipient.sudo().dte_sii_environment = "certification"
+        with self.assertRaisesRegex(UserError, "environment"):
+            failed.action_reprocess()
+
+    def test_reprocess_requires_a_dte_manager(self):
+        user = new_test_user(
+            self.env(su=True),
+            login="inbox_reprocess_reader",
+            groups="l10n_cl_dte_core.group_dte_user",
+            company_id=self.recipient.id,
+            company_ids=[Command.set(self.recipient.ids)],
+        )
+        with self._without_schema():
+            failed = self.imports._import_xml(self._signed())
+        with self.assertRaises(AccessError):
+            failed.with_user(user).action_reprocess()

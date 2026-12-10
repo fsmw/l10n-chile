@@ -238,6 +238,13 @@ msgid "ERM - Acknowledge receipt of goods or services"
 msgstr "ERM - Acusar recibo de bienes o servicios"
 
 #. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,help:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__retry_of_id
+msgid "Earlier invalid attempt of the same file, kept unchanged as evidence."
+msgstr ""
+"Intento inválido anterior del mismo archivo, que se conserva sin cambios "
+"como evidencia."
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__channel__email
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import__channel__email
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte_import_wizard__channel__email
@@ -703,10 +710,13 @@ msgstr "Nombre"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
 msgid ""
 "No DTE was imported from this file. Review the file and document diagnostics"
-" below."
+" below. Once a local cause is fixed (for example the company RUT or a "
+"missing schema), use Process Again: this attempt is kept unchanged."
 msgstr ""
 "No se importó ningún DTE de este archivo. Revise el archivo y los "
-"diagnósticos de documentos abajo."
+"diagnósticos de documentos abajo. Una vez corregida una causa local (por "
+"ejemplo, el RUT de la compañía o un esquema faltante), use Procesar de "
+"nuevo: este intento se conserva sin cambios."
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__schema_state__not_checked
@@ -753,6 +763,12 @@ msgstr "Solo un gestor de DTE puede preparar una respuesta a un DTE recibido."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid "Only a DTE manager can process incoming DTEs again."
+msgstr "Solo un gestor de DTE puede procesar de nuevo DTE recibidos."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox/models/incoming_document.py:0
 msgid "Only a DTE manager can review incoming DTEs."
 msgstr "Solo un gestor de DTE puede revisar DTE recibidos."
@@ -781,6 +797,12 @@ msgstr "Solo una respuesta pendiente puede enviarse."
 #: code:addons/l10n_cl_dte_inbox/models/incoming_response.py:0
 msgid "Only a reviewed incoming DTE can have a response."
 msgstr "Solo un DTE recibido revisado puede tener una respuesta."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid "Only an invalid file can be processed again."
+msgstr "Solo un archivo inválido puede procesarse de nuevo."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -848,6 +870,11 @@ msgstr "Preparar respuesta a DTE recibido"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_document_view_form
 msgid "Prepare Response"
 msgstr "Preparar respuesta"
+
+#. module: l10n_cl_dte_inbox
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_inbox.incoming_import_view_form
+msgid "Process Again"
+msgstr "Procesar de nuevo"
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.fields.selection,name:l10n_cl_dte_inbox.selection__l10n_cl_incoming_dte__sii_environment__production
@@ -959,6 +986,11 @@ msgstr "Respuestas"
 #: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import_line__result
 msgid "Result"
 msgstr "Resultado"
+
+#. module: l10n_cl_dte_inbox
+#: model:ir.model.fields,field_description:l10n_cl_dte_inbox.field_l10n_cl_incoming_dte_import__retry_of_id
+msgid "Retry Of"
+msgstr "Reintento de"
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
@@ -1203,6 +1235,16 @@ msgstr "Los subtotales del sobre no coinciden con sus DTE."
 
 #. module: l10n_cl_dte_inbox
 #. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid ""
+"The file is still invalid for the same reasons. Fix the causes shown in its "
+"diagnostics before processing it again."
+msgstr ""
+"El archivo sigue siendo inválido por los mismos motivos. Corrija las causas "
+"indicadas en sus diagnósticos antes de procesarlo de nuevo."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid ""
 "The file re-wraps the original envelope; only the original envelope and its "
@@ -1275,6 +1317,16 @@ msgid "This DTE identity already exists with different signed XML."
 msgstr "Esta identidad de DTE ya existe con un XML firmado distinto."
 
 #. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/models/incoming_import.py:0
+msgid ""
+"This file was received in the %(file)s SII environment and %(company)s now "
+"works in the %(current)s SII environment; it cannot be processed again."
+msgstr ""
+"Este archivo se recibió en el entorno del SII %(file)s y %(company)s ahora "
+"trabaja en el entorno del SII %(current)s; no puede procesarse de nuevo."
+
+#. module: l10n_cl_dte_inbox
 #: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_incoming_identity_company_environment_uniq
 msgid "This incoming DTE identity is already registered."
 msgstr "Esta identidad de DTE recibido ya está registrada."
@@ -1283,11 +1335,6 @@ msgstr "Esta identidad de DTE recibido ya está registrada."
 #: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_response_response_idempotency_uniq
 msgid "This incoming DTE response is already prepared."
 msgstr "Esta respuesta a DTE recibido ya está preparada."
-
-#. module: l10n_cl_dte_inbox
-#: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_import_incoming_import_digest_uniq
-msgid "This incoming XML file is already registered."
-msgstr "Este archivo XML recibido ya está registrado."
 
 #. module: l10n_cl_dte_inbox
 #: model:ir.model.constraint,message:l10n_cl_dte_inbox.constraint_l10n_cl_incoming_dte_incoming_xml_company_environment_uniq
