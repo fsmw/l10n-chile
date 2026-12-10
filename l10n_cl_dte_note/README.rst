@@ -47,6 +47,13 @@ by the same company and receiver. Supported credit references are types
 33, 34, 39, 41 and 61; debit notes support invoices 33/34 and
 cancellation of an accepted type 61.
 
+A note on an invoice issued in another currency keeps the invoice
+currency and its exchange rate, whatever the note date (also when the
+date of a draft note changes); a note whose rate was changed by hand is
+refused. Like the invoice, it is issued in pesos from the
+company-currency side of its entry. A goods return keeps the original
+price in the invoice currency and the peso unit price of the invoice.
+
 Create the credit or debit note using the standard Odoo accounting
 wizard. The note retains one referenced DTE, its fiscal reason,
 operation and original line ordinals. Publish the accounting move, then

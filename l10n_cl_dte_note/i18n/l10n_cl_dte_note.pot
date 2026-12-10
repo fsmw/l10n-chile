@@ -32,6 +32,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid ""
+"A DTE note in %(currency)s must use the currency and the exchange rate of "
+"the referenced invoice."
+msgstr ""
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
 msgid "A DTE note line supports one additional SII tax."
 msgstr ""
@@ -352,14 +360,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid "DTE notes require CLP and the Demo, Certification or Production mode."
+#: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
+msgid "DTE notes require a Demo, Certification or Production source."
 msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
-msgid "DTE notes require a Demo, Certification or Production source."
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "DTE notes require the Demo, Certification or Production mode."
 msgstr ""
 
 #. module: l10n_cl_dte_note

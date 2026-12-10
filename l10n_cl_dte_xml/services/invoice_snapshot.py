@@ -331,16 +331,18 @@ class InvoiceSnapshotService:
         subtotal = self._integer_amount(-line.balance, "invoice line subtotal")
         if line.currency_id == line.company_currency_id:
             return subtotal, self._decimal_text(line.price_unit)
-        quantity = self._decimal(line.quantity)
-        discount = self._decimal(line.discount)
+        return subtotal, self.peso_unit_price(subtotal, line.quantity, line.discount)
+
+    def peso_unit_price(self, subtotal, quantity, discount):
+        """Return the unit price in pesos that gives ``subtotal`` for a line."""
+        quantity = self._decimal(quantity)
+        discount = self._decimal(discount)
         if not quantity or discount >= 100:
             raise ValidationError(
                 _("A foreign-currency line needs a quantity and a price.")
             )
         gross = Decimal(subtotal) / (1 - discount / 100)
-        return subtotal, self._decimal_text(
-            (gross / quantity).quantize(Decimal("0.000001"))
-        )
+        return self._decimal_text((gross / quantity).quantize(Decimal("0.000001")))
 
     def _other_currency(self, move, additional_taxes):
         """Return the OtraMoneda totals for an invoice in another currency."""
