@@ -14,6 +14,9 @@ from odoo.addons.l10n_cl_dte_gateway.services.envelope_composer import (
 )
 
 TEMPLATE = "l10n_cl_dte_delivery.mail_template_dte_delivery"
+# Boletas are not exchanged between taxpayers and the EnvioDTE schema has no
+# room for them: the customer receives the signed boleta itself.
+BOLETA_CODES = frozenset({"39", "41"})
 
 
 class AccountMove(models.Model):
@@ -59,23 +62,37 @@ class AccountMove(models.Model):
         return partner.l10n_cl_dte_email or self.partner_id.email or partner.email
 
     def _dte_delivery_xml(self, document):
-        """Return the receiver's EnvioDTE, or the signed DTE outside SII modes."""
+        """Return the receiver's EnvioDTE, or the signed DTE itself.
+
+        The signed DTE is delivered as is outside the SII modes and for
+        boletas, which never travel in an EnvioDTE.
+        """
         artifact = document._get_signed_artifact()
         artifact.action_verify_integrity()
         signed = base64.b64decode(
             artifact.with_context(bin_size=False).content, validate=True
         )
         company = self.company_id.sudo()
-        if document.sii_environment not in {"certification", "production"}:
+        environment = document.sii_environment
+        if (
+            environment not in {"certification", "production"}
+            or document.document_code in BOLETA_CODES
+        ):
             return signed
+        certification = environment == "certification"
         return SiiEnvelopeComposer().compose(
             company,
             [signed],
             {
                 "id": "SetDTE-" + uuid.uuid4().hex,
                 "sender_vat": company.dte_sii_sender_vat,
-                "resolution_number": company.dte_sii_resolution_number,
-                "resolution_date": company.dte_sii_resolution_date,
+                # SII certification envelopes always declare resolution 0.
+                "resolution_number": "0"
+                if certification
+                else company.dte_sii_resolution_number,
+                "resolution_date": company.dte_certification_resolution_date
+                if certification
+                else company.dte_sii_resolution_date,
             },
             environment=document.sii_environment,
             receiver_vat=self.partner_id.commercial_partner_id.vat,
