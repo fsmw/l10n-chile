@@ -139,6 +139,22 @@ class TestEmailedResponses(ReceiverEventsCase):
         self.assertIn("11111111-1", foreign.diagnostics)
         self.assertFalse(self.env["l10n_cl.dte.receiver.event"].search([]))
 
+    def test_response_matches_the_dte_of_the_current_environment(self):
+        older, _move = self.issued_document(folio=606)
+        # A Certification DTE that reused folio 606 in another environment.
+        self.env.cr.execute(
+            "UPDATE l10n_cl_electronic_document SET sii_environment = 'demo' "
+            "WHERE id = %s",
+            [older.id],
+        )
+        older.invalidate_recordset(["sii_environment"])
+        current, _move = self.issued_document(folio=606)
+
+        response = self.responses._import_xml(self.respuesta_dte(606), "r.xml")
+
+        self.assertEqual(response.document_ids, current)
+        self.assertFalse(older.receiver_event_ids)
+
     def test_bad_signature_is_refused(self):
         document, _move = self.issued_document(folio=606)
         forged = self.respuesta_dte(606, state="2").replace(

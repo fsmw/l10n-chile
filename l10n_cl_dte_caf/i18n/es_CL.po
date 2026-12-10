@@ -578,6 +578,7 @@ msgstr "Firma verificada"
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__sii_environment
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_folio__sii_environment
 msgid "Sii Environment"
 msgstr "Entorno del SII"
 
@@ -834,9 +835,12 @@ msgstr "Este folio ya está registrado para el CAF."
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.constraint,message:l10n_cl_dte_caf.constraint_l10n_cl_caf_folio_folio_company_type_number_uniq
-msgid "This folio is already recorded for the company and document type."
+msgid ""
+"This folio is already recorded for the company, SII environment and document"
+" type."
 msgstr ""
-"Este folio ya está registrado para la compañía y el tipo de documento."
+"Este folio ya está registrado para la compañía, el entorno del SII y el tipo"
+" de documento."
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.constraint,message:l10n_cl_dte_caf.constraint_l10n_cl_caf_folio_folio_reservation_key_uniq

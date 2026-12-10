@@ -20,8 +20,9 @@ class CafFolio(models.Model):
         ),
         (
             "folio_company_type_number_uniq",
-            "unique(company_id, document_code, number)",
-            "This folio is already recorded for the company and document type.",
+            "unique(company_id, sii_environment, document_code, number)",
+            "This folio is already recorded for the company, SII environment and "
+            "document type.",
         ),
         (
             "folio_document_uniq",
@@ -43,6 +44,10 @@ class CafFolio(models.Model):
     )
     document_code = fields.Char(
         related="authorization_id.document_code", store=True, index=True
+    )
+    # Each SII environment numbers its folios independently.
+    sii_environment = fields.Selection(
+        related="authorization_id.sii_environment", store=True, index=True
     )
     number = fields.Integer(required=True, index=True, copy=False)
     document_id = fields.Many2one(
@@ -255,10 +260,16 @@ class CafAuthorization(models.Model):
         self.ensure_one()
         self.env.cr.execute(
             """SELECT number FROM l10n_cl_caf_folio
-               WHERE company_id = %s AND document_code = %s
-                 AND number BETWEEN %s AND %s
+               WHERE company_id = %s AND sii_environment = %s
+                 AND document_code = %s AND number BETWEEN %s AND %s
                ORDER BY number""",
-            [self.company_id.id, self.document_code, self.folio_start, self.folio_end],
+            [
+                self.company_id.id,
+                self.sii_environment,
+                self.document_code,
+                self.folio_start,
+                self.folio_end,
+            ],
         )
         candidate = self.folio_start
         for (reserved_number,) in self.env.cr.fetchall():

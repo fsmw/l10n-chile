@@ -95,6 +95,32 @@ class TestRcvMatching(RcvMatchingTestCase):
         self.assertFalse(document.move_id)
         self.assertEqual(document.reconciliation_state, "missing")
 
+    def test_sale_ignores_a_dte_of_another_environment(self):
+        invoice = self._invoice()
+        dte = self.env["l10n_cl.electronic.document"].create(
+            {
+                "name": "Synthetic DTE of another environment",
+                "company_id": self.company.id,
+                "document_code": "33",
+                "source_key": f"account.move,{invoice.id}",
+                "source_move_id": invoice.id,
+            }
+        )
+        # Folio 4343 was issued in Certification before the company moved on.
+        self.env.cr.execute(
+            "UPDATE l10n_cl_electronic_document SET folio = 4343, "
+            "fiscal_state = 'accepted', sii_environment = 'certification' "
+            "WHERE id = %s",
+            [dte.id],
+        )
+        dte.invalidate_recordset()
+        sync = self._read(
+            [self._section([self._row(4343, CUSTOMER_RUT)])], operation="sale"
+        )
+        document = self._document(sync, 4343)
+        self.assertFalse(document.move_id)
+        self.assertEqual(document.reconciliation_state, "missing")
+
     def test_amount_mismatch_is_reported(self):
         bill = self._bill("940")
         row = self._row(940, SUPPLIER_RUT, net=1100, vat_amount=209)

@@ -29,3 +29,9 @@ payment method are required; an anonymous receiver is rejected.
 The generated trust key, CAF private key, and signing certificate are synthetic
 local test material. Never use them in Certification or Production. Those modes
 remain unavailable until their real SII transport adapters are installed.
+
+The SII numbers the folios of each mode independently, so after Certification
+the first Production folios repeat numbers already issued. An accounting journal
+keeps one number per posted entry: issue the documents of each SII mode from
+their own sales journal. Issuing a folio that a posted entry of the same journal
+already carries is refused before anything is recorded.
