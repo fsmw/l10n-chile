@@ -145,6 +145,25 @@ class AccountMove(models.Model):
             "dte_note_reason": reason,
         }
 
+    @api.depends("dte_note_target_document_id")
+    def _compute_invoice_currency_rate(self):
+        """Keep the exchange rate of the adjusted invoice on its DTE notes.
+
+        A note in the invoice's foreign currency is issued in pesos at the
+        invoice's rate, whatever the note date.
+        """
+        res = super()._compute_invoice_currency_rate()
+        for move in self:
+            target = move.dte_note_target_document_id
+            root_move = (target.note_root_document_id or target).source_move_id
+            if (
+                root_move
+                and move.currency_id != move.company_id.currency_id
+                and move.currency_id == root_move.currency_id
+            ):
+                move.invoice_currency_rate = root_move.invoice_currency_rate
+        return res
+
     def _get_dte_adjustment_action(self, kind):
         """Extension point for an authorized export adjustment modal."""
         self.ensure_one()

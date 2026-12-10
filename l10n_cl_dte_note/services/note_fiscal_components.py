@@ -33,6 +33,7 @@ from odoo.exceptions import ValidationError
 from odoo.addons.l10n_cl_dte_xml.services.invoice_snapshot import InvoiceSnapshotService
 
 from .note_adjustment import NoteAdjustmentService
+from .note_currency import peso_subtotal
 
 
 def decimal_text(value):
@@ -273,7 +274,7 @@ class NoteFiscalComponents:
                         "A note global discount supports only 19% VAT or no tax."
                     )
                 )
-            value = self.math.integer(-line.price_subtotal, self.env._("discount"))
+            value = self.math.integer(-peso_subtotal(line), self.env._("discount"))
             result.append(
                 {
                     "description": (line.name or self.env._("Discount")).strip()[:45],

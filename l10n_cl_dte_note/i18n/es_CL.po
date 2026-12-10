@@ -41,6 +41,16 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid ""
+"A DTE note in %(currency)s must use the currency and the exchange rate of "
+"the referenced invoice."
+msgstr ""
+"Una nota DTE en %(currency)s debe usar la moneda y el tipo de cambio de la "
+"factura referenciada."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_fiscal_components.py:0
 msgid "A DTE note line supports one additional SII tax."
 msgstr "Una línea de nota DTE admite un impuesto adicional del SII."
@@ -394,17 +404,16 @@ msgstr ""
 
 #. module: l10n_cl_dte_note
 #. odoo-python
-#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
-msgid "DTE notes require CLP and the Demo, Certification or Production mode."
-msgstr ""
-"Las notas DTE requieren CLP y el modo Demo, Certificación o Producción."
-
-#. module: l10n_cl_dte_note
-#. odoo-python
 #: code:addons/l10n_cl_dte_note/models/electronic_document.py:0
 msgid "DTE notes require a Demo, Certification or Production source."
 msgstr ""
 "Las notas DTE requieren un origen en modo Demo, Certificación o Producción."
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "DTE notes require the Demo, Certification or Production mode."
+msgstr "Las notas DTE requieren el modo Demo, Certificación o Producción."
 
 #. module: l10n_cl_dte_note
 #. odoo-python

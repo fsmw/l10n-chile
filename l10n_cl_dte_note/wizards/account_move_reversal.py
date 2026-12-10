@@ -6,6 +6,7 @@ from decimal import Decimal
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from ..services.note_currency import peso_subtotal
 from ..services.note_reference_service import NoteReferenceService
 
 
@@ -62,7 +63,7 @@ class AccountMoveReversal(models.TransientModel):
         snapshot = NoteReferenceService(move.env).read_original_snapshot(target)
         source_lines = self._dte_detail_lines(move, snapshot)
         discounts = sorted(
-            int(-line.price_subtotal)
+            int(-peso_subtotal(line))
             for line in move.invoice_line_ids - source_lines
             if line.display_type == "product"
         )
@@ -73,7 +74,7 @@ class AccountMoveReversal(models.TransientModel):
                 _("The accounting lines no longer match the immutable DTE snapshot.")
             )
         for line, fiscal_line in zip(source_lines, snapshot["lines"], strict=True):
-            if Decimal(str(line.price_subtotal)) != Decimal(
+            if Decimal(str(peso_subtotal(line))) != Decimal(
                 str(fiscal_line["subtotal"])
             ):
                 raise ValidationError(

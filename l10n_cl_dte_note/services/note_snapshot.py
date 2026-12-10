@@ -14,6 +14,7 @@ from odoo.exceptions import ValidationError
 from odoo.addons.l10n_cl_dte_xml.services.invoice_snapshot import InvoiceSnapshotService
 
 from .note_adjustment import NoteAdjustmentService
+from .note_currency import is_foreign, peso_amount, peso_subtotal, peso_tax, peso_total
 from .note_fiscal_components import NoteFiscalComponents
 from .note_reference_service import NoteReferenceService
 
@@ -47,20 +48,20 @@ class NoteSnapshotService:
             )
         certification_case = bool(certification_line)
         environment = move.company_id.dte_sii_environment
-        if move.currency_id.name != "CLP" or (
+        if (
             environment not in NoteReferenceService.ORDINARY_ENVIRONMENTS
             and not certification_case
         ):
             raise ValidationError(
                 move.env._(
-                    "DTE notes require CLP and the Demo, Certification or "
-                    "Production mode."
+                    "DTE notes require the Demo, Certification or Production mode."
                 )
             )
         self._check_note_operator(move)
         reference_service = NoteReferenceService(move.env)
         target = move.dte_note_target_document_id
         root = reference_service.validate_reference(move, target)
+        self._check_note_currency(move, root)
         reason = (move.dte_note_reason or "").strip()
         if not reason or len(reason) > 90:
             raise ValidationError(
@@ -411,13 +412,16 @@ class NoteSnapshotService:
         discount_lines = components.discount_lines(move, source_snapshot)
         rates = components.source_rates(source_snapshot)
         seen_ordinals = set()
+        source_lines = self._source_detail_lines(move, source_snapshot)
         result = [
-            self._line_effect(move, line, lines_by_number, rates, seen_ordinals)
+            self._line_effect(
+                move, line, lines_by_number, rates, seen_ordinals, source_lines
+            )
             for line in lines - discount_lines
         ]
         self._apply_global_discounts(move, result, discount_lines, source_snapshot)
         additional = self._apply_additional_taxes(move, result, rates)
-        tax_total = self._integer(move.amount_tax, move.env._("tax amount"))
+        tax_total = self._integer(peso_tax(move), move.env._("tax amount"))
         additional_total = sum(item["amount"] for item in additional)
         vat = NoteAdjustmentService(move.env).allocate_vat(
             tax_total - additional_total, result, weight_key="net"
@@ -456,7 +460,9 @@ class NoteSnapshotService:
             )
         )
 
-    def _line_effect(self, move, line, lines_by_number, rates, seen_ordinals):
+    def _line_effect(
+        self, move, line, lines_by_number, rates, seen_ordinals, source_lines=None
+    ):
         """Validate one note detail against its original line and describe it."""
         ordinal = line.dte_note_origin_line_number
         if ordinal < 1 or ordinal not in lines_by_number:
@@ -470,17 +476,19 @@ class NoteSnapshotService:
                 move.env._("Use one accounting detail for each original DTE line.")
             )
         seen_ordinals.add(ordinal)
-        subtotal = self._integer(line.price_subtotal, move.env._("line amount"))
+        subtotal = self._integer(peso_subtotal(line), move.env._("line amount"))
         if subtotal <= 0:
             raise ValidationError(move.env._("Note detail amounts must be positive."))
         original = lines_by_number[ordinal]
-        self._check_line_operation(move, line, original)
+        source_line = (source_lines or {}).get(ordinal)
+        self._check_line_operation(move, line, original, source_line)
         is_exempt = bool(original.get("exempt"))
         code = NoteFiscalComponents(move.env).line_additional_code(
             line, original, rates
         )
         line_vat = self._integer(
-            line.price_total - line.price_subtotal, move.env._("line VAT")
+            peso_amount(move, line.price_total - line.price_subtotal),
+            move.env._("line VAT"),
         )
         if is_exempt and line_vat:
             raise ValidationError(move.env._("An exempt note line cannot include VAT."))
@@ -490,7 +498,9 @@ class NoteSnapshotService:
             "name": (original.get("name") or "")[:80],
             "description": (line.name or original.get("description") or "")[:1000],
             "quantity": format(Decimal(str(line.quantity)).normalize(), "f"),
-            "unit_price": format(Decimal(str(line.price_unit)).normalize(), "f"),
+            "unit_price": self._peso_unit_price(
+                move, line, original, source_line, subtotal
+            ),
             "discount_percent": format(Decimal(str(line.discount)).normalize(), "f")
             if line.discount
             else None,
@@ -508,11 +518,16 @@ class NoteSnapshotService:
             effect["additional_tax_code"] = code
         return effect
 
-    def _check_line_operation(self, move, line, original):
+    def _check_line_operation(self, move, line, original, source_line=None):
         original_quantity = Decimal(str(original.get("quantity") or "0"))
         quantity = Decimal(str(line.quantity))
         unit_price = Decimal(str(line.price_unit))
         original_unit_price = Decimal(str(original.get("unit_price") or "0"))
+        if is_foreign(move):
+            # The snapshot holds peso prices; compare in the note currency.
+            original_unit_price = (
+                Decimal(str(source_line.price_unit)) if source_line else None
+            )
         discount = Decimal(str(line.discount or 0))
         original_discount = Decimal(str(original.get("discount_percent") or 0))
         if move.dte_note_operation == "return" and (
@@ -530,6 +545,63 @@ class NoteSnapshotService:
             raise ValidationError(
                 move.env._("An amount correction cannot change the original quantity.")
             )
+
+    def _check_note_currency(self, move, root):
+        """A note in another currency uses the currency and rate of its root."""
+        if not is_foreign(move):
+            return
+        root_move = root.source_move_id
+        if (
+            not (move.currency_id.l10n_cl_short_name or "").strip()
+            or root_move.currency_id != move.currency_id
+            or move.invoice_currency_rate != root_move.invoice_currency_rate
+        ):
+            raise ValidationError(
+                move.env._(
+                    "A DTE note in %(currency)s must use the currency and the "
+                    "exchange rate of the referenced invoice."
+                )
+                % {"currency": move.currency_id.name}
+            )
+
+    @staticmethod
+    def _source_detail_lines(move, source_snapshot):
+        """Return the referenced document's detail lines by DTE ordinal."""
+        source = move.dte_note_target_document_id.source_move_id
+        lines = source.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        )
+        if any(lines.mapped("dte_note_origin_line_number")):
+            return {
+                line.dte_note_origin_line_number: line
+                for line in lines
+                if line.dte_note_origin_line_number
+            }
+        if source_snapshot.get("global_discounts"):
+            lines = lines.filtered(lambda line: line.price_subtotal >= 0)
+        return dict(enumerate(lines, start=1))
+
+    @staticmethod
+    def _peso_unit_price(move, line, original, source_line, subtotal):
+        """Unit price of a note detail; in pesos for another currency.
+
+        A foreign-currency detail that keeps the referenced price and discount
+        keeps its peso unit price; any other derives it from its peso amount
+        as the invoice does.
+        """
+        if not is_foreign(move):
+            return format(Decimal(str(line.price_unit)).normalize(), "f")
+        if (
+            source_line
+            and original.get("unit_price")
+            and Decimal(str(line.price_unit)) == Decimal(str(source_line.price_unit))
+            and Decimal(str(line.discount or 0))
+            == Decimal(str(original.get("discount_percent") or 0))
+        ):
+            return original["unit_price"]
+        return InvoiceSnapshotService().peso_unit_price(
+            subtotal, line.quantity, line.discount
+        )
 
     def _apply_global_discounts(self, move, effects, discount_lines, snapshot):
         """Allocate the referenced global discounts to the note details."""
@@ -633,9 +705,9 @@ class NoteSnapshotService:
             amount_values["additional"] = int(additional_total)
             amount_values["additional_taxes"] = additional
         if amount_values["total"] != self._integer(
-            move.amount_total, move.env._("total amount")
+            peso_total(move), move.env._("total amount")
         ) or vat + additional_total != self._integer(
-            move.amount_tax, move.env._("tax amount")
+            peso_tax(move), move.env._("tax amount")
         ):
             raise ValidationError(
                 move.env._(
