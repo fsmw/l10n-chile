@@ -1132,6 +1132,16 @@ msgstr "La estructura de firma del DTE no es compatible."
 #. module: l10n_cl_dte_inbox
 #. odoo-python
 #: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
+msgid ""
+"The DTE was stamped with an SII Certification CAF and has no fiscal value in"
+" Production."
+msgstr ""
+"El DTE fue timbrado con un CAF del entorno de certificación del SII y no "
+"tiene valor tributario en producción."
+
+#. module: l10n_cl_dte_inbox
+#. odoo-python
+#: code:addons/l10n_cl_dte_inbox/services/incoming_validation.py:0
 msgid "The TED CAF does not match the issuer, type or folio."
 msgstr "El CAF del TED no coincide con el emisor, el tipo ni el folio."
 
