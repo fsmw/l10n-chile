@@ -70,14 +70,20 @@ class DteDispatch(models.Model):
         if document.sii_environment not in {"certification", "production"}:
             return signed
         company = self.company_id.sudo()
+        certification = document.sii_environment == "certification"
         return SiiEnvelopeComposer().compose(
             company,
             [signed],
             {
                 "id": "SetDTE-" + uuid.uuid4().hex,
                 "sender_vat": company.dte_sii_sender_vat,
-                "resolution_number": company.dte_sii_resolution_number,
-                "resolution_date": company.dte_sii_resolution_date,
+                # SII certification envelopes always declare resolution 0.
+                "resolution_number": "0"
+                if certification
+                else company.dte_sii_resolution_number,
+                "resolution_date": company.dte_certification_resolution_date
+                if certification
+                else company.dte_sii_resolution_date,
             },
             environment=document.sii_environment,
             receiver_vat=self.partner_id.commercial_partner_id.vat,
