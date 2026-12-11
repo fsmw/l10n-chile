@@ -370,13 +370,26 @@ ul.auto-toc {
 !! source digest: sha256:167bab7b815742e5662c2cc11ffc5d0d6267a0bac260294e71b3ebb921babb10
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Alpha" src="https://img.shields.io/badge/maturity-Alpha-red.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/licence-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/l10n-chile/tree/18.0/l10n_cl_dte_export"><img alt="OCA/l10n-chile" src="https://img.shields.io/badge/github-OCA%2Fl10n--chile-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/l10n-chile-18-0/l10n-chile-18-0-l10n_cl_dte_export"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/l10n-chile&amp;target_branch=18.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>Alpha foundation for Chilean export DTEs (110/111/112). This release
-provides the shared customs code catalog and initial source inputs;
-export issuance and adjustments are not enabled yet.</p>
-<p>Seven categories cover sale modes, sale clauses, transport modes, ports,
-packages, weight units and export payment methods. Numeric limits follow
-the bundled SII Exportaciones schema. No official codes are seeded or
-downloaded.</p>
+<p>Chilean electronic export documents (DTE 110, 111 and 112) on top of
+<tt class="docutils literal">l10n_cl_dte_issuance</tt> and <tt class="docutils literal">l10n_cl_dte_note</tt>.</p>
+<p>This addon provides:</p>
+<ul class="simple">
+<li>a shared customs code catalog seeded with reference SNA/SII tables
+across seven categories (sale modes, sale clauses, transport modes,
+ports, packages, weight units and export payment methods),
+configurable by DTE Managers;</li>
+<li>export invoice and adjustment fields on <tt class="docutils literal">account.move</tt> (recipient
+identification, nationality, destination, service indicator, customs
+shipping/package lines and explicit CLP exchange rate for
+<tt class="docutils literal">OtraMoneda</tt>);</li>
+<li>immutable snapshot capture, SII <tt class="docutils literal">Exportaciones</tt> XML composition, CAF
+folio reservation, digital signature and SII submission for export
+invoices (110), export debit notes (111) and export credit notes
+(112);</li>
+<li>the export adjustment wizard and reference validation for full
+cancellations, amount adjustments and text corrections referencing an
+accepted export DTE.</li>
+</ul>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.
@@ -398,25 +411,39 @@ Only for development or testing purpose, do not use in production.
 </div>
 <div class="section" id="usage">
 <h1><a class="toc-backref" href="#toc-entry-1">Usage</a></h1>
-<p>DTE Managers with billing access configure the shared catalog from DTE
-Issuance &gt; Configuration &gt; Export Customs Codes. Enter the code,
-category, description, source URL and source date after checking the
-current public customs tables.</p>
+<p><strong>Customs code catalog</strong></p>
+<p>DTE Managers with billing access manage the shared catalog from <em>DTE
+Issuance &gt; Configuration &gt; Export Customs Codes</em>. Reference SNA/SII
+codes are seeded on installation and can be reviewed or extended with
+their code, category, description, source URL and source date.</p>
 <p>DTE users and billing users have read access. Managers can create, edit
 and archive entries, but cannot delete them. Archived codes cannot be
 used for new export snapshots. Configuration is shared across companies;
 a syntactically valid code is not proof of current official validity.</p>
-<p>The existing Accounting navigation requires billing access; the catalog
-ACLs also allow DTE-only roles through direct actions or integrations.</p>
-<p>Integrations can store service, recipient identification, nationality,
-destination and an explicit CLP exchange rate with date/source on
-accounting drafts. Editing requires accounting access and a DTE user
-(DTE Manager for types 111/112), an allowed company, and no linked DTE
-evidence, including archived evidence. Copies preserve recipient/service
-data but clear the exchange rate and its provenance. These initial
-fields do not enable issuance or validate fiscal completeness; customs
-inputs, source/line freezing and the export invoice UI follow
-separately.</p>
+<p><strong>Export invoices (DTE 110)</strong></p>
+<ol class="arabic simple">
+<li>Create a customer invoice in the export currency with document type
+<strong>110</strong> and no Chilean VAT on the lines.</li>
+<li>Complete the export tab on the draft invoice: service indicator,
+recipient identification, nationality and destination, customs
+shipping/package data (when goods are exported), and the explicit CLP
+exchange rate with its date and source.</li>
+<li>Post the invoice and issue the DTE. The module validates export
+completeness, freezes the immutable source snapshot, reserves a CAF
+110 folio, builds and signs the SII <tt class="docutils literal">Exportaciones</tt> XML, and
+submits it according to the company’s SII environment.</li>
+</ol>
+<p>Editing export fields requires accounting access and a DTE user (DTE
+Manager for types 111/112), an allowed company, and no linked DTE
+evidence, including archived evidence. Duplicating an invoice preserves
+recipient and service data but clears the exchange rate and its
+provenance.</p>
+<p><strong>Export credit and debit notes (DTE 112 / 111)</strong></p>
+<p>From an SII-accepted export invoice (110) or export credit note (112),
+launch the <strong>Create Export Adjustment</strong> wizard to draft a linked DTE 112
+or 111 for a full cancellation, an amount adjustment or a text
+correction. The module verifies the referenced document, currency,
+exchange rate and remaining adjustment capacity before issuing the note.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h1><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h1>

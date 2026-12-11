@@ -28,14 +28,26 @@ Chile - DTE Export Documents
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-Alpha foundation for Chilean export DTEs (110/111/112). This release
-provides the shared customs code catalog and initial source inputs;
-export issuance and adjustments are not enabled yet.
+Chilean electronic export documents (DTE 110, 111 and 112) on top of
+``l10n_cl_dte_issuance`` and ``l10n_cl_dte_note``.
 
-Seven categories cover sale modes, sale clauses, transport modes, ports,
-packages, weight units and export payment methods. Numeric limits follow
-the bundled SII Exportaciones schema. No official codes are seeded or
-downloaded.
+This addon provides:
+
+- a shared customs code catalog seeded with reference SNA/SII tables
+  across seven categories (sale modes, sale clauses, transport modes,
+  ports, packages, weight units and export payment methods),
+  configurable by DTE Managers;
+- export invoice and adjustment fields on ``account.move`` (recipient
+  identification, nationality, destination, service indicator, customs
+  shipping/package lines and explicit CLP exchange rate for
+  ``OtraMoneda``);
+- immutable snapshot capture, SII ``Exportaciones`` XML composition, CAF
+  folio reservation, digital signature and SII submission for export
+  invoices (110), export debit notes (111) and export credit notes
+  (112);
+- the export adjustment wizard and reference validation for full
+  cancellations, amount adjustments and text corrections referencing an
+  accepted export DTE.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -50,28 +62,44 @@ downloaded.
 Usage
 =====
 
-DTE Managers with billing access configure the shared catalog from DTE
-Issuance > Configuration > Export Customs Codes. Enter the code,
-category, description, source URL and source date after checking the
-current public customs tables.
+**Customs code catalog**
+
+DTE Managers with billing access manage the shared catalog from *DTE
+Issuance > Configuration > Export Customs Codes*. Reference SNA/SII
+codes are seeded on installation and can be reviewed or extended with
+their code, category, description, source URL and source date.
 
 DTE users and billing users have read access. Managers can create, edit
 and archive entries, but cannot delete them. Archived codes cannot be
 used for new export snapshots. Configuration is shared across companies;
 a syntactically valid code is not proof of current official validity.
 
-The existing Accounting navigation requires billing access; the catalog
-ACLs also allow DTE-only roles through direct actions or integrations.
+**Export invoices (DTE 110)**
 
-Integrations can store service, recipient identification, nationality,
-destination and an explicit CLP exchange rate with date/source on
-accounting drafts. Editing requires accounting access and a DTE user
-(DTE Manager for types 111/112), an allowed company, and no linked DTE
-evidence, including archived evidence. Copies preserve recipient/service
-data but clear the exchange rate and its provenance. These initial
-fields do not enable issuance or validate fiscal completeness; customs
-inputs, source/line freezing and the export invoice UI follow
-separately.
+1. Create a customer invoice in the export currency with document type
+   **110** and no Chilean VAT on the lines.
+2. Complete the export tab on the draft invoice: service indicator,
+   recipient identification, nationality and destination, customs
+   shipping/package data (when goods are exported), and the explicit CLP
+   exchange rate with its date and source.
+3. Post the invoice and issue the DTE. The module validates export
+   completeness, freezes the immutable source snapshot, reserves a CAF
+   110 folio, builds and signs the SII ``Exportaciones`` XML, and
+   submits it according to the company's SII environment.
+
+Editing export fields requires accounting access and a DTE user (DTE
+Manager for types 111/112), an allowed company, and no linked DTE
+evidence, including archived evidence. Duplicating an invoice preserves
+recipient and service data but clears the exchange rate and its
+provenance.
+
+**Export credit and debit notes (DTE 112 / 111)**
+
+From an SII-accepted export invoice (110) or export credit note (112),
+launch the **Create Export Adjustment** wizard to draft a linked DTE 112
+or 111 for a full cancellation, an amount adjustment or a text
+correction. The module verifies the referenced document, currency,
+exchange rate and remaining adjustment capacity before issuing the note.
 
 Bug Tracker
 ===========
