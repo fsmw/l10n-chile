@@ -112,6 +112,7 @@ class ReportDtePrintSample(models.AbstractModel):
                 "vat": _find_local_text(header, "IVA"),
                 "total": _find_local_text(header, "MntTotal"),
                 "environment": sample.document_id.sii_environment,
+                **sample.document_id._dte_print_resolution(),
                 "references": [
                     {
                         "document_code": _find_local_text(reference, "TpoDocRef"),

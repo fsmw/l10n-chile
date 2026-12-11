@@ -522,11 +522,6 @@ class AccountMove(models.Model):
             if header is not None
             else None
         )
-        resolution_date = (
-            company.dte_certification_resolution_date
-            if document.sii_environment == "certification"
-            else company.dte_sii_resolution_date
-        )
         return {
             "folio": document.folio,
             **(self._liquidation_print_values(header.getparent()) if document.document_code == "43" else {}),
@@ -534,12 +529,7 @@ class AccountMove(models.Model):
                if document.document_code in {"56", "61"}
                and document.note_root_document_id.document_code == "46" else {}),
             "barcode": render_ted_barcode(_extract_ted_bytes(signed)),
-            "resolution_number": (
-                "0"
-                if document.sii_environment == "certification"
-                else company.dte_sii_resolution_number or "0"
-            ),
-            "resolution_year": resolution_date.year if resolution_date else "",
+            **document._dte_print_resolution(),
             "is_demo": document.sii_environment == "demo",
             "issuer_activity": issuer_activity or company.partner_id.industry_id.name,
             "receiver_activity": receiver_activity or self.partner_id.industry_id.name,

@@ -154,3 +154,25 @@ class TestBoletaReceipt(DteReportTestCase, HttpCase):
         other_sample = self.create_sample(other)
         with self.assertRaisesRegex(ValidationError, "identity does not match"):
             other_sample._get_signed_xml()
+
+    def _thermal_receipt_text(self, sample):
+        html, _kind = self.env["ir.actions.report"]._render_qweb_html(
+            "l10n_cl_dte_report.boleta_receipt", sample.ids
+        )
+        return " ".join(html.decode().split())
+
+    def test_thermal_receipt_prints_the_sii_resolution(self):
+        self.company.sudo().write(
+            {
+                "dte_sii_resolution_number": "80",
+                "dte_sii_resolution_date": "2014-08-22",
+            }
+        )
+        sample = self._create_boleta_sample("39")
+        text = self._thermal_receipt_text(sample)
+        stamp = text.index("Timbre electrónico SII")
+        resolution = text.index("Res. N° 80 de 2014")
+        self.assertLess(stamp, resolution)
+        self.assertLess(resolution, text.index("Verifique en www.sii.cl"))
+        self.company.sudo().dte_sii_resolution_date = False
+        self.assertNotIn("Res. N°", self._thermal_receipt_text(sample))

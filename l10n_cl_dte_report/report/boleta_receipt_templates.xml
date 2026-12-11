@@ -141,8 +141,12 @@
                                         t-att-src="'data:image/png;base64,%s' % values['barcode']"
                                         alt="PDF417 TED"
                                     />
-                                    <p>Timbre electrónico SII<br
-                                    />Verifique en www.sii.cl</p>
+                                    <p>Timbre electrónico SII<br /><t
+                                        t-if="values['resolution_year']"
+                                    >Res. N° <t
+                                        t-out="values['resolution_number']"
+                                    /> de <t t-out="values['resolution_year']" /><br
+                                    /></t>Verifique en www.sii.cl</p>
                                 </div>
                             </div>
                         </div>

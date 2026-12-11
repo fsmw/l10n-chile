@@ -714,6 +714,11 @@ msgid "Res."
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Res. N°"
+msgstr ""
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.custom_header_dte_folio
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
 msgid "S.I.I. –"
@@ -897,7 +902,7 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Timbre electrónico SII<br/>Verifique en www.sii.cl"
+msgid "Timbre electrónico SII<br/>"
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -928,12 +933,18 @@ msgid "VAT on commissions and charges"
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Verifique en www.sii.cl"
+msgstr ""
+
+#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
 msgid "You cannot create samples for this company."
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "de"
 msgstr ""
