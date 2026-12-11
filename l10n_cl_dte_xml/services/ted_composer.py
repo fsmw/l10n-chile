@@ -9,6 +9,7 @@ from odoo.exceptions import ValidationError
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
 
 from .dte_wire_format import serialize_dd
+from .field_limits import fit_ted_receiver
 
 
 class DteTedComposer:
@@ -41,7 +42,7 @@ class DteTedComposer:
         caf_bytes = caf_authorization._decode_content(caf_authorization.caf_file)
         caf_fragment = _extract_caf_bytes(caf_bytes)
         issuer = snapshot["issuer"]
-        receiver = snapshot["receiver"]
+        receiver = fit_ted_receiver(snapshot["receiver"])
         totals = snapshot["totals"]
         first_line = snapshot["lines"][0]
         dd_xml = b"".join(

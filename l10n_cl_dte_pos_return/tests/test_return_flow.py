@@ -1,9 +1,14 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from unittest.mock import patch
 
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+
+from odoo.addons.l10n_cl_dte_issuance.services.dte_issuance_service import (
+    DteIssuanceService,
+)
 
 from .common import PosReturnCase
 
@@ -60,6 +65,27 @@ class TestPosReturnFlow(PosReturnCase):
         self.refund(original, 2)
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.refund(original)
+
+    def test_failed_credit_note_keeps_the_refund_atomic(self):
+        """A refund is never saved without its credit note, unlike a sale."""
+        original = self.sale()
+        sale_issue = self._issue
+        failure = "Synthetic credit note CAF failure"
+
+        def issue(service, source, adapter, code):
+            if code == "61":
+                raise UserError(failure)
+            return sale_issue(service, source, adapter, code)
+
+        count = self.env["pos.order"].search_count([])
+        with (
+            # PosReturnCase already patches the service; redirect that mock.
+            patch.object(DteIssuanceService.issue.mock, "side_effect", issue),
+            self.assertRaisesRegex(UserError, failure),
+            self.cr.savepoint(),
+        ):
+            self.refund(original)
+        self.assertEqual(self.env["pos.order"].search_count([]), count)
 
     def test_uuid_retry_has_one_return_document_and_payment(self):
         original = self.sale()

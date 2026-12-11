@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
-import re
 
 from lxml import etree
 
@@ -15,12 +14,23 @@ from odoo.addons.l10n_cl_dte_core.tools.xml_safety import (
     safe_xml_schema,
 )
 from odoo.addons.l10n_cl_dte_signing.services.signature_service import SignatureService
+from odoo.addons.l10n_cl_dte_xml.services.field_limits import (
+    fit_issuer,
+    fit_receiver,
+    fit_ted_receiver,
+)
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import (
     SII_NAMESPACE,
+    _extract_caf_bytes,
     _extract_dd_bytes,
 )
 
 BOLETA_DOCUMENT_CODES = frozenset({"39", "41"})
+# XML predefined entities the SII requires in TED text (Instructivo Tecnico
+# A.2.4). The quotes use the numeric form, as the invoice TED does.
+TED_TEXT_ENTITIES = str.maketrans(
+    {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&#34;", "'": "&#39;"}
+)
 
 
 class BoletaXmlComposer:
@@ -49,7 +59,7 @@ class BoletaXmlComposer:
             identification, "IndMntNeto", snapshot.get("net_amount_indicator")
         )
         _add_optional_text(identification, "MedioPago", snapshot.get("payment_method"))
-        issuer_data = snapshot["issuer"]
+        issuer_data = fit_issuer(snapshot["issuer"])
         issuer = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Emisor")
         for field, value in (
             ("RUTEmisor", issuer_data["vat"]),
@@ -64,7 +74,7 @@ class BoletaXmlComposer:
         ):
             _add_optional_text(issuer, xml_name, issuer_data.get(key))
 
-        receiver_data = snapshot["receiver"]
+        receiver_data = fit_receiver(snapshot["receiver"])
         receiver = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Receptor")
         _add_text(receiver, "RUTRecep", receiver_data["vat"])
         _add_optional_text(receiver, "CdgIntRecep", receiver_data.get("internal_code"))
@@ -94,10 +104,19 @@ class BoletaXmlComposer:
             _add_optional_text(detail, "DscItem", line_data.get("description"))
             _add_text(detail, "QtyItem", line_data["quantity"])
             _add_optional_text(detail, "UnmdItem", line_data.get("uom"))
-            _add_text(detail, "PrcItem", line_data["unit_price"])
+            # Snapshots taken before gross details existed keep their XML.
+            _add_text(
+                detail,
+                "PrcItem",
+                line_data.get("gross_unit_price") or line_data["unit_price"],
+            )
             if line_data.get("discount_percent"):
                 _add_text(detail, "DescuentoPct", line_data["discount_percent"])
-            _add_text(detail, "MontoItem", line_data["subtotal"])
+            _add_text(
+                detail,
+                "MontoItem",
+                line_data.get("gross_subtotal") or line_data["subtotal"],
+            )
         if snapshot.get("certification_case"):
             reference = etree.SubElement(document, f"{{{SII_NAMESPACE}}}Referencia")
             _add_text(reference, "NroLinRef", 1)
@@ -136,25 +155,35 @@ class BoletaXmlComposer:
             raise ValidationError(_("The snapshot and CAF companies do not match."))
         caf_authorization._check_caf_integrity()
         caf_content = caf_authorization._decode_content(caf_authorization.caf_file)
-        caf_element = _extract_caf(caf_content)
+        # The SII requires the CAF exactly as it issued it; parsing and
+        # serializing it again would rewrite its character references.
+        caf_bytes = _extract_caf_bytes(caf_content)
+        _check_caf_xml(caf_bytes)
         issuer = snapshot["issuer"]
-        receiver = snapshot["receiver"]
+        receiver = fit_ted_receiver(snapshot["receiver"])
         first_line = snapshot["lines"][0]
-        dd = etree.Element("DD")
-        for name, value in (
-            ("RE", issuer["vat"]),
-            ("TD", document_code),
-            ("F", folio),
-            ("FE", snapshot["issue_date"]),
-            ("RR", receiver["vat"]),
-            ("RSR", receiver["name"]),
-            ("MNT", snapshot["totals"]["total"]),
-            ("IT1", first_line.get("description") or first_line["name"]),
-        ):
-            _add_plain_text(dd, name, value)
-        dd.append(caf_element)
-        _add_plain_text(dd, "TSTED", snapshot["ted_timestamp"])
-        dd_bytes = etree.tostring(dd, encoding="ISO-8859-1", xml_declaration=False)
+        dd_bytes = b"".join(
+            (
+                b"<DD>",
+                *(
+                    _ted_text(name, value)
+                    for name, value in (
+                        ("RE", issuer["vat"]),
+                        ("TD", document_code),
+                        ("F", folio),
+                        ("FE", snapshot["issue_date"]),
+                        ("RR", receiver["vat"]),
+                        ("RSR", receiver["name"]),
+                        ("MNT", snapshot["totals"]["total"]),
+                        # The first NmbItem, cut to the 40 characters of the schema.
+                        ("IT1", first_line["name"][:40].strip()),
+                    )
+                ),
+                caf_bytes,
+                _ted_text("TSTED", snapshot["ted_timestamp"]),
+                b"</DD>",
+            )
+        )
         frmt = SignatureService().sign_ted(
             caf_authorization.company_id, caf_authorization, dd_bytes
         )
@@ -222,20 +251,23 @@ def _add_optional_text(parent, name, value):
     return None
 
 
-def _add_plain_text(parent, name, value):
+def _ted_text(name, value):
+    """Serialize one TED text field with the entities the SII expects."""
     if value is None:
         raise ValidationError(_("The boleta TED field %s is required.") % name)
-    element = etree.SubElement(parent, name)
-    element.text = str(value)
-    return element
-
-
-def _extract_caf(caf_bytes):
-    match = re.search(rb"<CAF(?:\s[^>]*)?>.*?</CAF>", caf_bytes, flags=re.DOTALL)
-    if not match:
-        raise ValidationError(_("The validated CAF does not contain a CAF element."))
     try:
-        return safe_fromstring(match.group(0))
+        text = str(value).translate(TED_TEXT_ENTITIES).encode("ISO-8859-1")
+    except UnicodeEncodeError as error:
+        raise ValidationError(
+            _("Boleta text must be representable in ISO-8859-1.")
+        ) from error
+    tag = name.encode("ascii")
+    return b"<" + tag + b">" + text + b"</" + tag + b">"
+
+
+def _check_caf_xml(caf_bytes):
+    try:
+        safe_fromstring(caf_bytes)
     except etree.XMLSyntaxError as error:
         raise ValidationError(_("The CAF XML is malformed.")) from error
 

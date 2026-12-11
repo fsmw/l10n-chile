@@ -231,18 +231,23 @@ msgstr "Devoluciones de POS chilenas habilitadas"
 
 #. module: l10n_cl_dte_pos_return
 #. odoo-python
+#: code:addons/l10n_cl_dte_pos_return/models/pos_order.py:0
+msgid ""
+"Chilean POS returns are disabled for this POS session. A DTE manager can "
+"activate 'Enable Chilean POS Returns' on the company; it applies to POS "
+"sessions opened afterwards."
+msgstr ""
+"Las devoluciones de POS chilenas están deshabilitadas en esta sesión de POS."
+" Un administrador de DTE puede activar 'Habilitar devoluciones de POS "
+"chilenas' en la compañía; se aplica a las sesiones de POS que se abran "
+"después."
+
+#. module: l10n_cl_dte_pos_return
+#. odoo-python
 #: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
 msgid "Chilean POS returns are disabled for this company."
 msgstr ""
 "Las devoluciones de POS chilenas están deshabilitadas para esta empresa."
-
-#. module: l10n_cl_dte_pos_return
-#. odoo-python
-#: code:addons/l10n_cl_dte_pos_return/models/res_company.py:0
-msgid "Close all active POS sessions before changing the return policy."
-msgstr ""
-"Cierre todas las sesiones activas de POS antes de cambiar la política de "
-"devoluciones."
 
 #. module: l10n_cl_dte_pos_return
 #. odoo-python

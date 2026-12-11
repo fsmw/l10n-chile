@@ -1,8 +1,10 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from datetime import timedelta
 from unittest.mock import patch
 
+from odoo import fields
 from odoo.exceptions import ValidationError
 
 from ..services.caf_availability import available_folios
@@ -155,3 +157,78 @@ class TestCafReplenishment(CafRequestTestCase):
             self.rule(approval_mode="automatic")
         with self.assertRaises(ValidationError):
             self.rule(approval_mode="automatic", execution_user_id=self.dte_user.id)
+
+
+class TestCafReplenishmentExpiry(CafRequestTestCase):
+    """A CAF about to expire must not hide the need for the next one."""
+
+    def rule(self, **values):
+        return self.Rule.with_user(self.dte_manager).create(
+            {
+                "document_code": "33",
+                "environment": "certification",
+                "threshold": 3,
+                "request_quantity": 10,
+                **values,
+            }
+        )
+
+    def caf_expiring_in(self, days, folio_start=1, folio_end=50, document_code="33"):
+        # A credit document CAF is usable until FA + 179 days.
+        authorized = fields.Date.today() - timedelta(days=179 - days)
+        return self.import_caf(
+            folio_start, folio_end, document_code=document_code, date_from=authorized
+        )
+
+    def test_folios_expiring_within_the_margin_are_not_available(self):
+        caf = self.caf_expiring_in(9)
+        self.assertEqual(caf.date_to, fields.Date.today() + timedelta(days=9))
+        rule = self.rule()
+
+        self.assertEqual(rule.expiry_margin_days, 14)
+        self.assertEqual(rule.available_folios, 0)
+        with self.sii(*self.success()) as transport:
+            created = self.Rule._cron_scan_rules()
+        self.assertEqual(created.rule_id, rule)
+        self.assertEqual(created.state, "pending")
+        self.assertEqual(created.availability_snapshot, 0)
+        self.assertEqual(rule.last_scan_state, "queued")
+        self.assertEqual(rule.last_scan_available, 0)
+        self.assertFalse(transport.calls)
+
+    def test_folios_expiring_after_the_margin_are_available(self):
+        self.caf_expiring_in(30)
+        rule = self.rule()
+
+        self.assertEqual(rule.available_folios, 50)
+        self.assertFalse(self.Rule._cron_scan_rules())
+        self.assertEqual(rule.last_scan_state, "above_threshold")
+
+    def test_a_zero_margin_counts_folios_until_the_last_day(self):
+        self.caf_expiring_in(0)
+        rule = self.rule(expiry_margin_days=0)
+
+        self.assertEqual(rule.available_folios, 50)
+
+    def test_cafs_without_expiry_are_not_affected(self):
+        authorized = fields.Date.today() - timedelta(days=300)
+        self.import_caf(1, 50, document_code="39", date_from=authorized)
+        rule = self.rule(document_code="39")
+
+        self.assertEqual(rule.available_folios, 50)
+
+    def test_the_next_caf_ends_the_requests(self):
+        self.caf_expiring_in(9)
+        rule = self.rule()
+        self.assertEqual(rule.available_folios, 0)
+
+        self.import_caf(51, 100)
+        rule.invalidate_recordset(["available_folios"])
+
+        self.assertEqual(rule.available_folios, 50)
+        self.assertFalse(self.Rule._cron_scan_rules())
+        self.assertEqual(rule.last_scan_state, "above_threshold")
+
+    def test_negative_margin_is_refused(self):
+        with self.assertRaises(ValidationError):
+            self.rule(expiry_margin_days=-1)

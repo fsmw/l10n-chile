@@ -105,11 +105,6 @@ msgstr "Una o más muestras de impresión ya no existen."
 
 #. module: l10n_cl_dte_dispatch_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
-msgid "PDF417"
-msgstr "PDF417"
-
-#. module: l10n_cl_dte_dispatch_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_dispatch_report.dispatch_print
 msgid "Plate:"
 msgstr "Patente:"
 

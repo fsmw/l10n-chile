@@ -195,3 +195,27 @@ class TestDteIssuance(DteInvoiceTestCase):
         self.assertIn("900", invoice.name)
         self.assertEqual(first.state, "exhausted")
         self.assertEqual(later.state, "exhausted")
+
+    def test_long_receiver_master_data_is_issued_and_sent(self):
+        """Data longer than the SII schema allows reaches the SII queue."""
+        receiver = self.receiver.copy(
+            {
+                "name": "SOCIEDAD COMERCIAL & INVERSIONES LOS ANDES LIMITADA",
+                "state_id": self.env.ref("base.state_cl_06").id,
+                "l10n_cl_activity_description": (
+                    "VENTA AL POR MAYOR DE MATERIALES DE CONSTRUCCION Y FERRETERIA"
+                ),
+            }
+        )
+        invoice = self.make_invoice(partner=receiver)
+        self.validate_authorization(document_code="33", folio_start=630, folio_end=635)
+        self.create_signing_profile()
+
+        document = self._manager_invoice(invoice).issue_dte()
+
+        self.assertEqual(document.preparation_state, "queued")
+        submission = self.env["l10n_cl.electronic.submission"].search(
+            [("document_id", "=", document.id)]
+        )
+        submission._job_send_to_sii()
+        self.assertEqual(submission.state, "submitted")

@@ -1,5 +1,8 @@
 import base64
+import re
 
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding
 from lxml import etree
 
 from odoo.exceptions import AccessError, ValidationError
@@ -152,4 +155,23 @@ class TestSignatureService(SigningTestCase):
         self.assertEqual(
             _canonicalize(info, exclusive=True),
             b'<SignedInfo xmlns="urn:signature"><Reference></Reference></SignedInfo>',
+        )
+
+    def test_ted_signature_drops_only_the_blanks_between_tags(self):
+        """The SII removes what lies between tags and keeps each field's text."""
+        authorization = self.validate_authorization()
+        caf = re.search(
+            rb"<CAF.*?</CAF>", base64.b64decode(authorization.caf_file), re.S
+        ).group(0)
+        dd = (
+            b"<DD>\r\n\t<RE>76864280-K</RE>\r\n  <IT1>Aceite\n  Botella</IT1>\n  "
+            + caf
+            + b"\n</DD>"
+        )
+        frmt = SignatureService().sign_ted(self.company, authorization, dd)
+
+        sii_bytes = re.sub(rb">\s+<", b"><", dd)
+        self.assertIn(b"<IT1>Aceite\n  Botella</IT1>", sii_bytes)
+        self.caf_public_numbers.public_key().verify(
+            base64.b64decode(frmt), sii_bytes, padding.PKCS1v15(), hashes.SHA1()
         )

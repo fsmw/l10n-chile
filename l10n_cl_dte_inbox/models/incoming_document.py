@@ -7,8 +7,9 @@ import json
 import re
 
 from odoo import _, api, fields, models
+from odoo.addons.l10n_cl_dte_core.tools.concurrency import ConcurrentUpdateError
 from odoo.exceptions import AccessError, UserError, ValidationError
-from psycopg2.errors import SerializationFailure, UniqueViolation
+from psycopg2.errors import UniqueViolation
 
 from ..services.incoming_parser import parse_incoming_dte
 from ..services.incoming_validation import IncomingValidationService, normalize_vat
@@ -212,7 +213,7 @@ class IncomingDte(models.Model):
                     .with_user(self.env.user)
                 )
         except UniqueViolation as error:
-            raise SerializationFailure(
+            raise ConcurrentUpdateError(
                 "Retry concurrent incoming DTE import"
             ) from error
         record._create_event("imported", "", "received")

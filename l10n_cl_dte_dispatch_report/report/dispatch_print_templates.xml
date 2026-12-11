@@ -102,10 +102,9 @@
                                     t-out="guide['totals']['total']"
                                 /></strong>
                                 </p>
-                                <img
-                                    t-att-src="'data:image/png;base64,%s' % guide['barcode']"
-                                    alt="PDF417"
-                                />
+                                <t t-call="l10n_cl_dte_report.ted_barcode_image">
+                                    <t t-set="barcode" t-value="guide['barcode']" />
+                                </t>
                                 <p>Timbre Electrónico SII</p>
                             </div>
                         </div>

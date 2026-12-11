@@ -28,8 +28,84 @@ finally:
     if not _HAS_RESAMPLING:
         delattr(Image, "Resampling")
 
-encode = _pdf417gen.encode
+_pdf417_encoding = importlib.import_module("pdf417gen.encoding")
+encode_high = _pdf417_encoding.encode_high
+encode_rows = _pdf417_encoding.encode_rows
+compute_error_correction_code_words = importlib.import_module(
+    "pdf417gen.error_correction"
+).compute_error_correction_code_words
 render_image = _pdf417gen.render_image
+
+# SII Instructivo Técnico, Anexo 1, A.2.5: PDF417 in Byte Compaction Mode with
+# error correction level 5, rows three times as tall as a module is wide, and
+# a quiet zone of at least 0.25 inch on all four sides. Twelve data columns
+# keep the module wide enough on an 80 mm thermal receipt; the quiet zone is
+# part of the image so every printed layout keeps it.
+TED_COLUMNS = 12
+TED_SECURITY_LEVEL = 5
+TED_MIN_SECURITY_LEVEL = 2
+TED_MODULE_PIXELS = 3
+TED_ROW_RATIO = 3
+TED_QUIET_ZONE_MODULES = 38
+PDF417_MAX_CODEWORDS = 928
+PDF417_MAX_ROWS = 90
+PDF417_MIN_ROWS = 3
+PDF417_BASE = 900
+BYTE_LATCH = 901
+BYTE_LATCH_SIX = 924
+PADDING_CODEWORD = 900
+
+
+def _compact_bytes(payload):
+    """Return Byte Compaction Mode codewords, latch included."""
+    full_length = len(payload) - len(payload) % 6
+    words = [BYTE_LATCH_SIX if len(payload) % 6 == 0 else BYTE_LATCH]
+    for start in range(0, full_length, 6):
+        value = int.from_bytes(payload[start : start + 6], "big")
+        group = []
+        for _index in range(5):
+            value, word = divmod(value, PDF417_BASE)
+            group.append(word)
+        words.extend(reversed(group))
+    words.extend(payload[full_length:])
+    return words
+
+
+def _fits(words, security_level):
+    # Padding fills the last row, and the padded total must fit the symbol.
+    rows = -(-(len(words) + 1 + 2 ** (security_level + 1)) // TED_COLUMNS)
+    return rows * TED_COLUMNS <= PDF417_MAX_CODEWORDS and (
+        PDF417_MIN_ROWS <= rows <= PDF417_MAX_ROWS
+    )
+
+
+def _byte_mode_codewords(data_words, security_level):
+    ec_count = 2 ** (security_level + 1)
+    padding = (-(len(data_words) + 1 + ec_count)) % TED_COLUMNS
+    words = [len(data_words) + padding + 1, *data_words]
+    words += [PADDING_CODEWORD] * padding
+    return words + compute_error_correction_code_words(words, security_level)
+
+
+def ted_barcode_codewords(payload):
+    """Return the security level and codewords of the TED stamp.
+
+    Byte Compaction Mode at level 5 is used whenever it fits. A TED too large
+    for it keeps byte mode with less error correction, and a TED beyond byte
+    capacity uses automatic compaction, so an issued document stays printable.
+    """
+    data_words = _compact_bytes(payload)
+    for level in range(TED_SECURITY_LEVEL, TED_MIN_SECURITY_LEVEL - 1, -1):
+        if _fits(data_words, level):
+            return level, _byte_mode_codewords(data_words, level)
+    for level in range(TED_SECURITY_LEVEL, TED_MIN_SECURITY_LEVEL - 1, -1):
+        try:
+            words = encode_high(payload, TED_COLUMNS, level)
+        except ValueError:
+            continue
+        if len(words) <= PDF417_MAX_CODEWORDS:
+            return level, words
+    raise ValueError("The TED exceeds the PDF417 capacity.")
 
 
 def render_ted_barcode(ted):
@@ -37,11 +113,16 @@ def render_ted_barcode(ted):
     # Remove layout between elements and preserve text and signature wrapping.
     payload = re.sub(rb">\n[ \t]*<", b"><", ted)
     try:
+        level, words = ted_barcode_codewords(payload)
+        rows = [
+            words[start : start + TED_COLUMNS]
+            for start in range(0, len(words), TED_COLUMNS)
+        ]
         image = render_image(
-            encode(payload, columns=18, security_level=4),
-            scale=3,
-            ratio=3,
-            padding=8,
+            list(encode_rows(rows, TED_COLUMNS, level)),
+            scale=TED_MODULE_PIXELS,
+            ratio=TED_ROW_RATIO,
+            padding=TED_QUIET_ZONE_MODULES * TED_MODULE_PIXELS,
         )
         buffer = io.BytesIO()
         image.save(buffer, format="PNG", optimize=False)
@@ -112,6 +193,7 @@ class ReportDtePrintSample(models.AbstractModel):
                 "vat": _find_local_text(header, "IVA"),
                 "total": _find_local_text(header, "MntTotal"),
                 "environment": sample.document_id.sii_environment,
+                **sample.document_id._dte_print_resolution(),
                 "references": [
                     {
                         "document_code": _find_local_text(reference, "TpoDocRef"),

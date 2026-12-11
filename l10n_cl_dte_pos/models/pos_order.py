@@ -1,6 +1,8 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import logging
+
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
@@ -9,8 +11,12 @@ from odoo.addons.l10n_cl_dte_issuance.services.dte_issuance_service import (
 )
 
 from ..services.pos_boleta_issuance_adapter import PosBoletaIssuanceAdapter
+from ..services.pos_boleta_snapshot import PosBoletaSnapshotService
+
+_logger = logging.getLogger(__name__)
 
 _NATIVE_INVOICE = object()
+_RECEIPT_STATES = ("signed", "queued")
 
 
 class PosOrder(models.Model):
@@ -57,6 +63,33 @@ class PosOrder(models.Model):
         string="DTE Status",
         compute="_compute_dte_issuance_state",
         readonly=True,
+    )
+
+    dte_issuance_error = fields.Text(
+        string="DTE Issuance Error",
+        readonly=True,
+        copy=False,
+        help="Why the boleta of this paid order could not be issued yet. The "
+        "session cannot close until it is issued.",
+    )
+    # The POS receipt prints these values; the POS loads every order field.
+    dte_receipt_document_code = fields.Char(
+        string="Receipt DTE Type", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_folio = fields.Integer(
+        string="Receipt DTE Folio", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_barcode = fields.Char(
+        string="Receipt SII Stamp", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_resolution_number = fields.Char(
+        string="Receipt SII Resolution Number", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_resolution_year = fields.Char(
+        string="Receipt SII Resolution Year", compute="_compute_dte_receipt_stamp"
+    )
+    dte_receipt_environment = fields.Char(
+        string="Receipt SII Environment", compute="_compute_dte_receipt_stamp"
     )
 
     @api.depends("dte_document_ids", "account_move.dte_document_ids")
@@ -109,13 +142,117 @@ class PosOrder(models.Model):
                     documents.fiscal_state, "queued"
                 )
 
+    @api.depends(
+        "dte_related_document_ids.preparation_state",
+        "dte_related_document_ids.artifact_ids",
+    )
+    def _compute_dte_receipt_stamp(self):
+        """Give the POS receipt the folio and SII stamp of the issued boleta."""
+        for order in self:
+            order.update(order._get_dte_receipt_stamp_values())
+
+    def _get_dte_receipt_stamp_values(self):
+        """Return the receipt values; never raise, the sale is already saved."""
+        self.ensure_one()
+        values = {
+            "dte_receipt_document_code": False,
+            "dte_receipt_folio": 0,
+            "dte_receipt_barcode": False,
+            "dte_receipt_resolution_number": False,
+            "dte_receipt_resolution_year": False,
+            "dte_receipt_environment": False,
+        }
+        documents = (
+            self.sudo()
+            ._get_pos_dte_documents()
+            .filtered(
+                lambda document: document.document_code in {"39", "41"}
+                and document.preparation_state in _RECEIPT_STATES
+            )
+        )
+        if len(documents) != 1:
+            return values
+        resolution = documents._dte_print_resolution()
+        values.update(
+            {
+                "dte_receipt_document_code": documents.document_code,
+                "dte_receipt_folio": documents.folio,
+                "dte_receipt_resolution_number": resolution["resolution_number"],
+                "dte_receipt_resolution_year": str(resolution["resolution_year"])
+                or False,
+                "dte_receipt_environment": documents.sii_environment,
+            }
+        )
+        try:
+            values["dte_receipt_barcode"] = documents._dte_print_ted_barcode()
+        except (UserError, TypeError, ValueError):
+            _logger.warning(
+                "POS order %s: could not render the SII stamp of DTE %s.",
+                self.id,
+                documents.id,
+                exc_info=True,
+            )
+        return values
+
     def _process_saved_order(self, draft):
         """Issue only after the native paid-order processing succeeds."""
         self._check_pos_dte_order_before_processing(draft)
         result = super()._process_saved_order(draft)
         if not draft and self.state in {"paid", "invoiced"}:
-            self._issue_pos_boleta_if_required()
+            self._issue_pos_boleta_or_defer()
         return result
+
+    def _can_defer_pos_dte_issuance(self):
+        """Return whether a refused issuance may leave this paid order pending."""
+        self.ensure_one()
+        return True
+
+    def _issue_pos_boleta_or_defer(self):
+        """Issue the boleta, or keep the paid sale and its boleta pending.
+
+        Rolling back the sale would leave its payment only in the POS
+        browser, which later books it again in another session.
+        """
+        self.ensure_one()
+        if not self._can_defer_pos_dte_issuance():
+            return self._issue_pos_boleta_if_required()
+        return self._try_issue_pos_boleta()
+
+    def _try_issue_pos_boleta(self):
+        """Issue in a savepoint; record a refusal on the order instead of raising.
+
+        Only user errors are recorded. Any other error, such as a database
+        conflict while reserving the folio, rolls back the whole request.
+        """
+        self.ensure_one()
+        try:
+            with self.env.cr.savepoint():
+                documents = self._issue_pos_boleta_if_required()
+        except UserError as error:
+            message = str(error)
+            _logger.warning(
+                "POS order %s: its boleta is pending: %s", self.pos_reference, message
+            )
+            self.sudo().dte_issuance_error = message
+            return self.env["l10n_cl.electronic.document"]
+        if self.dte_issuance_error:
+            self.sudo().dte_issuance_error = False
+        return documents
+
+    def action_issue_pending_dte(self):
+        """Issue the pending boleta of each order, or report why it is pending."""
+        for order in self:
+            if order._get_pos_dte_documents():
+                continue
+            if not order._try_issue_pos_boleta():
+                raise UserError(
+                    _("The boleta of order %(order)s is still pending: %(error)s")
+                    % {
+                        "order": order.pos_reference or order.name,
+                        "error": order.dte_issuance_error,
+                    }
+                )
+        return True
 
     def _get_pos_dte_documents(self):
         self.ensure_one()
@@ -216,12 +353,18 @@ class PosOrder(models.Model):
             self._check_dte_invoice_binding(self.account_move)
         return super().unlink()
 
+    def action_pos_order_invoice(self):
+        # Refuse before the native flow writes to_invoice on the order.
+        self._check_pos_dte_order_has_no_boleta()
+        return super().action_pos_order_invoice()
+
     def _create_invoice(self, move_vals):
         self.ensure_one()
         self.check_access("read")
         self.check_access("write")
         if self.account_move or move_vals.get("pos_order_ids") != self.ids:
             raise AccessError(_("Create the invoice only for its original POS order."))
+        self._check_pos_dte_order_has_no_boleta()
         scoped = self.with_context(
             _dte_native_invoice=(_NATIVE_INVOICE, self.env.uid, tuple(self.ids))
         )
@@ -230,6 +373,23 @@ class PosOrder(models.Model):
             ._create_invoice(move_vals)
             .with_context(_dte_native_invoice=None)
         )
+
+    def _check_pos_dte_order_has_no_boleta(self):
+        """Refuse a second boleta for a sale whose order already issued one.
+
+        In session summary mode the boleta belongs to the order itself. The
+        invoice of that order is typed 39 or 41 and could issue another one.
+        """
+        for order in self:
+            chilean = order.company_id.country_id.code == "CL"
+            if chilean and order.sudo().dte_document_ids:
+                raise UserError(
+                    _(
+                        "POS order %(order)s already has its boleta; another "
+                        "boleta cannot be issued for the same sale."
+                    )
+                    % {"order": order.pos_reference or order.name}
+                )
 
     def _check_dte_invoice_source(self, move, document_code):
         if (
@@ -281,17 +441,24 @@ class PosOrder(models.Model):
         return payload.get("to_invoice", False)
 
     def _check_pos_dte_order_before_processing(self, draft):
-        """Keep unsupported refunds closed unless an extension validates them."""
-        if (
-            not draft
-            and self.company_id.country_id.code == "CL"
-            and any(line.qty < 0 for line in self.lines)
-        ):
+        """Refuse, before saving, what the cashier must correct on screen.
+
+        Unsupported refunds stay closed unless an extension validates them.
+        Receiver, line and payment errors are refused here too: once the sale
+        is saved its boleta would stay pending with no way to correct them.
+        """
+        if draft or self.company_id.country_id.code != "CL":
+            return
+        if any(line.qty < 0 for line in self.lines):
             raise UserError(
                 _(
                     "POS refunds and exchanges require a referenced credit note. "
                     "This POS DTE flow does not support them yet."
                 )
+            )
+        if self._can_defer_pos_dte_issuance():
+            PosBoletaSnapshotService().validate_cashier_data(
+                self, self.dte_document_code
             )
 
     def _get_pos_boleta_issuance_adapter(self):

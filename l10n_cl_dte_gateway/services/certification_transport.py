@@ -17,6 +17,7 @@ from odoo.addons.l10n_cl_dte_signing.services.signature_service import Signature
 
 from .certification_auth import BASE_URL, CertificationAuthentication, SiiTransportError
 from .certification_response_parser import parse_status, parse_upload, parse_xml, text
+from .document_status import document_query_parameters, query_document_status
 from .envelope_composer import SiiEnvelopeComposer
 
 
@@ -214,5 +215,17 @@ class CertificationSiiTransport:
                 return parse_status(response, track_id)
             except ValidationError as error:
                 raise SiiTransportError(str(error), response=response) from None
+        finally:
+            auth.close()
+
+    def query_document(self, company, environment, dte_bytes):
+        """Ask SII whether it holds one signed DTE (read-only QueryEstDte)."""
+        self.validate_configuration(company, environment)
+        parameters = document_query_parameters(
+            dte_bytes, company.vat, company.dte_sii_sender_vat
+        )
+        auth = self.authentication_factory()
+        try:
+            return query_document_status(auth, company, parameters)
         finally:
             auth.close()

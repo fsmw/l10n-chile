@@ -19,6 +19,7 @@ from odoo.addons.l10n_cl_dte_xml.tests.common import DteInvoiceTestCase
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 from odoo.tests.common import new_test_user
+from psycopg2 import errorcodes
 from psycopg2.errors import SerializationFailure, UniqueViolation
 
 from ..services.incoming_parser import SII_NS
@@ -360,9 +361,10 @@ class TestIncomingValidation(DteInvoiceTestCase):
                 "_store_import",
                 side_effect=UniqueViolation("concurrent insert"),
             ),
-            self.assertRaises(SerializationFailure),
+            self.assertRaises(SerializationFailure) as caught,
         ):
             self.imports._import_xml(self._signed())
+        self.assertEqual(caught.exception.pgcode, errorcodes.SERIALIZATION_FAILURE)
 
     def test_local_revalidation_checks_source_integrity(self):
         document = self.imports._import_xml(

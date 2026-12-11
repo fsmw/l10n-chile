@@ -90,6 +90,73 @@ class TestSiiCafClient(CafRequestTestCase):
             self.assertNotIn(SYNTHETIC_KEY, call["body"] or b"")
             self.assertNotIn(SYNTHETIC_CERTIFICATE, call["body"] or b"")
 
+    def first_request_pages(self, folio_start=1, folio_end=10, **history):
+        """Pages of a first CAF of a type: SII asks for the initial folio."""
+        pages = allocation_pages(folio_start, folio_end)
+        rut, dv = self.company.vat.split("-")
+        initial_folio = form(
+            "of_confirma_folio",
+            {
+                "RUT_EMP": rut,
+                "DV_EMP": dv,
+                "COD_DOCTO": "33",
+                "CANT_DOCTOS": "10",
+                "FOLIO_INICIAL": "1",
+                "MAX_AUTOR": "100",
+                "FOLIOS_DISP": "0",
+                "CON_HISTORIA": "0",
+                "CANT_TIMBRAJES": "0",
+                "ULT_TIMBRAJE": "0",
+                "ACEPTAR": "Confirmar Folio Inicial",
+                **history,
+            },
+        )
+        return [pages[0], pages[1], initial_folio, *pages[2:]]
+
+    def posted(self, step):
+        return [
+            call["body"]
+            for call in self.transport.assistant_calls
+            if call["url"].endswith(step)
+        ]
+
+    def test_first_request_confirms_initial_folio_one(self):
+        caf = self.caf_response(1, 10)
+        client = self.client(*self.first_request_pages(), caf)
+        reserved = []
+        result = client.request_caf(
+            self.company,
+            "33",
+            10,
+            before_dispatch=lambda start, end: reserved.append((start, end)),
+        )
+        self.assertEqual(reserved, [(1, 10)])
+        self.assertEqual((result.folio_start, result.folio_end), (1, 10))
+        self.assertIn(b"FOLIO_INICIAL=0", self.posted("of_solicita_folios_dcto")[0])
+        self.assertIn(b"FOLIO_INICIAL=1", self.posted("of_confirma_folio")[0])
+
+    def test_first_request_refuses_a_range_not_starting_at_one(self):
+        reserved = []
+        error = self.request_error(
+            self.client(*self.first_request_pages(5, 14)[:4]),
+            before_dispatch=lambda start, end: reserved.append((start, end)),
+        )
+        self.assertEqual(error.sii_code, "folio_range_unexpected")
+        self.assertEqual(error.phase, PRE_DISPATCH)
+        self.assertEqual(reserved, [])
+        self.assertFalse(self.posted("of_genera_folio"))
+
+    def test_initial_folio_page_with_history_is_not_answered(self):
+        pages = self.first_request_pages(CON_HISTORIA="1", CANT_TIMBRAJES="2")
+        repeated = [pages[2]] * 4
+        error = self.request_error(self.client(*pages[:2], *repeated))
+        self.assertEqual(error.sii_code, "folio_confirmation_missing")
+        self.assertEqual(error.phase, PRE_DISPATCH)
+        self.assertTrue(
+            all(b"FOLIO_INICIAL=0" in body for body in self.posted("of_confirma_folio"))
+        )
+        self.assertFalse(self.posted("of_genera_folio"))
+
     def test_production_uses_palena_and_any_sii_key(self):
         caf = self.caf_response(1, 10, key_id="300")
         client = self.client(*allocation_pages(1, 10), caf, environment="production")

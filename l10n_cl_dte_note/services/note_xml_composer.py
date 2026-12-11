@@ -12,6 +12,10 @@ from odoo.addons.l10n_cl_dte_xml.services.dte_wire_format import (
     fixed_decimal,
     serialize_unsigned_dte,
 )
+from odoo.addons.l10n_cl_dte_xml.services.field_limits import (
+    fit_issuer,
+    fit_receiver,
+)
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import (
     SII_NAMESPACE,
     DteXmlComposer,
@@ -89,7 +93,7 @@ class NoteXmlComposer:
             _add_text(identification, name, value)
         _add_optional_text(identification, "FmaPago", snapshot.get("payment_form"))
         _add_optional_text(identification, "FchVenc", snapshot.get("due_date"))
-        issuer_data = snapshot["issuer"]
+        issuer_data = fit_issuer(snapshot["issuer"])
         issuer = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Emisor")
         for name in ("vat", "name", "activity"):
             xml_name = {
@@ -109,7 +113,7 @@ class NoteXmlComposer:
             _add_optional_text(issuer, xml_name, issuer_data.get(key))
         if wire_layout:
             _add_optional_text(issuer, "CdgVendedor", issuer_data.get("seller"))
-        receiver_data = snapshot["receiver"]
+        receiver_data = fit_receiver(snapshot["receiver"])
         receiver = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Receptor")
         _add_text(receiver, "RUTRecep", receiver_data.get("vat"))
         _add_text(receiver, "RznSocRecep", receiver_data.get("name"))

@@ -22,6 +22,12 @@ pending request when availability is at or below the threshold. Choose
 *Automatic Execution by the Scheduled Job* and an *Execute As* DTE manager to
 let the second hourly job run those requests without approval.
 
+CAFs of documents that grant VAT credit expire six months after their
+authorization. Folios of a CAF that expires within the rule's *Expiry Margin*
+(14 days by default) do not count as available, so the next CAF is requested
+before the current one expires. The SII lowers the quantity it offers by the
+folios still unused, so annul the folios the expiring CAF will not use.
+
 Production uses the same assistant flow that Certification already uses, on
 the palena host. Run one manual Production request and check its CAF before
 enabling automatic execution in Production.
