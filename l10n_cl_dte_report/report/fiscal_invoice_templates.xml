@@ -112,10 +112,12 @@
                                     <td class="dte-fiscal-stamp-cell">
                                         <div name="dte_stamp" class="dte-fiscal-stamp">
                                             <t t-if="data['stamp']">
-                                                <img
-                                                    t-att-src="'data:image/png;base64,' + data['stamp']"
-                                                    alt="Timbre electrónico SII"
-                                                />
+                                                <t
+                                                    t-call="l10n_cl_dte_report.ted_barcode_image"
+                                                >
+                                                    <t t-set="barcode" t-value="data['stamp']" />
+                                                    <t t-set="ted_width" t-value="'80mm'" />
+                                                </t>
                                                 <div>Timbre Electrónico S.I.I.</div>
                                                 <div>
                                                     Res. <span t-out="data['resolution']" />
@@ -123,6 +125,11 @@
                                                     Verifique documento: www.sii.cl
                                                 </div>
                                             </t>
+                                            <div
+                                                t-if="data.get('demo')"
+                                                name="dte_environment"
+                                                class="dte-fiscal-environment"
+                                            >Ambiente: Demostración (sin validez tributaria)</div>
                                         </div>
                                     </td>
                                     <td class="dte-fiscal-total-cell">

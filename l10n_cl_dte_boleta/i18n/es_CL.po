@@ -424,6 +424,17 @@ msgstr "Se requieren las monedas UF y CLP."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
+msgid ""
+"The VAT of %(vat)s does not match the %(expected)s that the SII derives "
+"from the VAT-included total. Set the company tax rounding to round globally."
+msgstr ""
+"El IVA de %(vat)s no coincide con los %(expected)s que el SII deriva del "
+"total con IVA incluido. Configure el redondeo de impuestos de la compañía "
+"como redondeo global."
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The XML does not contain a DTE document."
 msgstr "El XML no contiene un documento DTE."
@@ -545,12 +556,6 @@ msgstr "La compañía de la instantánea y la del CAF no coinciden."
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The validated CAF does not contain a CAF element."
-msgstr "El CAF validado no contiene un elemento CAF."
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
 msgid "This boleta belongs to a certification set."
 msgstr "Esta boleta pertenece a un set de certificación."
@@ -610,8 +615,8 @@ msgstr "subtotal de la línea"
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "net amount"
-msgstr "monto neto"
+msgid "line total"
+msgstr "total de la línea"
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python

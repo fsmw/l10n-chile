@@ -515,6 +515,11 @@ msgid "Execution"
 msgstr "Ejecución"
 
 #. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__expiry_margin_days
+msgid "Expiry Margin (Days)"
+msgstr "Margen de vencimiento (días)"
+
+#. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request__state__failed
 #: model:ir.model.fields.selection,name:l10n_cl_dte_caf_request.selection__l10n_cl_caf_request_attempt__state__failed
 msgid "Failed"
@@ -531,6 +536,16 @@ msgstr "Fase de la falla"
 msgid "First folio the SII assistant reserved right before allocation."
 msgstr ""
 "Primer folio que el asistente del SII reservó justo antes de la asignación."
+
+#. module: l10n_cl_dte_caf_request
+#: model:ir.model.fields,help:l10n_cl_dte_caf_request.field_l10n_cl_caf_replenishment_rule__expiry_margin_days
+msgid ""
+"Folios of a CAF that expires within this many days do not count as "
+"available, so the next CAF is requested before the current one expires."
+msgstr ""
+"Los folios de un CAF que vence dentro de esta cantidad de días no se cuentan"
+" como disponibles, para solicitar el siguiente CAF antes de que venza el "
+"actual."
 
 #. module: l10n_cl_dte_caf_request
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf_request.field_l10n_cl_caf_request__message_follower_ids
@@ -1306,6 +1321,12 @@ msgstr "El número de intento debe ser único por solicitud de CAF."
 #: code:addons/l10n_cl_dte_caf_request/services/caf_messages.py:0
 msgid "The company RUT is missing or invalid."
 msgstr "El RUT de la compañía falta o es inválido."
+
+#. module: l10n_cl_dte_caf_request
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf_request/models/caf_replenishment_rule.py:0
+msgid "The expiry margin cannot be negative."
+msgstr "El margen de vencimiento no puede ser negativo."
 
 #. module: l10n_cl_dte_caf_request
 #. odoo-python

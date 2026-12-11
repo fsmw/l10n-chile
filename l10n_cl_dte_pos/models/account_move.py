@@ -53,7 +53,8 @@ class AccountMove(models.Model):
         if not (
             self.env.user.has_group("point_of_sale.group_pos_user")
             and self.env.user.has_group("l10n_cl_dte_core.group_dte_user")
-            and session.state == "opened"
+            # Closing retries pending boletas before the session is posted.
+            and session.state in ("opened", "closing_control")
             and session.dte_pos_accounting_mode == "per_order_invoice"
             and self.company_id == order.company_id == session.company_id
             and self.company_id in self.env.companies

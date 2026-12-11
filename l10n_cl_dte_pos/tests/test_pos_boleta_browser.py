@@ -10,6 +10,7 @@ from odoo.tests import tagged
 from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
     BoletaSnapshotService,
 )
+from odoo.addons.l10n_cl_dte_report.tests.common import use_compact_caf_key
 from odoo.addons.l10n_cl_dte_signing.tests.common import SigningTestCase
 from odoo.addons.point_of_sale.tests.test_frontend import TestPointOfSaleHttpCommon
 
@@ -19,6 +20,7 @@ class TestPosBoletaBrowser(TestPointOfSaleHttpCommon, SigningTestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        use_compact_caf_key(cls)
         cls.env.user.groups_id += cls.env.ref("l10n_cl_dte_core.group_dte_manager")
         cls.company = cls.company_data["company"]
         for user in (cls.dte_manager, cls.dte_user, cls.pos_user, cls.pos_admin):
@@ -134,3 +136,38 @@ class TestPosBoletaBrowser(TestPointOfSaleHttpCommon, SigningTestCase):
 
     def test_browser_standard_sales_and_session_close(self):
         self._run_accounting_mode("per_order_invoice")
+
+    def test_browser_summary_receipt_shows_the_sii_stamp(self):
+        self.company.write(
+            {
+                "dte_pos_accounting_mode": "session_summary",
+                "dte_sii_resolution_number": "80",
+                "dte_sii_resolution_date": "2014-08-22",
+            }
+        )
+        self.validate_authorization(document_code="39", folio_start=940, folio_end=945)
+        self.create_signing_profile()
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        with patch.object(
+            BoletaSnapshotService,
+            "_annual_135_uf_limit_for",
+            return_value=Decimal(999999999),
+        ):
+            self.start_pos_tour("l10n_cl_dte_pos_receipt_stamp", login="pos_user")
+        order = self.main_pos_config.current_session_id.order_ids
+        self.assertEqual(order.dte_related_document_ids.folio, 940)
+
+    def test_browser_sale_without_caf_prints_a_pending_boleta(self):
+        self.company.dte_pos_accounting_mode = "session_summary"
+        self.create_signing_profile()
+        self.main_pos_config.with_user(self.pos_user).open_ui()
+        with patch.object(
+            BoletaSnapshotService,
+            "_annual_135_uf_limit_for",
+            return_value=Decimal(999999999),
+        ):
+            self.start_pos_tour("l10n_cl_dte_pos_pending_boleta", login="pos_user")
+        order = self.main_pos_config.current_session_id.order_ids
+        self.assertEqual(order.state, "paid")
+        self.assertIn("CAF", order.dte_issuance_error)
+        self.assertFalse(order.dte_related_document_ids)

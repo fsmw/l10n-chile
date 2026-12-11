@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!-- Fiscal text of a Chilean boleta; it is printed in Spanish on purpose. -->
+    <t
+        t-name="l10n_cl_dte_pos.OrderReceipt"
+        t-inherit="point_of_sale.OrderReceipt"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[hasclass('before-footer')]" position="after">
+            <t t-set="dte_stamp" t-value="props.data.l10n_cl_dte_stamp" />
+            <div t-if="dte_stamp" class="o_dte_pos_stamp pos-receipt-center-align mt-2">
+                <div class="fw-bold">
+                    <t
+                        t-if="dte_stamp.document_code === '41'"
+                        t-esc="'BOLETA NO AFECTA O EXENTA ELECTRÓNICA N° ' + dte_stamp.folio"
+                    />
+                    <t t-else="" t-esc="'BOLETA ELECTRÓNICA N° ' + dte_stamp.folio" />
+                </div>
+                <t t-if="dte_stamp.barcode">
+                    <img
+                        class="w-100 mt-2"
+                        t-att-src="'data:image/png;base64,' + dte_stamp.barcode"
+                        alt="PDF417 TED"
+                    />
+                    <div>Timbre electrónico SII</div>
+                    <div
+                        t-if="dte_stamp.resolution_year"
+                        t-esc="'Res. N° ' + dte_stamp.resolution_number + ' de ' + dte_stamp.resolution_year"
+                    />
+                    <div>Verifique en www.sii.cl</div>
+                </t>
+                <div
+                    t-if="dte_stamp.environment === 'certification'"
+                >Ambiente: Certificación</div>
+                <div
+                    t-elif="dte_stamp.environment === 'demo'"
+                >Ambiente: Demostración (sin validez tributaria)</div>
+            </div>
+            <div
+                t-if="props.data.l10n_cl_dte_pending"
+                class="o_dte_pos_pending pos-receipt-center-align fw-bold mt-2"
+            >BOLETA PENDIENTE DE EMISIÓN</div>
+        </xpath>
+    </t>
+</templates>

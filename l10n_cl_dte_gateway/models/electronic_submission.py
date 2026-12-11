@@ -6,9 +6,11 @@ import psycopg2
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.service.model import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 from odoo.tools import SQL
 
 from ..services.certification_auth import SiiTransportError
+from ..services.document_status import RECONCILE_NOT_RECEIVED
 from ..services.document_validation import (
     get_document_validator,
     validate_document_payload,
@@ -23,6 +25,20 @@ POLL_BATCH_SIZE = 200
 POLL_SEARCH_FACTOR = 5
 # After a month without a final answer the DTE needs a person, not a poller.
 POLL_MAX_AGE = timedelta(days=30)
+
+
+class UnrecordedUploadOutcome(Exception):
+    """SII received an upload whose outcome a database conflict rolled back.
+
+    It carries the in-memory SII result out of the failed transaction so a
+    fresh one can record it; the envelope itself is never uploaded again.
+    """
+
+    def __init__(self, attempt_id, result, channel="envelope"):
+        super().__init__(attempt_id)
+        self.attempt_id = attempt_id
+        self.result = result
+        self.channel = channel
 
 
 class ElectronicSubmission(models.Model):
@@ -172,9 +188,49 @@ class ElectronicSubmission(models.Model):
         return super().write(values)
 
     def _dispatched_send_attempts(self):
-        """Send attempts that may have reached SII; failed ones never left Odoo."""
+        """Send attempts that may have reached SII.
+
+        Failed ones never left Odoo; proven unreceived ones never reached SII.
+        """
+        return (
+            self.attempt_ids.filtered(
+                lambda attempt: attempt.operation == "send"
+                and attempt.state != "failed"
+            )
+            - self._proven_unreceived_send_attempts()
+        )
+
+    def _proven_unreceived_send_attempts(self):
+        """Unknown sends that a later SII document lookup proved never arrived.
+
+        A completed not-received reconcile covers only the sends created
+        before it; a later send needs its own proof.
+        """
+        proofs = self.attempt_ids.filtered(
+            lambda attempt: attempt.operation == "reconcile"
+            and attempt.state == "completed"
+            and attempt.error_code == RECONCILE_NOT_RECEIVED
+        )
+        if not proofs:
+            return self.env["l10n_cl.submission.attempt"]
+        last_proof = max(proofs.ids)
         return self.attempt_ids.filtered(
-            lambda attempt: attempt.operation == "send" and attempt.state != "failed"
+            lambda attempt: attempt.operation == "send"
+            and attempt.state == "unknown"
+            and attempt.id < last_proof
+        )
+
+    def _awaits_first_receipt(self):
+        """Return whether SII holds no copy of this DTE yet.
+
+        True before the first send, and after SII proved that every earlier
+        send whose outcome was unknown never reached it.
+        """
+        self.ensure_one()
+        fiscal_state = self.document_id.fiscal_state
+        return fiscal_state == "unknown" or (
+            fiscal_state == "outcome_unknown"
+            and bool(self._proven_unreceived_send_attempts())
         )
 
     def _was_never_dispatched(self):
@@ -271,7 +327,6 @@ class ElectronicSubmission(models.Model):
     def _send_document_request(self, gateway, attempt, request_bytes):
         """Send one document through the adapter's own channel."""
         self.ensure_one()
-        document = self.document_id
         try:
             result = gateway.send_document(
                 self.company_id,
@@ -280,6 +335,25 @@ class ElectronicSubmission(models.Model):
                 self.idempotency_key,
                 self.demo_scenario,
             )
+        except psycopg2.Error:
+            raise
+        except Exception as error:  # the adapter boundary must persist ambiguity
+            result = error
+        try:
+            return self._record_document_outcome(attempt, result)
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as error:
+            # The rollback loses the receipt, not the upload: record it anew.
+            raise UnrecordedUploadOutcome(
+                attempt.id, result, channel="document"
+            ) from error
+
+    def _record_document_outcome(self, attempt, result):
+        """Apply the result of a document-channel upload; DB errors escape."""
+        self.ensure_one()
+        document = self.document_id
+        try:
+            if isinstance(result, Exception):
+                raise result
             raw_response = result.get("raw_response")
             track_id = (result.get("track_id") or "").strip()
             if not isinstance(raw_response, bytes) or not raw_response:
@@ -323,9 +397,7 @@ class ElectronicSubmission(models.Model):
         except Exception as error:  # the adapter boundary must persist ambiguity
             if isinstance(error, psycopg2.Error):
                 # Database transaction failures must escape so the worker can
-                # roll back and retry the whole job. Treating a serialization
-                # failure as a transport outcome would mask the retry signal and
-                # could attempt to mutate an already completed audit record.
+                # roll back and retry the outcome recording.
                 raise
             outcome_unknown = bool(getattr(error, "outcome_unknown", True))
             attempt._complete(
@@ -390,6 +462,14 @@ class ElectronicSubmission(models.Model):
             result = SiiTransportError(
                 type(error).__name__, dispatched=True, code="unexpected_error"
             )
+        try:
+            return self._record_upload_outcome(attempt, result)
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as error:
+            # The rollback loses the receipt, not the upload: record it anew.
+            raise UnrecordedUploadOutcome(attempt.id, result) from error
+
+    def _record_upload_outcome(self, attempt, result):
+        """Apply the result of a dispatched upload; database errors escape."""
         try:
             self._apply_production_outcome(attempt, result, "send")
         except Exception as error:  # the upload already happened
@@ -517,6 +597,19 @@ class ElectronicSubmission(models.Model):
 
     def _apply_status(self, attempt, result, state, raw_response):
         submission = self.sudo()
+        submission.flush_recordset(["state"])
+        submission.env.cr.execute(
+            SQL(
+                "SELECT state FROM %s WHERE id = %s FOR UPDATE",
+                SQL.identifier(submission._table),
+                submission.id,
+            )
+        )
+        submission.invalidate_recordset(["state"])
+        if submission.state not in {"submitted", "processing", "outcome_unknown"}:
+            # Another status query already settled this submission while we polled.
+            attempt._complete("completed")
+            return
         response = submission._create_response_artifact("status_response", raw_response)
         attempt._complete("completed", response_digest=response.sha256)
         message = self._status_message(result)

@@ -405,6 +405,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
+#: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
+msgid ""
+"The VAT of %(vat)s does not match the %(expected)s that the SII derives "
+"from the VAT-included total. Set the company tax rounding to round globally."
+msgstr ""
+
+#. module: l10n_cl_dte_boleta
+#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
 msgid "The XML does not contain a DTE document."
 msgstr ""
@@ -525,12 +533,6 @@ msgstr ""
 
 #. module: l10n_cl_dte_boleta
 #. odoo-python
-#: code:addons/l10n_cl_dte_boleta/services/boleta_xml_composer.py:0
-msgid "The validated CAF does not contain a CAF element."
-msgstr ""
-
-#. module: l10n_cl_dte_boleta
-#. odoo-python
 #: code:addons/l10n_cl_dte_boleta/models/account_move.py:0
 msgid "This boleta belongs to a certification set."
 msgstr ""
@@ -588,7 +590,7 @@ msgstr ""
 #. module: l10n_cl_dte_boleta
 #. odoo-python
 #: code:addons/l10n_cl_dte_boleta/services/boleta_snapshot.py:0
-msgid "net amount"
+msgid "line total"
 msgstr ""
 
 #. module: l10n_cl_dte_boleta

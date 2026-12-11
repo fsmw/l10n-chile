@@ -20,6 +20,8 @@ UPLOAD_NOT_AUTHENTICATED = "5"
 TOKEN_REJECTED_CODES = frozenset({"001", "002", "003"})
 # SII did not process the file: authentication failed or the system is locked.
 UPLOAD_NOT_PROCESSED = frozenset({UPLOAD_NOT_AUTHENTICATED, "9"})
+# Only schema (7) and signature (8) errors reject the uploaded DTE content.
+UPLOAD_CONTENT_REJECTED = frozenset({"7", "8"})
 
 
 def upload_status_message(code):

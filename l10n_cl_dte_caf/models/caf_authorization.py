@@ -6,15 +6,29 @@ import binascii
 import hashlib
 import re
 import xml.etree.ElementTree as ElementTree
-from datetime import date
+from datetime import date, timedelta
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools import format_date
 
 _MAX_CAF_BYTES = 1024 * 1024
+# Res. Ex. SII N° 58 (2017): the CAFs of documents that grant VAT credit are
+# valid for six months after their authorization date (FA); the SII rejects a
+# document with a folio of an expired CAF. 180 days is shorter than any six
+# calendar months, so the last usable day is FA + 179 days.
+CAF_VALIDITY_DAYS = 180
+EXPIRING_DOCUMENT_CODES = frozenset({"33", "43", "46", "56", "61"})
+
+
+def sii_expiry_date(document_code, authorization_date):
+    """Return the last day the SII accepts folios of a CAF, or None."""
+    if str(document_code) not in EXPIRING_DOCUMENT_CODES or not authorization_date:
+        return None
+    return authorization_date + timedelta(days=CAF_VALIDITY_DAYS - 1)
 
 
 class CafAuthorization(models.Model):
@@ -56,7 +70,12 @@ class CafAuthorization(models.Model):
     folio_start = fields.Integer(required=True)
     folio_end = fields.Integer(required=True)
     date_from = fields.Date(required=True)
-    date_to = fields.Date()
+    date_to = fields.Date(
+        help="Last day the folios of this CAF can be used. For documents that "
+        "grant VAT credit (33, 43, 46, 56 and 61), validation sets it to 180 "
+        "days after the authorization date at the latest, because the SII "
+        "rejects folios of a CAF older than six months.",
+    )
     caf_file = fields.Binary(
         required=True,
         attachment=True,
@@ -153,8 +172,21 @@ class CafAuthorization(models.Model):
         today = fields.Date.context_today(self)
         if metadata["date_from"] > today:
             raise ValidationError(_("The CAF authorization date is in the future."))
+        sii_expiry = sii_expiry_date(metadata["document_code"], metadata["date_from"])
+        if sii_expiry and sii_expiry < today:
+            raise ValidationError(
+                _(
+                    "This CAF expired on %(date)s. The SII accepts folios of "
+                    "documents that grant VAT credit only for six months after "
+                    "the CAF authorization date. Request a new CAF."
+                )
+                % {"date": format_date(self.env, sii_expiry)}
+            )
         if self.date_to and self.date_to < today:
             raise ValidationError(_("The CAF has expired."))
+        expiry = self.date_to
+        if sii_expiry and (not expiry or sii_expiry < expiry):
+            expiry = sii_expiry
         self._check_metadata_matches(metadata)
         self._check_no_active_range_overlap()
         with self.env.cr.savepoint():
@@ -165,6 +197,7 @@ class CafAuthorization(models.Model):
                     "validated_by": self.env.uid,
                     "caf_key_id": metadata["key_id"],
                     "sii_signature_status": "local_checks",
+                    "date_to": expiry,
                 }
             )
         return True
@@ -181,6 +214,21 @@ class CafAuthorization(models.Model):
     def _write_internal(self, values):
         """Persist protected lifecycle fields from validated internal actions."""
         return super().write(values)
+
+    @api.model
+    def _apply_sii_expiry_dates(self):
+        """Bring each CAF's expiry within the SII validity, for the upgrade."""
+        authorizations = (
+            self.sudo()
+            .with_context(active_test=False)
+            .search([("document_code", "in", sorted(EXPIRING_DOCUMENT_CODES))])
+        )
+        for authorization in authorizations:
+            expiry = sii_expiry_date(
+                authorization.document_code, authorization.date_from
+            )
+            if not authorization.date_to or authorization.date_to > expiry:
+                authorization._write_internal({"date_to": expiry})
 
     def _parse_and_verify_caf(self):
         self.ensure_one()

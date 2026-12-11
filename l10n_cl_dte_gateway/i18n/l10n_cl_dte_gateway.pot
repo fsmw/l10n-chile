@@ -1471,6 +1471,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"SII did not confirm whether it received this DTE (QueryEstDte %(state)s, "
+"error %(error)s). Automatic resend stays blocked."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/boleta_rest.py:0
 msgid "SII did not issue a boleta seed."
 msgstr ""
@@ -1504,6 +1512,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/production_document_outcome.py:0
 msgid "SII document counters must be nonnegative integers."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"SII does not list this DTE yet, but SII may still be processing its upload. "
+"Reconcile again %(hours)s hours after the upload; automatic resend stays "
+"blocked."
 msgstr ""
 
 #. module: l10n_cl_dte_gateway
@@ -1566,6 +1583,22 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
 msgid "SII reported an unexpected DTE type %s."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"SII reports that it holds this DTE (QueryEstDte %(state)s). Automatic resend"
+" stays blocked; review it in the SII portal."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"SII reports that it never received this DTE (QueryEstDte FAU, error 3). "
+"Queue the submission again to resend the same signed envelope."
 msgstr ""
 
 #. module: l10n_cl_dte_gateway
@@ -2013,6 +2046,19 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/document_status.py:0
+msgid "The SII lookup needs one signed DTE payload."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"The SII lookup of this DTE failed: %(error)s Automatic resend stays blocked."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
 msgid "The SII observation count does not match the details."
 msgstr ""
@@ -2253,7 +2299,7 @@ msgstr ""
 #. module: l10n_cl_dte_gateway
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/certification_auth.py:0
-msgid "The connection with SII could not be completed."
+msgid "The connection with SII could not be completed (%(cause)s)."
 msgstr ""
 
 #. module: l10n_cl_dte_gateway
@@ -2450,8 +2496,26 @@ msgstr ""
 
 #. module: l10n_cl_dte_gateway
 #. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/document_status.py:0
+msgid "The signed DTE belongs to another issuer than this company."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/document_status.py:0
+msgid "The signed DTE date or total is invalid."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
 #: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
 msgid "The signed DTE identity differs from the submission."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/services/document_status.py:0
+msgid "The signed DTE lacks the data SII needs to look it up."
 msgstr ""
 
 #. module: l10n_cl_dte_gateway
@@ -2503,6 +2567,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_gateway/services/envelope_result_parser.py:0
 msgid "The stored request is not an SII envelope."
+msgstr ""
+
+#. module: l10n_cl_dte_gateway
+#. odoo-python
+#: code:addons/l10n_cl_dte_gateway/models/production_submission.py:0
+msgid ""
+"The submission changed during the SII lookup. Reconcile it again; automatic "
+"resend stays blocked."
 msgstr ""
 
 #. module: l10n_cl_dte_gateway

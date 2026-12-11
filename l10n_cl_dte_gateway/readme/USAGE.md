@@ -36,9 +36,16 @@ only proves reception, and acceptance requires the EPR counter of this DTE.
 
 A Production certificate or CAF blocks a Certification send, and vice versa.
 A failure confirmed before upload is a retryable error that reuses the same DTE,
-folio and envelope. A lost upload answer stays as an unknown outcome for manual
-reconciliation; it is never resent automatically. Boletas 39 and 41 keep the
-SII REST channel. Certification documents are never e-mailed
+folio and envelope. Only a connection that never opened (a connect timeout, or a
+refused, unreachable or unresolvable host) counts as confirmed; the attempt
+records the exception classes, never their messages. A lost upload answer stays
+as an unknown outcome and is never resent automatically. **Reconcile Unknown
+Outcome** then asks SII for the DTE itself through QueryEstDte, using the
+identity in the signed DTE. Only SII's "not received" answer (`FAU`, error 3),
+given at least 24 hours after the last upload, moves the submission to a
+retryable error; queue it again to resend the same envelope. A received
+(`DOK`, `DNK`), recent, unclear or failed answer keeps the resend blocked.
+Boletas 39 and 41 keep the SII REST channel. Certification documents are never e-mailed
 to customers automatically.
 
 Individual submissions reserve an optional, immutable transport-envelope link.
@@ -50,7 +57,8 @@ Enqueue and sender integration are not active yet.
 The link alone does not establish fiscal validity or prove which bytes were sent.
 
 A trusted elevated workflow can record a Production upload rejection directly
-from fiscal `unknown`, retaining the original `sii_response`. This requires the
+from fiscal `unknown`, or from `outcome_unknown` once SII has proven that every
+earlier upload never reached it, retaining the original `sii_response`. This requires the
 verified bound envelope, one completed send with matching request/response
 digests, a matching correlation key and a rejection receipt for its issuer and
 sender. A manager cannot authorize this exception by creating matching records.
@@ -59,9 +67,12 @@ locks the note root chain before the document, submission and attempt. It retain
 raw response bytes before normalization and verifies the receipt against the
 bound envelope. Attempt completion, fiscal event and submission update are atomic;
 unexpected lifecycle or database errors roll back the whole application.
-Invalid receipts and all transport errors remain unknown, including errors marked
-as not dispatched. This never authorizes a resend. National routing activation
-and safe query/reconciliation integration remain pending.
+Invalid receipts and all transport errors passed to the applicator remain
+unknown, including errors marked as not dispatched. This never authorizes a
+resend; only the QueryEstDte "not received" proof described above does. The same
+document lookup is implemented for Production (palena); its getEstDte
+parameters have been checked against live Certification (maullin) answers only. National routing activation remains
+pending.
 
 From a certification execution, use **Test SII Authentication** to check the
 certificate without sending a DTE. Successful authentication records a 30-minute
@@ -82,14 +93,17 @@ explicitly selected. Tests mock HTTP and never contact SII.
 Dispatch claims are committed in a separate cursor transaction before external
 I/O. This small independent transaction is required to prevent a rolled-back
 job from sending the same envelope again. A connection loss after upload stays
-unknown and cannot be resent. An explicit retry is available only when the
+unknown and cannot be resent. When a concurrent database change rolls back the
+transaction that records the SII receipt and TrackID, the receipt kept in memory
+is recorded again in new transactions, a bounded number of times; the envelope
+is never uploaded again. An explicit retry is available only when the
 failure is confirmed to precede upload. Query retries never upload a document.
 If a worker is lost without obtaining a TrackID, retain the sending/unknown
-record and reconcile the SII receipt; do not reset it to pending.
+record and reconcile it; do not reset it to pending.
 
 Protocol references: [SII automation documentation](https://www.sii.cl/factura_electronica/factura_mercado/instructivo.htm),
-and the Certification WSDLs `CrSeed.jws?WSDL`, `GetTokenFromSeed.jws?WSDL` and
-`QueryEstUp.jws?WSDL`. The current WSDL bindings use `http://DefaultNamespace`;
+and the Certification WSDLs `CrSeed.jws?WSDL`, `GetTokenFromSeed.jws?WSDL`,
+`QueryEstUp.jws?WSDL` and `QueryEstDte.jws?WSDL`. The current WSDL bindings use `http://DefaultNamespace`;
 the historical PDF examples show endpoint namespaces instead.
 
 Installation alone does not prove live interoperability with SII. Certificate

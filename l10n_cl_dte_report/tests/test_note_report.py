@@ -9,97 +9,32 @@ from unittest.mock import patch
 
 from pypdf import PdfReader
 
-from odoo import Command
+from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import HttpCase, tagged
-
-from odoo.addons.l10n_cl_dte_note.tests.common import DteNoteTestCase
+from odoo.tests import tagged
 
 from ..models.report_sample import _extract_ted_bytes
-from ..report.dte_document_report import encode
-from .common import DteReportTestCase
+from ..report.dte_document_report import ted_barcode_codewords
+from .common import NoteSampleCase
 
 
 @tagged("post_install", "-at_install")
-class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # The native debit wizard recomputes LATAM types from fiscal country
-        # and journal policy, not the manually selected type in generic fixtures.
-        cls.company.sudo().account_fiscal_country_id = cls.chile
-        taxes = cls.tax_19 | cls.tax_sale_a | cls.tax_purchase_a
-        taxes.tax_group_id.sudo().country_id = cls.chile
-        taxes.sudo().country_id = cls.chile
-        cls.company.partner_id.sudo().l10n_cl_sii_taxpayer_type = "1"
-        cls.receiver.l10n_cl_sii_taxpayer_type = "1"
-        cls.company_data["default_journal_sale"].l10n_latam_use_documents = True
-
-    def _issue_note(self, source, target, code, operation, reason):
-        if code == "61":
-            note = self.create_credit_note(source, target, operation=operation)
-            note.dte_note_reason = reason
-            line = note.invoice_line_ids.filtered(
-                lambda item: item.display_type == "product"
-            )[:1]
-            if operation == "return":
-                line.quantity /= 2
-        else:
-            wizard = self.env["account.debit.note"].create(
-                {
-                    "move_ids": [Command.set(source.ids)],
-                    "date": source.invoice_date,
-                    "reason": reason,
-                    "dte_note_operation": operation,
-                }
-            )
-            action = wizard.create_debit()
-            note = self.env["account.move"].browse(action["res_id"])
-            if operation == "amount":
-                source_line = source.invoice_line_ids.filtered(
-                    lambda item: item.display_type == "product"
-                )[:1]
-                note.invoice_line_ids = [
-                    Command.create(
-                        {
-                            "product_id": source_line.product_id.id,
-                            "account_id": source_line.account_id.id,
-                            "name": "Synthetic debit adjustment",
-                            "quantity": 1,
-                            "price_unit": 100,
-                            "dte_note_origin_line_number": 1,
-                            "tax_ids": [Command.set(source_line.tax_ids.ids)],
-                        }
-                    )
-                ]
-        self.validate_authorization(document_code=code, folio_start=920, folio_end=923)
-        note.action_post()
-        document = note.with_user(self.dte_manager).issue_dte()
-        return self.create_sample(document), note
-
-    def _create_note_sample(self, code="61", operation="cancel", reason=None):
-        source, target, _snapshot = self.create_accepted_source()
-        self.create_signing_profile()
-        return self._issue_note(
-            source, target, code, operation, reason or "Anulación documentada"
-        )
-
-    def _check_pdf(self, sample, note, label, operation_label):
+class TestNoteReport(NoteSampleCase):
+    def _check_pdf(self, sample, note, label):
         sample = sample.with_context(force_report_rendering=True)
         artifacts = sample.document_id.artifact_ids
         original = {item.id: (item.sha256, item.content) for item in artifacts}
         signed_xml = sample._get_signed_xml()
         with patch(
-            "odoo.addons.l10n_cl_dte_report.report.dte_document_report.encode",
-            wraps=encode,
+            "odoo.addons.l10n_cl_dte_report.report.dte_document_report"
+            ".ted_barcode_codewords",
+            wraps=ted_barcode_codewords,
         ) as barcode_encoder:
             values = self.env[
                 "report.l10n_cl_dte_report.dte_print_sample"
             ]._get_report_values(sample.ids)["sample_data"][sample.id]
             barcode_encoder.assert_called_once_with(
-                re.sub(rb">\n[ \t]*<", b"><", _extract_ted_bytes(signed_xml)),
-                columns=18,
-                security_level=4,
+                re.sub(rb">\n[ \t]*<", b"><", _extract_ted_bytes(signed_xml))
             )
         reference = values["references"][0]
         self.assertEqual(
@@ -125,16 +60,14 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
         )
         text = " ".join(pdf.pages[0].extract_text().split())
         self.assertNotIn(note.name, text)
+        reference_date = fields.Date.to_date(reference["date"])
         for expected in (
-            label,
-            operation_label,
-            "Referencias",
-            "Folio",
+            label.upper(),
+            "Documento de referencia",
             reference["folio"],
-            reference["date"],
+            reference_date.strftime("%d/%m/%Y"),
             reference["reason"],
-            values["total"],
-            "IVA",
+            note._dte_report_format_amount(note.amount_total, note.currency_id),
         ):
             self.assertIn(expected, text)
         self.assertEqual(sample.pdf_sha256, hashlib.sha256(pdf_bytes).hexdigest())
@@ -153,25 +86,21 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
         return text
 
     def test_credit_cancellation_a4(self):
-        sample, note = self._create_note_sample()
-        self._check_pdf(sample, note, "Nota de crédito electrónica", "Anulación")
+        sample, note = self.create_note_sample()
+        self._check_pdf(sample, note, "Nota de crédito electrónica")
 
     def test_partial_return_a4(self):
-        sample, note = self._create_note_sample(
+        sample, note = self.create_note_sample(
             operation="return", reason="Devolución parcial"
         )
-        self._check_pdf(
-            sample, note, "Nota de crédito electrónica", "Corrección de montos"
-        )
+        self._check_pdf(sample, note, "Nota de crédito electrónica")
 
     def test_debit_amount_increase_a4(self):
-        sample, note = self._create_note_sample("56", "amount", "Aumento de monto")
-        self._check_pdf(
-            sample, note, "Nota de débito electrónica", "Corrección de montos"
-        )
+        sample, note = self.create_note_sample("56", "amount", "Aumento de monto")
+        self._check_pdf(sample, note, "Nota de débito electrónica")
 
     def test_debit_cancellation_of_credit_a4(self):
-        credit_sample, credit = self._create_note_sample()
+        credit_sample, credit = self.create_note_sample()
         target = credit_sample.document_id
         for state, role in (
             ("submitted", "sii_response"),
@@ -181,10 +110,10 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
             target.action_record_transition(
                 state, "test_accepted_credit", artifact_id=artifact.id
             )
-        sample, note = self._issue_note(
+        sample, note = self.issue_note_sample(
             credit, target, "56", "cancel", "Anula nota de crédito"
         )
-        self._check_pdf(sample, note, "Nota de débito electrónica", "Anulación")
+        self._check_pdf(sample, note, "Nota de débito electrónica")
 
         self.env["res.lang"].sudo()._activate_lang("es_CL")
         with patch.object(
@@ -192,15 +121,17 @@ class TestNoteReport(DteReportTestCase, DteNoteTestCase, HttpCase):
             "_l10n_cl_get_withholdings",
             return_value=[{"tax_name": "Retención IVA", "tax_amount": 1900}],
         ):
-            pdf_bytes, _ = self.env["ir.actions.report"].with_context(
-                force_report_rendering=True
-            )._render_qweb_pdf("l10n_cl_dte_report.fiscal_invoice_pdf", note.ids)
+            pdf_bytes, _ = (
+                self.env["ir.actions.report"]
+                .with_context(force_report_rendering=True)
+                ._render_qweb_pdf("l10n_cl_dte_report.fiscal_invoice_pdf", note.ids)
+            )
         pages = PdfReader(io.BytesIO(pdf_bytes)).pages
         self.assertEqual(len(pages), 1)
         self.assertIn("ORIGINAL", pages[0].extract_text())
 
     def test_tampered_note_is_rejected_even_with_valid_artifact_hash(self):
-        sample, _note = self._create_note_sample()
+        sample, _note = self.create_note_sample()
         content = sample._get_signed_xml().replace(
             b"<FolioRef>730</FolioRef>", b"<FolioRef>731</FolioRef>"
         )

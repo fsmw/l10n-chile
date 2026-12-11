@@ -100,12 +100,12 @@
   width: 48%;
 }
 .dte-fiscal-copy .dte-fiscal-detail-original {
-  height: 225mm;
-  min-height: 225mm;
+  height: 185mm;
+  min-height: 185mm;
 }
 .dte-fiscal-copy .dte-fiscal-detail-cedible {
-  height: 200mm;
-  min-height: 200mm;
+  height: 160mm;
+  min-height: 160mm;
 }
 .dte-fiscal-copy .dte-fiscal-references {
   margin: 2mm 0;
@@ -137,10 +137,6 @@
   text-align: center;
   font-size: 10px;
 }
-.dte-fiscal-copy .dte-fiscal-stamp img {
-  width: 90mm;
-  max-height: 30mm;
-}
 .dte-fiscal-copy .dte-fiscal-total-cell {
   width: 45%;
 }
@@ -166,6 +162,10 @@
 .dte-fiscal-copy .dte-fiscal-receipt p {
   text-align: center;
   margin: 2mm 0 0;
+}
+.dte-fiscal-copy .dte-fiscal-environment {
+  font-weight: bold;
+  margin-top: 1mm;
 }
 .dte-fiscal-copy .dte-fiscal-draft {
   text-align: center;

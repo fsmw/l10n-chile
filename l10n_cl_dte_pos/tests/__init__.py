@@ -8,3 +8,5 @@ from . import test_pos_boleta_ui
 from . import test_pos_boleta_browser
 from . import test_mixed_boleta_totals
 from . import test_pos_invoice_after_boleta
+from . import test_pos_receipt_stamp
+from . import test_pos_pending_boleta

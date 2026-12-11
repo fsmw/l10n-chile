@@ -3,6 +3,7 @@
 
 import base64
 import io
+import re
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -18,7 +19,9 @@ from .common import DteReportTestCase
 @tagged("post_install", "-at_install")
 class TestBoletaReceipt(DteReportTestCase, HttpCase):
     def _create_boleta_sample(self, code, line_count=1):
-        if not self.env["ir.module.module"].search_count(
+        # The class runs as the DTE manager, who cannot read modules.
+        modules = self.env["ir.module.module"].sudo()
+        if not modules.search_count(
             [("name", "=", "l10n_cl_dte_boleta"), ("state", "=", "installed")]
         ):
             self.skipTest("Boleta issuance is not installed")
@@ -99,6 +102,42 @@ class TestBoletaReceipt(DteReportTestCase, HttpCase):
     def test_exempt_boleta_a4_and_thermal_pdf(self):
         self._check_real_boleta_reports("41")
 
+    def _thermal_receipt_html(self, sample):
+        html, _kind = (
+            self.env["ir.actions.report"]
+            .with_context(force_report_rendering=True)
+            ._render_qweb_html("l10n_cl_dte_report.boleta_receipt", sample.ids)
+        )
+        # Drop the inline PDF417 image so assertion messages stay readable.
+        html = re.sub(r'src="data:[^"]*"', 'src=""', html.decode())
+        return " ".join(html.split())
+
+    def test_thermal_receipt_names_the_environment_in_spanish(self):
+        sample = self._create_boleta_sample("39")
+        document = sample.document_id
+        self.assertEqual(document.sii_environment, "demo")
+        html = self._thermal_receipt_html(sample)
+        self.assertIn("Ambiente: Demostración (sin validez tributaria)", html)
+        self.assertNotIn("Ambiente: demo", html)
+        # Issuing in another environment needs a different CAF and signing
+        # setup; the receipt only reads the stored value, so set it directly.
+        for environment, label in (
+            ("certification", "Ambiente: Certificación"),
+            ("production", None),
+        ):
+            self.env.cr.execute(
+                "UPDATE l10n_cl_electronic_document SET sii_environment = %s "
+                "WHERE id = %s",
+                (environment, document.id),
+            )
+            document.invalidate_recordset(["sii_environment"])
+            html = self._thermal_receipt_html(sample)
+            self.assertNotIn(f"Ambiente: {environment}", html)
+            if label:
+                self.assertIn(label, html)
+            else:
+                self.assertNotIn("Ambiente:", html)
+
     def test_valid_xml_for_another_folio_is_rejected(self):
         sample = self._create_boleta_sample("39")
         content = base64.b64decode(sample.signed_artifact_id.content)
@@ -115,3 +154,25 @@ class TestBoletaReceipt(DteReportTestCase, HttpCase):
         other_sample = self.create_sample(other)
         with self.assertRaisesRegex(ValidationError, "identity does not match"):
             other_sample._get_signed_xml()
+
+    def _thermal_receipt_text(self, sample):
+        html, _kind = self.env["ir.actions.report"]._render_qweb_html(
+            "l10n_cl_dte_report.boleta_receipt", sample.ids
+        )
+        return " ".join(html.decode().split())
+
+    def test_thermal_receipt_prints_the_sii_resolution(self):
+        self.company.sudo().write(
+            {
+                "dte_sii_resolution_number": "80",
+                "dte_sii_resolution_date": "2014-08-22",
+            }
+        )
+        sample = self._create_boleta_sample("39")
+        text = self._thermal_receipt_text(sample)
+        stamp = text.index("Timbre electrónico SII")
+        resolution = text.index("Res. N° 80 de 2014")
+        self.assertLess(stamp, resolution)
+        self.assertLess(resolution, text.index("Verifique en www.sii.cl"))
+        self.company.sudo().dte_sii_resolution_date = False
+        self.assertNotIn("Res. N°", self._thermal_receipt_text(sample))

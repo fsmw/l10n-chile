@@ -218,3 +218,27 @@ class TestNoteXmlAndWizards(DteNoteTestCase):
         issued = debit.with_user(self.dte_manager).issue_dte()
         self.assertEqual(issued.document_code, "56")
         self.assertEqual(issued.note_target_document_id, document)
+
+    def test_note_to_a_receiver_with_long_master_data_is_valid(self):
+        name = "SOCIEDAD COMERCIAL & INVERSIONES LOS ANDES LIMITADA"
+        region = self.env.ref("base.state_cl_06")
+        self.receiver.write({"name": name, "state_id": region.id})
+        _source, _target, _note, _caf, snapshot = self._credit_snapshot()
+        self.create_signing_profile(environment="demo")
+
+        xml_bytes = SignatureService().sign_document(
+            self.company.with_user(self.dte_manager),
+            "demo",
+            NoteXmlComposer().compose_unsigned_document(snapshot),
+        )
+
+        root = etree.fromstring(xml_bytes)
+        _dte_schema().assertValid(root)
+        ns = {"sii": SII_NAMESPACE}
+        self.assertEqual(
+            root.findtext(".//sii:TED/sii:DD/sii:RSR", namespaces=ns), name[:40]
+        )
+        self.assertEqual(root.findtext(".//sii:RznSocRecep", namespaces=ns), name)
+        self.assertEqual(
+            root.findtext(".//sii:CiudadRecep", namespaces=ns), region.name[:20]
+        )

@@ -6,3 +6,4 @@ from . import test_return_acceptance
 from . import test_return_browser
 from . import test_return_tracking
 from . import test_mixed_boleta_credit_note
+from . import test_vat_included_boleta_returns
