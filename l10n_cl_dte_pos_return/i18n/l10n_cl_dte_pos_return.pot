@@ -224,12 +224,6 @@ msgstr ""
 
 #. module: l10n_cl_dte_pos_return
 #. odoo-python
-#: code:addons/l10n_cl_dte_pos_return/models/res_company.py:0
-msgid "Close all active POS sessions before changing the return policy."
-msgstr ""
-
-#. module: l10n_cl_dte_pos_return
-#. odoo-python
 #: code:addons/l10n_cl_dte_pos_return/services/pos_return_policy.py:0
 msgid "Combo, reward and tip returns are outside this POS return flow."
 msgstr ""
