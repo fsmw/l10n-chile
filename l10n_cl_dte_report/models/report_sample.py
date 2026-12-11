@@ -17,6 +17,9 @@ from odoo.addons.l10n_cl_dte_note.services.note_xml_composer import NoteXmlCompo
 from odoo.addons.l10n_cl_dte_xml.services.xml_composer import DteXmlComposer
 
 _SUPPORTED_CODES = {"33", "34", "39", "41", "61", "56"}
+# The SII reviews the print the company uses, so these samples are the fiscal
+# print of the invoice or note: original and, for invoices, the cedible copy.
+_FISCAL_PRINT_CODES = {"33", "34", "56", "61"}
 
 
 class DteReportSample(models.Model):
@@ -203,15 +206,21 @@ class DteReportSample(models.Model):
         if self.state != "draft":
             raise UserError(_("This print sample has already been generated."))
         self._get_signed_xml()
-        report = self._print_report_action(self.document_code)
-        pdf, _content_type = self.env["ir.actions.report"]._render_qweb_pdf(
-            report.id, res_ids=self.ids
-        )
+        move = self._get_fiscal_print_move()
+        if move:
+            pdf = move._get_fiscal_dte_pdf_data()["content"]
+            copies = 2 if move._dte_print_has_transferable_copy() else 1
+        else:
+            report = self._print_report_action(self.document_code)
+            pdf, _content_type = self.env["ir.actions.report"]._render_qweb_pdf(
+                report.id, res_ids=self.ids
+            )
+            copies = 1
         if not pdf.startswith(b"%PDF"):
             raise ValidationError(_("The DTE print report did not produce a PDF."))
-        if len(PdfReader(BytesIO(pdf)).pages) != 1:
+        if len(PdfReader(BytesIO(pdf)).pages) != copies:
             raise ValidationError(
-                _("Each DTE print sample must fit on exactly one page.")
+                _("Each copy of a DTE print sample must fit on exactly one page.")
             )
         super().write(
             {
@@ -223,6 +232,31 @@ class DteReportSample(models.Model):
             }
         )
         return True
+
+    def _get_fiscal_print_move(self):
+        """Return the invoice or note whose fiscal print is this sample.
+
+        Return an empty recordset for DTE types with their own sample print.
+        The summary print is never a fallback for an invoice or a note.
+        """
+        self.ensure_one()
+        move = self.env["account.move"]
+        if self.document_code not in _FISCAL_PRINT_CODES:
+            return move
+        move = self.document_id.source_move_id
+        if (
+            not move.dte_fiscal_print_ready
+            or move._get_signed_dte_print_document() != self.document_id
+            or self.document_id._get_signed_artifact() != self.signed_artifact_id
+        ):
+            raise UserError(
+                _(
+                    "The print sample of this DTE is the fiscal print of its "
+                    "posted invoice or note, signed with the same XML, and it "
+                    "is not available."
+                )
+            )
+        return move
 
     def action_download_pdf(self):
         self.ensure_one()

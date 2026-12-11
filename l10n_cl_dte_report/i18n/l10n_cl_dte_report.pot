@@ -358,7 +358,7 @@ msgstr ""
 #. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
-msgid "Each DTE print sample must fit on exactly one page."
+msgid "Each copy of a DTE print sample must fit on exactly one page."
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -798,14 +798,10 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The package must render exactly one page per DTE sample."
-msgstr ""
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The sample package did not produce a PDF."
+#: code:addons/l10n_cl_dte_report/models/report_sample.py:0
+msgid ""
+"The print sample of this DTE is the fiscal print of its posted invoice or "
+"note, signed with the same XML, and it is not available."
 msgstr ""
 
 #. module: l10n_cl_dte_report

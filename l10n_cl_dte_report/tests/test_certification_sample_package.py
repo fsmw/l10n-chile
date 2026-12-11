@@ -3,12 +3,15 @@
 
 import base64
 import hashlib
+import io
 import uuid
+
+from pypdf import PdfReader
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
-from .common import DteReportTestCase
+from .common import INVOICE_SAMPLE_PAGES, DteReportTestCase
 
 
 @tagged("post_install", "-at_install")
@@ -82,7 +85,7 @@ class TestCertificationSamplePackage(DteReportTestCase):
             )
         )
 
-        with self.mock_pdf_renderer():
+        with self.mock_pdf_renderer(pages=INVOICE_SAMPLE_PAGES):
             sample.action_generate_pdf()
             package.action_generate_package()
         package.invalidate_recordset()
@@ -98,6 +101,10 @@ class TestCertificationSamplePackage(DteReportTestCase):
         )
         self.assertEqual(
             package.manifest["samples"][0]["pdf_sha256"], sample.pdf_sha256
+        )
+        self.assertEqual(package.manifest["samples"][0]["pages"], INVOICE_SAMPLE_PAGES)
+        self.assertEqual(
+            len(PdfReader(io.BytesIO(pdf_bytes)).pages), INVOICE_SAMPLE_PAGES
         )
 
     def test_package_rejects_samples_from_another_company(self):

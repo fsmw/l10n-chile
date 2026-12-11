@@ -375,8 +375,9 @@ msgstr "Impresión fiscal requerida"
 #. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
-msgid "Each DTE print sample must fit on exactly one page."
-msgstr "Cada muestra impresa de DTE debe caber en exactamente una página."
+msgid "Each copy of a DTE print sample must fit on exactly one page."
+msgstr ""
+"Cada copia de una muestra impresa de DTE debe caber en una sola página."
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
@@ -828,15 +829,13 @@ msgstr "No se pudo generar el TED como código de barras PDF417."
 
 #. module: l10n_cl_dte_report
 #. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The package must render exactly one page per DTE sample."
-msgstr "El paquete debe generar exactamente una página por muestra de DTE."
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The sample package did not produce a PDF."
-msgstr "El paquete de muestras no generó un PDF."
+#: code:addons/l10n_cl_dte_report/models/report_sample.py:0
+msgid ""
+"The print sample of this DTE is the fiscal print of its posted invoice or "
+"note, signed with the same XML, and it is not available."
+msgstr ""
+"La muestra impresa de este DTE es la impresión fiscal de su factura o nota "
+"publicada, firmada con el mismo XML, y no está disponible."
 
 #. module: l10n_cl_dte_report
 #. odoo-python

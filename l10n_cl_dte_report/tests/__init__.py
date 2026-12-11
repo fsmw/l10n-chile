@@ -7,4 +7,5 @@ from . import test_note_report
 from . import test_certification_sample_package
 from . import test_report_sample_hooks
 from . import test_invoice_report
+from . import test_fiscal_print_sample
 from . import test_ted_barcode
