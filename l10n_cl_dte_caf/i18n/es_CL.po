@@ -379,6 +379,19 @@ msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: l10n_cl_dte_caf
+#: model:ir.model.fields,help:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__date_to
+msgid ""
+"Last day the folios of this CAF can be used. For documents that grant VAT "
+"credit (33, 43, 46, 56 and 61), validation sets it to 180 days after the "
+"authorization date at the latest, because the SII rejects folios of a CAF "
+"older than six months."
+msgstr ""
+"Último día en que se pueden usar los folios de este CAF. En los documentos "
+"que dan derecho a crédito fiscal (33, 43, 46, 56 y 61), la validación lo "
+"fija como máximo 180 días después de la fecha de autorización, porque el SII"
+" rechaza folios de un CAF de más de seis meses."
+
+#. module: l10n_cl_dte_caf
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_authorization__name
 #: model:ir.model.fields,field_description:l10n_cl_dte_caf.field_l10n_cl_caf_trust_key__name
 msgid "Name"
@@ -809,6 +822,18 @@ msgstr ""
 #: code:addons/l10n_cl_dte_caf/models/caf_trust_key.py:0
 msgid "The trust key fingerprint is calculated automatically."
 msgstr "La huella de la llave de confianza se calcula automáticamente."
+
+#. module: l10n_cl_dte_caf
+#. odoo-python
+#: code:addons/l10n_cl_dte_caf/models/caf_authorization.py:0
+msgid ""
+"This CAF expired on %(date)s. The SII accepts folios of documents that grant"
+" VAT credit only for six months after the CAF authorization date. Request a "
+"new CAF."
+msgstr ""
+"Este CAF venció el %(date)s. El SII acepta folios de documentos que dan "
+"derecho a crédito fiscal solo durante seis meses desde la fecha de "
+"autorización del CAF. Solicite un CAF nuevo."
 
 #. module: l10n_cl_dte_caf
 #: model:ir.model.constraint,message:l10n_cl_dte_caf.constraint_l10n_cl_caf_authorization_caf_company_digest_uniq
