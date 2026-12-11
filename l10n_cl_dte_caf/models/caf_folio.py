@@ -1,10 +1,12 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from psycopg2 import IntegrityError, errors
+from psycopg2 import IntegrityError
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+
+from odoo.addons.l10n_cl_dte_core.tools.concurrency import ConcurrentUpdateError
 
 
 class CafFolio(models.Model):
@@ -238,7 +240,7 @@ class CafAuthorization(models.Model):
                 "l10n_cl_caf_folio_folio_company_type_number_uniq",
             }
             if error.diag.constraint_name in concurrency_constraints:
-                raise errors.SerializationFailure(
+                raise ConcurrentUpdateError(
                     "Concurrent CAF reservation changed the next available folio; "
                     "retry the complete transaction with the same reservation key."
                 ) from error
