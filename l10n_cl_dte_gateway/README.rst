@@ -134,11 +134,14 @@ explicitly selected. Tests mock HTTP and never contact SII.
 Dispatch claims are committed in a separate cursor transaction before
 external I/O. This small independent transaction is required to prevent
 a rolled-back job from sending the same envelope again. A connection
-loss after upload stays unknown and cannot be resent. An explicit retry
-is available only when the failure is confirmed to precede upload. Query
-retries never upload a document. If a worker is lost without obtaining a
-TrackID, retain the sending/unknown record and reconcile the SII
-receipt; do not reset it to pending.
+loss after upload stays unknown and cannot be resent. When a concurrent
+database change rolls back the transaction that records the SII receipt
+and TrackID, the receipt kept in memory is recorded again in new
+transactions, a bounded number of times; the envelope is never uploaded
+again. An explicit retry is available only when the failure is confirmed
+to precede upload. Query retries never upload a document. If a worker is
+lost without obtaining a TrackID, retain the sending/unknown record and
+reconcile the SII receipt; do not reset it to pending.
 
 Protocol references: `SII automation
 documentation <https://www.sii.cl/factura_electronica/factura_mercado/instructivo.htm>`__,

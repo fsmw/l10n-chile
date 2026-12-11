@@ -6,6 +6,7 @@ import psycopg2
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.service.model import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 from odoo.tools import SQL
 
 from ..services.certification_auth import SiiTransportError
@@ -24,6 +25,19 @@ POLL_BATCH_SIZE = 200
 POLL_SEARCH_FACTOR = 5
 # After a month without a final answer the DTE needs a person, not a poller.
 POLL_MAX_AGE = timedelta(days=30)
+
+
+class UnrecordedUploadOutcome(Exception):
+    """SII received an upload whose outcome a database conflict rolled back.
+
+    It carries the in-memory SII result out of the failed transaction so a
+    fresh one can record it; the envelope itself is never uploaded again.
+    """
+
+    def __init__(self, attempt_id, result):
+        super().__init__(attempt_id)
+        self.attempt_id = attempt_id
+        self.result = result
 
 
 class ElectronicSubmission(models.Model):
@@ -431,6 +445,14 @@ class ElectronicSubmission(models.Model):
             result = SiiTransportError(
                 type(error).__name__, dispatched=True, code="unexpected_error"
             )
+        try:
+            return self._record_upload_outcome(attempt, result)
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as error:
+            # The rollback loses the receipt, not the upload: record it anew.
+            raise UnrecordedUploadOutcome(attempt.id, result) from error
+
+    def _record_upload_outcome(self, attempt, result):
+        """Apply the result of a dispatched upload; database errors escape."""
         try:
             self._apply_production_outcome(attempt, result, "send")
         except Exception as error:  # the upload already happened
