@@ -6,8 +6,9 @@ import hashlib
 import json
 
 from odoo import _, api, fields, models
+from odoo.addons.l10n_cl_dte_core.tools.concurrency import ConcurrentUpdateError
 from odoo.exceptions import AccessError, UserError, ValidationError
-from psycopg2.errors import SerializationFailure, UniqueViolation
+from psycopg2.errors import UniqueViolation
 
 from ..services.incoming_validation import IncomingValidationService, normalize_vat
 
@@ -128,7 +129,7 @@ class IncomingDteImport(models.Model):
                     content, channel, filename, digest, result, planned, invalid
                 )
         except UniqueViolation as error:
-            raise SerializationFailure(
+            raise ConcurrentUpdateError(
                 "Retry concurrent incoming DTE import"
             ) from error
 

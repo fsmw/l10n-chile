@@ -186,7 +186,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Ambiente:"
+msgid "Ambiente: Certificación"
+msgstr ""
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Ambiente: Demostración (sin validez tributaria)"
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -358,7 +363,7 @@ msgstr ""
 #. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
-msgid "Each DTE print sample must fit on exactly one page."
+msgid "Each copy of a DTE print sample must fit on exactly one page."
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -624,12 +629,6 @@ msgid "Only a signed DTE can be printed."
 msgstr ""
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "PDF417 TED"
-msgstr ""
-
-#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
 msgid "Package output fields are assigned by the system."
@@ -714,14 +713,14 @@ msgid "Res."
 msgstr ""
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.custom_header_dte_folio
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
-msgid "S.I.I. –"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Res. N°"
 msgstr ""
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.report_invoice_document_dte_stamp
-msgid "SII electronic stamp"
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.custom_header_dte_folio
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
+msgid "S.I.I. –"
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -804,14 +803,10 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The package must render exactly one page per DTE sample."
-msgstr ""
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The sample package did not produce a PDF."
+#: code:addons/l10n_cl_dte_report/models/report_sample.py:0
+msgid ""
+"The print sample of this DTE is the fiscal print of its posted invoice or "
+"note, signed with the same XML, and it is not available."
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -886,18 +881,18 @@ msgid "Timbre Electrónico S.I.I."
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.ted_barcode_image
+msgid "Timbre Electrónico SII"
+msgstr ""
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Timbre Electrónico del Documento (TED)"
 msgstr ""
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
-msgid "Timbre electrónico SII"
-msgstr ""
-
-#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Timbre electrónico SII<br/>Verifique en www.sii.cl"
+msgid "Timbre electrónico SII<br/>"
 msgstr ""
 
 #. module: l10n_cl_dte_report
@@ -928,12 +923,18 @@ msgid "VAT on commissions and charges"
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Verifique en www.sii.cl"
+msgstr ""
+
+#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
 msgid "You cannot create samples for this company."
 msgstr ""
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "de"
 msgstr ""

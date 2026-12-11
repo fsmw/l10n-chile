@@ -451,16 +451,6 @@ class AccountMove(models.Model):
         """Use fiscal amounts and references from the buyer-issued credit note."""
         ns = {"s": "http://www.sii.cl/SiiDte"}
         totals = payload.find("s:Encabezado/s:Totales", ns)
-        refs = []
-        for ref in payload.findall("s:Referencia", ns):
-            date = fields.Date.to_date(ref.findtext("s:FchRef", namespaces=ns))
-            refs.append({
-                "type": ref.findtext("s:TpoDocRef", namespaces=ns),
-                "folio": ref.findtext("s:FolioRef", namespaces=ns),
-                "date": date.strftime("%d/%m/%Y"),
-                "code": ref.findtext("s:CodRef", namespaces=ns),
-                "reason": ref.findtext("s:RazonRef", namespaces=ns),
-            })
         return {
             "signed_amounts": {
                 key: int(totals.findtext("s:" + tag, default="0", namespaces=ns))
@@ -468,8 +458,38 @@ class AccountMove(models.Model):
                                  ("subtotal_amount_exempt", "MntExe"),
                                  ("vat_amount", "IVA"), ("total_amount", "MntTotal"))
             },
-            "signed_references": refs,
+            "signed_references": self._signed_print_references(payload),
         }
+
+    @api.model
+    def _signed_print_references(self, payload):
+        """Return the ``Referencia`` rows of a signed DTE for its print.
+
+        The SII Manual de Muestras Impresas asks for the referenced document
+        name in words, its folio, date and reason; an unknown code prints as is.
+        """
+        ns = {"s": "http://www.sii.cl/SiiDte"}
+        references = []
+        for ref in payload.findall("s:Referencia", ns):
+            code = ref.findtext("s:TpoDocRef", default="", namespaces=ns)
+            date = fields.Date.to_date(ref.findtext("s:FchRef", namespaces=ns))
+            references.append(
+                {
+                    "type": self._reference_document_type_name(code),
+                    "folio": ref.findtext("s:FolioRef", namespaces=ns),
+                    "date": date.strftime("%d/%m/%Y"),
+                    "code": ref.findtext("s:CodRef", default="", namespaces=ns),
+                    "reason": ref.findtext("s:RazonRef", default="", namespaces=ns),
+                }
+            )
+        return references
+
+    @api.model
+    def _reference_document_type_name(self, code):
+        document_type = self.env["l10n_latam.document.type"].search(
+            [("code", "=", code), ("country_id.code", "=", "CL")], limit=1
+        )
+        return document_type.name or code
 
     @api.model
     def _liquidation_print_values(self, payload):
@@ -524,24 +544,19 @@ class AccountMove(models.Model):
             if header is not None
             else None
         )
-        resolution_date = (
-            company.dte_certification_resolution_date
-            if document.sii_environment == "certification"
-            else company.dte_sii_resolution_date
-        )
         return {
             "folio": document.folio,
+            "signed_references": (
+                self._signed_print_references(header.getparent())
+                if header is not None
+                else []
+            ),
             **(self._liquidation_print_values(header.getparent()) if document.document_code == "43" else {}),
             **(self._purchase_credit_print_values(header.getparent())
                if document.document_code in {"56", "61"}
                and document.note_root_document_id.document_code == "46" else {}),
             "barcode": render_ted_barcode(_extract_ted_bytes(signed)),
-            "resolution_number": (
-                "0"
-                if document.sii_environment == "certification"
-                else company.dte_sii_resolution_number or "0"
-            ),
-            "resolution_year": resolution_date.year if resolution_date else "",
+            **document._dte_print_resolution(),
             "is_demo": document.sii_environment == "demo",
             "issuer_activity": issuer_activity or company.partner_id.industry_id.name,
             "receiver_activity": receiver_activity or self.partner_id.industry_id.name,

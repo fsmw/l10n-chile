@@ -2,6 +2,7 @@ from . import test_demo_sii_gateway
 from . import test_production_readiness
 from . import test_electronic_submission
 from . import test_submission_attempt
+from . import test_status_poll_race
 from . import test_certification_transport
 from . import test_production_auth
 from . import test_production_transport
@@ -9,8 +10,10 @@ from . import test_production_document_outcome
 from . import test_production_binding
 from . import test_production_request
 from . import test_production_upload_rejection
+from . import test_upload_non_content_status
 from . import test_production_outcome_application
 from . import test_export_payload_envelope
+from . import test_outcome_retry_channels
 from . import test_envelope_result_import
 from . import test_certification_authentication
 from . import test_envelope_readiness
@@ -20,3 +23,4 @@ from . import test_claim_registry
 from . import test_boleta_rest
 from . import test_certification_submission_job
 from . import test_durable_send_claim
+from . import test_certification_document_status

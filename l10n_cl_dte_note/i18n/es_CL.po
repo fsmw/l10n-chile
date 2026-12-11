@@ -1162,6 +1162,12 @@ msgstr "monto de línea"
 #. module: l10n_cl_dte_note
 #. odoo-python
 #: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
+msgid "line total"
+msgstr "total de la línea"
+
+#. module: l10n_cl_dte_note
+#. odoo-python
+#: code:addons/l10n_cl_dte_note/services/note_snapshot.py:0
 msgid "tax amount"
 msgstr "monto del impuesto"
 

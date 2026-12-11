@@ -351,14 +351,22 @@ class PosReturnPolicyService:
         for source_id, base in zip(ids, lines, strict=True):
             details = base["tax_details"]
             excluded = details["total_excluded_currency"]
-            included = details["total_included_currency"]
-            result[source_id] = {"base": excluded, "total": included}
+            # Lines keep the amounts the POS stores; document totals add the
+            # deltas the tax engine spreads when it rounds the VAT globally.
+            result[source_id] = {
+                "base": excluded,
+                "total": details["total_included_currency"],
+            }
+            net = excluded + details["delta_total_excluded_currency"]
+            vat = sum(
+                tax_data["tax_amount_currency"] for tax_data in details["taxes_data"]
+            )
             component = (
                 "net" if any(tax.amount for tax in base["tax_ids"]) else "exempt"
             )
-            totals[component] += excluded
-            totals["vat"] += included - excluded
-            totals["total"] += included
+            totals[component] += net
+            totals["vat"] += vat
+            totals["total"] += net + vat
         return result, totals
 
     def _lock(self, target, original):

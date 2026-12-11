@@ -50,7 +50,7 @@ class ElectronicDocument(models.Model):
             or self.sii_environment != submission.environment
             or self.company_id.dte_sii_environment != submission.environment
             or self.preparation_state != "queued"
-            or self.fiscal_state != "unknown"
+            or not submission._awaits_first_receipt()
             or submission.state != "sending"
             or submission.track_id
             or correlation_key != submission.idempotency_key

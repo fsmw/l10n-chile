@@ -58,6 +58,9 @@ PORTAL_URL = "https://" + CERTIFICATION_HOST
 PORTAL_URLS = {env: "https://" + host for env, host in PORTAL_HOSTS.items()}
 # Key id of every Certification CAF; Production CAFs use other SII keys.
 IDK = "100"
+# A company without a previous CAF of a type starts its numbering at folio 1,
+# the value the SII proposes when it asks for the initial folio.
+FIRST_FOLIO = 1
 MAX_REDIRECTS = 10
 CONNECT_TIMEOUT = 15
 LOGIN_TIMEOUT = 45
@@ -70,6 +73,21 @@ USER_AGENT = (
 )
 
 _logger = logging.getLogger(__name__)
+
+
+def _asks_initial_folio(form):
+    """Whether SII asks for the initial folio of a first CAF of this type.
+
+    For a company without previous CAFs of the type, the confirmation step
+    shows no history and an initial folio field instead of the reserved range.
+    """
+    inputs = form["inputs"]
+    return (
+        "of_confirma_folio" in form["action"]
+        and "FOLIO_INICIAL" in inputs
+        and inputs.get("CON_HISTORIA") == "0"
+        and inputs.get("CANT_TIMBRAJES") == "0"
+    )
 
 
 class PycurlTransport:
@@ -406,19 +424,21 @@ class SiiCafWebClient:
                 "ACEPTAR": "Continuar",
             }
             referer = base + "/of_solicita_folios"
+            first_request = False
             for _attempt in range(4):
                 form = _parse_form(html)
                 if check_quantity_limit:
                     _check_quantity_limit(form["inputs"], quantity)
                 action = _resolve_url(base + "/", form["action"])
                 self._validate_assistant_url(action)
-                html = self._assistant_request(
-                    session,
-                    "POST",
-                    action,
-                    {**form["inputs"], **overrides},
-                    referer,
-                )
+                values = {**form["inputs"], **overrides}
+                if _asks_initial_folio(form):
+                    first_request = True
+                    values.update(
+                        FOLIO_INICIAL=str(FIRST_FOLIO),
+                        ACEPTAR=form["inputs"].get("ACEPTAR") or "Continuar",
+                    )
+                html = self._assistant_request(session, "POST", action, values, referer)
                 _check_session(html)
                 _check_sii_error(html)
                 referer = action
@@ -441,6 +461,7 @@ class SiiCafWebClient:
                 or folio_end < folio_start
                 or folio_end - folio_start + 1 != quantity
                 or not confirmation["inputs"].get("NOMUSU")
+                or (first_request and folio_start != FIRST_FOLIO)
             ):
                 raise CafRequestRejected("folio_range_unexpected")
             return action, confirmation, referer, rut, dv, folio_start, folio_end

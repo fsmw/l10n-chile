@@ -48,6 +48,10 @@ class CertificationBoletaAdapter(BoletaIssuanceAdapter):
             line.update(
                 unit_price=format(price, "f"), subtotal=str(int(source.price_total))
             )
+            # The set details are the exact case prices; without the gross
+            # keys the composer serializes them as the SII accepted them.
+            line.pop("gross_unit_price", None)
+            line.pop("gross_subtotal", None)
             if source.product_uom_id == move.env.ref("uom.product_uom_kgm"):
                 line["uom"] = "Kg"
         return snapshot

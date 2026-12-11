@@ -236,7 +236,27 @@ class PosOrder(models.Model):
         if self.dte_return_target_document_id:
             PosReturnPolicyService(self.env).validate_return(self)
             return
+        if (
+            not draft
+            and self.company_id.country_id.code == "CL"
+            and not self.session_id.dte_pos_returns_enabled
+            and any(line.qty < 0 for line in self.lines)
+        ):
+            # The session keeps the company setting it had when it opened.
+            raise UserError(
+                _(
+                    "Chilean POS returns are disabled for this POS session. A DTE "
+                    "manager can activate 'Enable Chilean POS Returns' on the "
+                    "company; it applies to POS sessions opened afterwards."
+                )
+            )
         return super()._check_pos_dte_order_before_processing(draft)
+
+    def _can_defer_pos_dte_issuance(self):
+        # A refund returns money now; it is never saved without its credit note.
+        return not self.dte_return_target_document_id and (
+            super()._can_defer_pos_dte_issuance()
+        )
 
     def _process_saved_order(self, draft):
         result = super()._process_saved_order(draft)

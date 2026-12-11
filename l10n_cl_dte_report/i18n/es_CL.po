@@ -203,8 +203,13 @@ msgstr ""
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Ambiente:"
-msgstr "Ambiente:"
+msgid "Ambiente: Certificación"
+msgstr "Ambiente: Certificación"
+
+#. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Ambiente: Demostración (sin validez tributaria)"
+msgstr "Ambiente: Demostración (sin validez tributaria)"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
@@ -375,8 +380,9 @@ msgstr "Impresión fiscal requerida"
 #. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
-msgid "Each DTE print sample must fit on exactly one page."
-msgstr "Cada muestra impresa de DTE debe caber en exactamente una página."
+msgid "Each copy of a DTE print sample must fit on exactly one page."
+msgstr ""
+"Cada copia de una muestra impresa de DTE debe caber en una sola página."
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
@@ -648,12 +654,6 @@ msgid "Only a signed DTE can be printed."
 msgstr "Solo se puede imprimir un DTE firmado."
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "PDF417 TED"
-msgstr "TED PDF417"
-
-#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
 msgid "Package output fields are assigned by the system."
@@ -742,15 +742,15 @@ msgid "Res."
 msgstr "Res."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Res. N°"
+msgstr "Res. N°"
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.custom_header_dte_folio
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
 msgid "S.I.I. –"
 msgstr "S.I.I. –"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.report_invoice_document_dte_stamp
-msgid "SII electronic stamp"
-msgstr "Sello electrónico SII"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
@@ -834,15 +834,13 @@ msgstr "No se pudo generar el TED como código de barras PDF417."
 
 #. module: l10n_cl_dte_report
 #. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The package must render exactly one page per DTE sample."
-msgstr "El paquete debe generar exactamente una página por muestra de DTE."
-
-#. module: l10n_cl_dte_report
-#. odoo-python
-#: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
-msgid "The sample package did not produce a PDF."
-msgstr "El paquete de muestras no generó un PDF."
+#: code:addons/l10n_cl_dte_report/models/report_sample.py:0
+msgid ""
+"The print sample of this DTE is the fiscal print of its posted invoice or "
+"note, signed with the same XML, and it is not available."
+msgstr ""
+"La muestra impresa de este DTE es la impresión fiscal de su factura o nota "
+"publicada, firmada con el mismo XML, y no está disponible."
 
 #. module: l10n_cl_dte_report
 #. odoo-python
@@ -916,19 +914,19 @@ msgid "Timbre Electrónico S.I.I."
 msgstr "Timbre Electrónico S.I.I."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.ted_barcode_image
+msgid "Timbre Electrónico SII"
+msgstr "Timbre Electrónico SII"
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Timbre Electrónico del Documento (TED)"
 msgstr "Timbre Electrónico del Documento (TED)"
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
-msgid "Timbre electrónico SII"
-msgstr "Timbre electrónico SII"
-
-#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-msgid "Timbre electrónico SII<br/>Verifique en www.sii.cl"
-msgstr "Timbre electrónico SII<br/>Verifique en www.sii.cl"
+msgid "Timbre electrónico SII<br/>"
+msgstr "Timbre electrónico SII<br/>"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
@@ -958,12 +956,18 @@ msgid "VAT on commissions and charges"
 msgstr "IVA de comisiones y cargos"
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
+msgid "Verifique en www.sii.cl"
+msgstr "Verifique en www.sii.cl"
+
+#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample.py:0
 msgid "You cannot create samples for this company."
 msgstr "No puede crear muestras para esta empresa."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
 msgid "de"
 msgstr "de"

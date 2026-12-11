@@ -11,7 +11,7 @@ from odoo.addons.l10n_cl_dte_issuance.services.dte_issuance_service import (
     DteIssuanceService,
 )
 
-from .common import DteReportTestCase
+from .common import INVOICE_SAMPLE_PAGES, DteReportTestCase
 
 
 @tagged("post_install", "-at_install")
@@ -29,7 +29,7 @@ class TestDteDocumentReport(DteReportTestCase):
         sample = self.create_sample(document)
         self.assertEqual(sample.signed_artifact_id, current)
         self.assertNotEqual(sample.signed_artifact_id, original)
-        with self.mock_pdf_renderer():
+        with self.mock_pdf_renderer(pages=INVOICE_SAMPLE_PAGES):
             sample.action_generate_pdf()
         self.assertEqual(sample.state, "generated")
         self.assertTrue(original.action_verify_integrity())
@@ -51,7 +51,7 @@ class TestDteDocumentReport(DteReportTestCase):
             report_values["sample_data"][sample.id]["barcode"], validate=True
         )
         self.assertTrue(barcode.startswith(b"\x89PNG\r\n\x1a\n"))
-        with self.mock_pdf_renderer():
+        with self.mock_pdf_renderer(pages=INVOICE_SAMPLE_PAGES):
             sample.action_generate_pdf()
         sample.invalidate_recordset()
 
@@ -97,7 +97,7 @@ class TestDteDocumentReport(DteReportTestCase):
 
     def test_generated_sample_cannot_be_changed_or_deleted(self):
         sample = self.create_sample(self.create_signed_document())
-        with self.mock_pdf_renderer():
+        with self.mock_pdf_renderer(pages=INVOICE_SAMPLE_PAGES):
             sample.action_generate_pdf()
 
         with self.assertRaises(AccessError):
