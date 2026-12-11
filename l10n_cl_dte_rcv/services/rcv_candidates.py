@@ -93,6 +93,9 @@ class RcvCandidateFinder:
     def _issued_dte_moves(self, document):
         """Return the entries of our issued DTEs with this type and folio.
 
+        Only DTEs of the company's current SII mode count: each mode numbers
+        its folios independently.
+
         A rejected DTE is not a fiscal document and is ignored. Unless the
         document is a generic export, the customer RUT must match too.
         """
@@ -102,6 +105,11 @@ class RcvCandidateFinder:
         dtes = self.env["l10n_cl.electronic.document"].search(
             [
                 ("company_id", "=", document.company_id.id),
+                (
+                    "sii_environment",
+                    "=",
+                    document.company_id.dte_sii_environment,
+                ),
                 ("document_code", "=", document.document_type_code),
                 ("folio", "=", int(folio)),
                 ("fiscal_state", "!=", REJECTED_DTE_STATE),

@@ -191,6 +191,16 @@ msgid "Folio"
 msgstr ""
 
 #. module: l10n_cl_dte_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_account/models/account_move.py:0
+msgid ""
+"Folio %(folio)s of the %(environment)s SII environment is already the number"
+" of %(entry)s in journal %(journal)s. Each SII environment numbers its "
+"folios from the start: issue this environment's documents from another "
+"journal."
+msgstr ""
+
+#. module: l10n_cl_dte_account
 #: model:ir.model.fields,field_description:l10n_cl_dte_account.field_l10n_cl_dte_demo_setup_wizard__confirm_synthetic_data
 msgid "I understand these are synthetic Demo-only fiscal materials"
 msgstr ""

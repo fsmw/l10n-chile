@@ -170,6 +170,7 @@ class DteReceiverResponse(models.Model):
                 document = documents.search(
                     [
                         ("company_id", "=", company.id),
+                        ("sii_environment", "=", company.dte_sii_environment),
                         ("document_code", "=", item["document_code"]),
                         ("folio", "=", int(item["folio"])),
                         ("preparation_state", "=", "queued"),

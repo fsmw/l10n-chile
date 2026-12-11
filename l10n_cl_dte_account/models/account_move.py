@@ -87,7 +87,51 @@ class AccountMove(models.Model):
         number = str(document.folio)
         current = self.l10n_latam_document_number
         if document.folio and not (current or "").lstrip("0") == number:
+            self._check_dte_folio_free_in_journal(document)
             self.sudo().l10n_latam_document_number = number
+
+    def _check_dte_folio_free_in_journal(self, document):
+        """Refuse a folio that another posted entry of the journal already uses.
+
+        Each SII environment numbers its folios from its first CAF, so a folio
+        issued in Certification comes back in Production; an accounting journal
+        keeps one number per posted entry.
+        """
+        document_type = self.l10n_latam_document_type_id
+        number = str(document.folio)
+        if not self._skip_format_document_number():
+            number = document_type._format_document_number(number)
+        clash = (
+            self.sudo()
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("id", "!=", self.id),
+                    ("journal_id", "=", self.journal_id.id),
+                    ("state", "=", "posted"),
+                    ("name", "=", f"{document_type.doc_code_prefix} {number}"),
+                ],
+                limit=1,
+            )
+        )
+        if clash:
+            environments = dict(
+                document._fields["sii_environment"]._description_selection(self.env)
+            )
+            raise UserError(
+                _(
+                    "Folio %(folio)s of the %(environment)s SII environment is "
+                    "already the number of %(entry)s in journal %(journal)s. Each "
+                    "SII environment numbers its folios from the start: issue this "
+                    "environment's documents from another journal."
+                )
+                % {
+                    "folio": document.folio,
+                    "environment": environments.get(document.sii_environment),
+                    "entry": clash.name,
+                    "journal": self.journal_id.display_name,
+                }
+            )
 
     def _get_dte_issuance_adapter(self, document_code):
         self.ensure_one()
