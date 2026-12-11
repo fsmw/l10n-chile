@@ -72,9 +72,12 @@
                                 <p>N° <strong t-out="values['folio']" /><br />
                                     Fecha: <span t-out="values['issue_date']" />
                                 </p>
-                                <p t-if="values['environment'] != 'production'">
-                                    Ambiente: <span t-out="values['environment']" />
-                                </p>
+                                <p
+                                    t-if="values['environment'] == 'certification'"
+                                >Ambiente: Certificación</p>
+                                <p
+                                    t-elif="values['environment'] == 'demo'"
+                                >Ambiente: Demostración (sin validez tributaria)</p>
                                 <p t-if="values['receiver_name']">
                                     <span t-out="values['receiver_name']" /><br />
                                     RUT <span t-out="values['receiver_vat']" />
