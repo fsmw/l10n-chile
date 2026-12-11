@@ -5,6 +5,7 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 GUIDE_CODE = "52"
+GUIDE_IDENTITY_FIELDS = frozenset({"document_type_id", "folio", "date"})
 
 
 class DteInvoiceReference(models.Model):
@@ -34,7 +35,22 @@ class DteInvoiceReference(models.Model):
         return super().create([self._with_guide_values(vals) for vals in vals_list])
 
     def write(self, vals):
-        return super().write(self._with_guide_values(vals))
+        if "dispatch_document_id" in vals:
+            return super().write(self._with_guide_values(vals))
+        if GUIDE_IDENTITY_FIELDS.intersection(vals):
+            linked = self.filtered("dispatch_document_id")
+            unlinked = self - linked
+            if unlinked:
+                super(DteInvoiceReference, unlinked).write(vals)
+            for reference in linked:
+                super(DteInvoiceReference, reference).write(
+                    dict(
+                        vals,
+                        **reference._guide_identity(reference.dispatch_document_id),
+                    )
+                )
+            return True
+        return super().write(vals)
 
     def _with_guide_values(self, vals):
         """Take type, folio and date from the guide instead of typed values."""
@@ -68,6 +84,10 @@ class DteInvoiceReference(models.Model):
             if guide.document_code != GUIDE_CODE or not dispatch or not guide.folio:
                 raise ValidationError(
                     self.env._("The reference must be an issued delivery guide 52.")
+                )
+            if guide.fiscal_state == "rejected":
+                raise ValidationError(
+                    self.env._("A rejected delivery guide 52 cannot be referenced.")
                 )
             if guide.company_id != move.company_id or (
                 dispatch.partner_id.commercial_partner_id

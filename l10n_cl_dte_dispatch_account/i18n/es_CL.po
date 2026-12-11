@@ -14,6 +14,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_cl_dte_dispatch_account
+#. odoo-python
+#: code:addons/l10n_cl_dte_dispatch_account/models/invoice_reference.py:0
+msgid "A rejected delivery guide 52 cannot be referenced."
+msgstr "No se puede referenciar una guía de despacho 52 rechazada."
+
+#. module: l10n_cl_dte_dispatch_account
 #: model:ir.model,name:l10n_cl_dte_dispatch_account.model_l10n_cl_dte_invoice_reference
 msgid "DTE Invoice Reference"
 msgstr "Referencia de factura DTE"
