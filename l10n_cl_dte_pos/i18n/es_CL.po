@@ -353,6 +353,16 @@ msgstr "Modo contable DTE de POS"
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/pos_order.py:0
 msgid ""
+"POS order %(order)s already has its boleta; another boleta cannot be issued "
+"for the same sale."
+msgstr ""
+"El pedido de POS %(order)s ya tiene su boleta; no se puede emitir otra "
+"boleta por la misma venta."
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/pos_order.py:0
+msgid ""
 "POS refunds and exchanges require a referenced credit note. This POS DTE "
 "flow does not support them yet."
 msgstr ""

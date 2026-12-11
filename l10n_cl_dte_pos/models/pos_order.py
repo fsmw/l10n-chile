@@ -353,12 +353,18 @@ class PosOrder(models.Model):
             self._check_dte_invoice_binding(self.account_move)
         return super().unlink()
 
+    def action_pos_order_invoice(self):
+        # Refuse before the native flow writes to_invoice on the order.
+        self._check_pos_dte_order_has_no_boleta()
+        return super().action_pos_order_invoice()
+
     def _create_invoice(self, move_vals):
         self.ensure_one()
         self.check_access("read")
         self.check_access("write")
         if self.account_move or move_vals.get("pos_order_ids") != self.ids:
             raise AccessError(_("Create the invoice only for its original POS order."))
+        self._check_pos_dte_order_has_no_boleta()
         scoped = self.with_context(
             _dte_native_invoice=(_NATIVE_INVOICE, self.env.uid, tuple(self.ids))
         )
@@ -367,6 +373,23 @@ class PosOrder(models.Model):
             ._create_invoice(move_vals)
             .with_context(_dte_native_invoice=None)
         )
+
+    def _check_pos_dte_order_has_no_boleta(self):
+        """Refuse a second boleta for a sale whose order already issued one.
+
+        In session summary mode the boleta belongs to the order itself. The
+        invoice of that order is typed 39 or 41 and could issue another one.
+        """
+        for order in self:
+            chilean = order.company_id.country_id.code == "CL"
+            if chilean and order.sudo().dte_document_ids:
+                raise UserError(
+                    _(
+                        "POS order %(order)s already has its boleta; another "
+                        "boleta cannot be issued for the same sale."
+                    )
+                    % {"order": order.pos_reference or order.name}
+                )
 
     def _check_dte_invoice_source(self, move, document_code):
         if (
