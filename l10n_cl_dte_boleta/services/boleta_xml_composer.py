@@ -170,7 +170,8 @@ class BoletaXmlComposer:
                         ("RR", receiver["vat"]),
                         ("RSR", receiver["name"]),
                         ("MNT", snapshot["totals"]["total"]),
-                        ("IT1", first_line.get("description") or first_line["name"]),
+                        # The first NmbItem, cut to the 40 characters of the schema.
+                        ("IT1", first_line["name"][:40].strip()),
                     )
                 ),
                 caf_bytes,
