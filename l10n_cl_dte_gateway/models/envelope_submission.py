@@ -3,13 +3,21 @@
 
 import base64
 import hashlib
+import logging
+import random
+import time
 from collections import Counter
+from collections.abc import Mapping
 
 import psycopg2
 from markupsafe import Markup
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.service.model import (
+    MAX_TRIES_ON_CONCURRENCY_FAILURE,
+    PG_CONCURRENCY_EXCEPTIONS_TO_RETRY,
+)
 
 from ..services.certification_auth import SiiTransportError
 from ..services.certification_response_parser import (
@@ -18,6 +26,9 @@ from ..services.certification_response_parser import (
     soap_payload,
     text,
 )
+from .electronic_submission import UnrecordedUploadOutcome
+
+_logger = logging.getLogger(__name__)
 
 
 class SiiEnvelopeSubmission(models.Model):
@@ -417,11 +428,55 @@ class SiiEnvelopeSubmission(models.Model):
         observe a claim committed after its snapshot, nor safely update that row.
         Keep response recording in this second independent transaction instead.
         """
-        with self.env.registry.cursor() as dispatch_cr:
-            dispatch_env = api.Environment(
-                dispatch_cr, self.env.uid, dict(self.env.context)
-            )
-            self.with_env(dispatch_env)._send_claimed(attempt_id)
+        try:
+            with self.env.registry.cursor() as dispatch_cr:
+                dispatch_env = api.Environment(
+                    dispatch_cr, self.env.uid, dict(self.env.context)
+                )
+                self.with_env(dispatch_env)._send_claimed(attempt_id)
+        except UnrecordedUploadOutcome as unrecorded:
+            self._record_envelope_outcome_again(unrecorded)
+
+    def _record_envelope_outcome_again(self, unrecorded):
+        """Record a rolled-back envelope outcome in fresh transactions; no resend."""
+        self.ensure_one()
+        for tryno in range(1, MAX_TRIES_ON_CONCURRENCY_FAILURE + 1):
+            time.sleep(random.uniform(0.0, 2**tryno))
+            try:
+                with self.env.registry.cursor() as retry_cr:
+                    retry_env = api.Environment(
+                        retry_cr, self.env.uid, dict(self.env.context)
+                    )
+                    return self.with_env(retry_env)._retry_envelope_outcome(unrecorded)
+            except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+                if tryno < MAX_TRIES_ON_CONCURRENCY_FAILURE:
+                    continue
+                self._log_unrecorded_envelope(
+                    unrecorded, "the envelope remains in sending state"
+                )
+                raise
+        return True
+
+    def _retry_envelope_outcome(self, unrecorded):
+        self.invalidate_recordset()
+        attempt = self.env["l10n_cl.sii.envelope.attempt"].browse(unrecorded.attempt_id)
+        attempt.invalidate_recordset(["state"])
+        if self.state != "sending" or attempt.state != "running":
+            self._log_unrecorded_envelope(unrecorded, "the send was already settled")
+            return True
+        return self._record_envelope_outcome(attempt, unrecorded.result)
+
+    def _log_unrecorded_envelope(self, unrecorded, reason):
+        """Keep the TrackID of an envelope upload SII received."""
+        result = unrecorded.result
+        track_id = isinstance(result, Mapping) and result.get("track_id")
+        _logger.error(
+            "SII received envelope submission %s (TrackID %s) but its outcome "
+            "was not recorded: %s.",
+            self.id,
+            track_id or "unknown",
+            reason,
+        )
 
     def _send_claimed(self, attempt_id):
         self.ensure_one()
@@ -433,7 +488,6 @@ class SiiEnvelopeSubmission(models.Model):
         attempt = self.env["l10n_cl.sii.envelope.attempt"].browse(attempt_id)
         if attempt.submission_id != self or attempt.state != "running":
             raise UserError(_("The SII dispatch claim is not valid for this envelope."))
-        response = None
         try:
             result = gateway.send_envelope(
                 self.company_id,
@@ -441,6 +495,21 @@ class SiiEnvelopeSubmission(models.Model):
                 base64.b64decode(self.request_xml),
                 self.idempotency_key,
             )
+        except psycopg2.Error:
+            raise
+        except Exception as error:
+            result = error
+        try:
+            return self._record_envelope_outcome(attempt, result)
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as error:
+            raise UnrecordedUploadOutcome(attempt.id, result) from error
+
+    def _record_envelope_outcome(self, attempt, result):
+        """Apply the result of a dispatched envelope upload; DB errors escape."""
+        response = None
+        try:
+            if isinstance(result, Exception):
+                raise result
             response = result.get("raw_response")
             track_id = (result.get("track_id") or "").strip()
             if result.get("is_simulated"):
