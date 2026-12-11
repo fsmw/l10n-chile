@@ -55,6 +55,19 @@ class TestPosReturnAcceptance(PosReturnCase):
         self.open_new_session()
         return original
 
+    def test_disabled_returns_explain_the_company_setting(self):
+        self.company.dte_pos_returns_enabled = False
+        original = self.sale()
+        self.assertFalse(original.session_id.dte_pos_returns_enabled)
+        before = self.env["pos.order"].search_count([])
+        with self.assertRaises(UserError) as caught, self.cr.savepoint():
+            self.refund(original)
+        message = str(caught.exception)
+        self.assertIn("Enable Chilean POS Returns", message)
+        self.assertIn("POS sessions opened afterwards", message)
+        self.assertNotIn("does not support them yet", message)
+        self.assertEqual(before, self.env["pos.order"].search_count([]))
+
     def test_legacy_sale_requires_mapping_before_payment(self):
         original = self.legacy_sale()
         with self.assertRaises(ValidationError), self.cr.savepoint():
@@ -371,8 +384,12 @@ class TestPosReturnAcceptance(PosReturnCase):
 
     def test_policy_cannot_change_during_open_session(self):
         self.sale()
-        with self.assertRaises(UserError), self.cr.savepoint():
+        with self.assertRaises(UserError) as error, self.cr.savepoint():
             self.company.dte_pos_returns_enabled = False
+        message = str(error.exception)
+        self.assertIn("Enable Chilean POS Returns", message)
+        self.assertIn(f"Open or closing: {self.config.name}.", message)
+        self.assertTrue(self.company.dte_pos_returns_enabled)
 
     def test_plain_pos_user_cannot_issue_credit(self):
         original = self.sale()

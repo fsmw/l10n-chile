@@ -4,14 +4,19 @@
 from datetime import timedelta
 from unittest.mock import Mock, patch
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from ..services.certification_auth import SiiTransportError
+from ..services.document_status import NOT_RECEIVED_MIN_AGE, RECONCILE_NOT_RECEIVED
 from ..services.production_gateway import ProductionSiiGateway
 from ..services.production_response_parser import parse_status, parse_upload
 from ..services.production_transport import ProductionSiiTransport
+from ..services.sii_authentication import ProductionSiiAuthentication
+from .common_certification_request import document_status_response
 from .common_production_request import ProductionRequestCase
 from .test_certification_transport import status_response, upload_response
 
@@ -114,6 +119,56 @@ class TestProductionSubmissionJob(ProductionRequestCase):
         self.assertEqual(self.submission.state, "outcome_unknown")
         self.assertIn("Timeout", self.submission.sii_message)
         self.assertFalse(self.submission._was_never_dispatched())
+
+    def test_lost_upload_proven_unreceived_on_palena_is_resent(self):
+        lost = SiiTransportError("Connection lost", dispatched=True, code="timeout")
+        self._send(side_effect=lost)
+        first = self._send_attempts()
+        self.assertEqual(first.state, "unknown")
+        first.flush_recordset()
+        age = NOT_RECEIVED_MIN_AGE + timedelta(minutes=1)
+        self.env.cr.execute(
+            "UPDATE l10n_cl_submission_attempt SET started_at = started_at - %s, "
+            "completed_at = completed_at - %s WHERE id = %s",
+            [age, age, first.id],
+        )
+        first.invalidate_recordset()
+        with (
+            patch.object(ProductionSiiAuthentication, "token", return_value="tok42"),
+            patch.object(
+                ProductionSiiAuthentication,
+                "post",
+                return_value=document_status_response(),
+            ) as post,
+        ):
+            self.submission.with_context(
+                queue_job__no_delay=True
+            ).action_enqueue_reconciliation()
+        self.assertEqual(post.call_args.args[0], "/DTEWS/QueryEstDte.jws")
+        call = etree.fromstring(post.call_args.kwargs["data"]).find(
+            ".//{https://palena.sii.cl/DTEWS/QueryEstDte.jws}getEstDte"
+        )
+        self.assertIsNotNone(call)
+        self.assertEqual(call[-1].text, "tok42")
+        self.assertEqual(self.submission.state, "error", self.submission.sii_message)
+        self.assertEqual(self.document.fiscal_state, "outcome_unknown")
+        proof = self.submission.attempt_ids - first
+        self.assertEqual(proof.error_code, RECONCILE_NOT_RECEIVED)
+        send = self._resend_with_receipt()
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(self.submission.state, "submitted")
+        self.assertEqual(self.document.fiscal_state, "submitted")
+        self.assertEqual(first.state, "unknown")
+        self.assertEqual(len(self._send_attempts()), 2)
+
+    def _resend_with_receipt(self):
+        with patch.object(
+            ProductionSiiTransport, "send_envelope", return_value=self._upload()
+        ) as send:
+            self.submission.with_context(
+                queue_job__no_delay=True
+            ).action_enqueue_submission()
+        return send
 
     def _poll(self, *responses):
         self._send(return_value=self._upload())

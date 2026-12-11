@@ -38,3 +38,28 @@ class TestPosBoletaAccountingModes(TestPointOfSaleCommon):
         )
         with self.assertRaisesRegex(UserError, "Close all active POS sessions"):
             self.company.sudo().dte_pos_accounting_mode = "session_summary"
+
+    def test_refusal_names_the_pos_waiting_for_its_opening_cash(self):
+        # The POS creates its next session as soon as the previous one closes;
+        # that session already holds the mode while it waits for the cash.
+        session = self.env["pos.session"].create(
+            {"config_id": self.pos_config.id, "user_id": self.env.uid}
+        )
+        self.assertEqual(session.state, "opening_control")
+        with self.assertRaises(UserError) as error, self.cr.savepoint():
+            self.company.sudo().dte_pos_accounting_mode = "session_summary"
+        message = str(error.exception)
+        self.assertIn("POS DTE Accounting Mode", message)
+        self.assertIn(f"Waiting for the opening cash: {self.pos_config.name}.", message)
+        self.assertIn("closing the browser tab is not enough", message)
+        self.assertNotIn("Open or closing", message)
+        session.set_opening_control(0, None)
+        self.assertEqual(session.state, "opened")
+        with self.assertRaises(UserError) as error, self.cr.savepoint():
+            self.company.sudo().dte_pos_accounting_mode = "session_summary"
+        message = str(error.exception)
+        self.assertIn(f"Open or closing: {self.pos_config.name}.", message)
+        self.assertNotIn("opening cash", message)
+        self.assertEqual(
+            self.company.sudo().dte_pos_accounting_mode, "per_order_invoice"
+        )

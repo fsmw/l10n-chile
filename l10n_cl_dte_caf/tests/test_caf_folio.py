@@ -1,4 +1,9 @@
+from unittest.mock import patch
+
+from psycopg2 import errorcodes, errors
+
 from odoo.exceptions import UserError
+from odoo.tools import mute_logger
 
 from .common import CafTestCase
 
@@ -58,3 +63,21 @@ class TestCafFolio(CafTestCase):
         self.assertEqual(next_folio.number, 142)
         self.assertEqual(consumed.state, "issued")
         self.assertEqual(voided.state, "void")
+
+    @mute_logger("odoo.sql_db")
+    def test_concurrent_reservation_asks_for_a_full_retry(self):
+        authorization = self.validate_authorization(folio_start=150, folio_end=152)
+        first = self.create_document(source_key="folio-race-first")
+        authorization.action_reserve_folio(first, "race-first")
+        second = self.create_document(source_key="folio-race-second")
+        # A concurrent transaction reserved the number this one computed.
+        with (
+            patch.object(
+                type(authorization), "_next_available_folio", return_value=150
+            ),
+            self.assertRaises(errors.SerializationFailure) as caught,
+        ):
+            authorization.action_reserve_folio(second, "race-second")
+        # Odoo logs and retries the RPC by this code; queue_job too.
+        self.assertEqual(caught.exception.pgcode, errorcodes.SERIALIZATION_FAILURE)
+        self.assertEqual(second.preparation_state, "draft")

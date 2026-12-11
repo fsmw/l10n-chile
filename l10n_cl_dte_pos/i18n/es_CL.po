@@ -139,12 +139,9 @@ msgstr "Documento tributario electrónico chileno"
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/res_company.py:0
-msgid ""
-"Close all active POS sessions before changing the company DTE accounting "
-"mode."
+msgid "Close all active POS sessions before changing \"%(setting)s\"."
 msgstr ""
-"Cierre todas las sesiones de POS activas antes de cambiar el modo contable "
-"del DTE de la compañía."
+"Cierre todas las sesiones de POS activas antes de cambiar \"%(setting)s\"."
 
 #. module: l10n_cl_dte_pos
 #: model:ir.model,name:l10n_cl_dte_pos.model_res_company
@@ -328,6 +325,12 @@ msgstr "Solo se admiten boletas chilenas 39 y 41."
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "Only paid, persisted POS orders can issue DTEs."
 msgstr "Solo los pedidos de POS pagados y guardados pueden emitir DTE."
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid "Open or closing: %(pos)s."
+msgstr "Abiertas o en cierre: %(pos)s."
 
 #. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_payment_method__l10n_cl_dte_boleta_payment_method__5
@@ -663,6 +666,18 @@ msgstr ""
 
 #. module: l10n_cl_dte_pos
 #. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid ""
+"Waiting for the opening cash: %(pos)s. To discard a session without orders, "
+"open that POS and close the opening cash dialog without confirming it; "
+"closing the browser tab is not enough. Otherwise open and close the session."
+msgstr ""
+"Esperando la caja inicial: %(pos)s. Para descartar una sesión sin pedidos, "
+"abra ese POS y cierre el diálogo de caja inicial sin confirmarlo; cerrar la "
+"pestaña del navegador no basta. Si no, abra y cierre la sesión."
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "company RUT"
 msgstr "RUT de la empresa"
@@ -694,8 +709,8 @@ msgstr "subtotal de la línea"
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
-msgid "net amount"
-msgstr "monto neto"
+msgid "line total"
+msgstr "total de la línea"
 
 #. module: l10n_cl_dte_pos
 #. odoo-python

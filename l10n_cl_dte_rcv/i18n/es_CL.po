@@ -1,0 +1,2028 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_rcv
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_tax_rules.py:0
+msgid "%(component)s: RCV %(rcv)s, booked %(booked)s"
+msgstr "%(component)s: RCV %(rcv)s, contabilizado %(booked)s"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_normalizer.py:0
+msgid "%s CSV lines were not imported; see the import errors."
+msgstr ""
+"%s líneas del CSV no se importaron; revise los errores de importación."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "%s journal entries have this document type, folio and RUT."
+msgstr "%s asientos contables tienen este tipo de documento, folio y RUT."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.report,print_report_name:l10n_cl_dte_rcv.action_report_rcv_period
+msgid "'RCV-%s-%s' % (object.tax_period, object.operation)"
+msgstr "'RCV-%s-%s' % (object.tax_period, object.operation)"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid ""
+".\n"
+"                            Last read:"
+msgstr ""
+".\n"
+"                            Última lectura:"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid ""
+".\n"
+"                            Source:"
+msgstr ""
+".\n"
+"                            Origen:"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid ""
+".\n"
+"                            State:"
+msgstr ""
+".\n"
+"                            Estado:"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_normalizer.py:0
+msgid "... and %s more invalid lines."
+msgstr "... y %s líneas no válidas más."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_kanban
+msgid "<span class=\"text-muted\">Documents: </span>"
+msgstr "<span class=\"text-muted\">Documentos: </span>"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_kanban
+msgid "<span class=\"text-muted\">Last read: </span>"
+msgstr "<span class=\"text-muted\">Última lectura: </span>"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "A DTE manager unlinked this document; link it manually."
+msgstr ""
+"Un administrador de DTE desvinculó este documento; vincúlelo manualmente."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_sync_scheduled_sync_day_uniq
+msgid "A daily read is already scheduled for this period and day."
+msgstr "Ya hay una lectura diaria programada para este período y día."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__manual_link_state
+msgid "A manual decision that the automatic reconciliation respects."
+msgstr "Decisión manual que la conciliación automática respeta."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__accounting_date
+msgid "Accounting Date"
+msgstr "Fecha contable"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__accounting_period_mismatch
+msgid "Accounting period differs"
+msgstr "El período contable difiere"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__amount_diff
+msgid "Amount Difference"
+msgstr "Diferencia de montos"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Amounts"
+msgstr "Montos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__fiscal_amount_mismatch
+msgid "Amounts differ"
+msgstr "Los montos difieren"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_match_log__event_type__automatic
+msgid "Automatic"
+msgstr "Automático"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_match_log.py:0
+msgid "Automatic RCV reconciliation."
+msgstr "Conciliación automática del RCV."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__boleta_daily_ids
+msgid "Boleta Daily"
+msgstr "Totales diarios de boletas"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__source__csv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__source__csv
+msgid "CSV"
+msgstr "CSV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+msgid "CSV %(period)s · %(file)s"
+msgstr "CSV %(period)s · %(file)s"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__upload
+msgid "CSV File"
+msgstr "Archivo CSV"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_year_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__candidate_move_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Candidate Entries"
+msgstr "Asientos candidatos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__candidate_move_ids
+msgid "Candidate Move"
+msgstr "Asiento candidato"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__scheduled_for
+msgid "Chilean local date for which the daily read was scheduled."
+msgstr "Fecha local chilena para la que se programó la lectura diaria."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__document_type_codes
+msgid "Comma-separated document type codes reported by the SII."
+msgstr ""
+"Códigos de tipo de documento separados por comas, según los informa el SII."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__common_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__common_vat
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__common_vat
+msgid "Common Use VAT"
+msgstr "IVA de uso común"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Company:"
+msgstr "Compañía:"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__success
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__complete
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__success
+msgid "Complete"
+msgstr "Completo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_breakdown_available
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__tax_breakdown_available
+msgid "Complete Tax Breakdown"
+msgstr "Desglose tributario completo"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_comparison_state__source_confirmed
+msgid "Confirmed by the Source Document"
+msgstr "Confirmado por el documento de origen"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__counterpart_name
+msgid "Counterpart Name"
+msgstr "Nombre de la contraparte"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__counterpart_vat
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Counterpart RUT"
+msgstr "RUT de la contraparte"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Coverage by Section"
+msgstr "Cobertura por sección"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__currency_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__current_move_id
+msgid "Current Entry"
+msgstr "Asiento actual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__current_sync_id
+msgid "Current Read"
+msgstr "Lectura actual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__summary_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Current Summary"
+msgstr "Resumen actual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_res_company__dte_rcv_read_user_id
+msgid ""
+"DTE manager recorded as the requester of the daily reads. The user must have"
+" access to this company."
+msgstr ""
+"Administrador de DTE registrado como solicitante de las lecturas diarias. El"
+" usuario debe tener acceso a esta compañía."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Daily Receipts"
+msgstr "Boletas diarias"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_res_company__dte_rcv_daily_read
+msgid "Daily SII RCV Read"
+msgstr "Lectura diaria del RCV en el SII"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__day
+msgid "Day"
+msgstr "Día"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__decision_data
+msgid "Decision Evidence"
+msgstr "Evidencia de la decisión"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__decision_hash
+msgid "Decision Hash"
+msgstr "Hash de la decisión"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Differences"
+msgstr "Diferencias"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_allocation_state__different
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_comparison_state__different
+msgid "Different"
+msgstr "Diferente"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__document_ids
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__document_count
+msgid "Document Count"
+msgstr "Cantidad de documentos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__document_date
+msgid "Document Date"
+msgstr "Fecha del documento"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__document_type_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__document_type_code
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__document_type_code
+msgid "Document Type Code"
+msgstr "Código del tipo de documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__document_type_codes
+msgid "Document Type Codes"
+msgstr "Códigos de tipo de documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__document_type_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__document_type_name
+msgid "Document Type Name"
+msgstr "Nombre del tipo de documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_documents
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_kanban
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__duplicate
+msgid "Duplicate in Accounting"
+msgstr "Duplicado en contabilidad"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__error_code
+msgid "Error Code"
+msgstr "Código de error"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__error_message
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__error_message
+msgid "Error Message"
+msgstr "Mensaje de error"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Errors"
+msgstr "Errores"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__event_type
+msgid "Event Type"
+msgstr "Tipo de evento"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Evidence"
+msgstr "Evidencia"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Exempt"
+msgstr "Exento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__exempt_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__exempt_amount
+msgid "Exempt Amount"
+msgstr "Monto exento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__expected_document_count
+msgid "Expected Document Count"
+msgstr "Cantidad de documentos esperada"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_link_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+msgid "Explain the review behind this decision."
+msgstr "Explique la revisión que respalda esta decisión."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__export_not_posted
+msgid "Export invoice not posted"
+msgstr "Factura de exportación no publicada"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__failed
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__failed
+msgid "Failed"
+msgstr "Fallida"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__finished_at
+msgid "Finished At"
+msgstr "Finalizado el"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__fiscal_vat_amount
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+msgid "Fiscal VAT"
+msgstr "IVA fiscal"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__fiscal_match
+msgid "Fiscal match"
+msgstr "Coincidencia fiscal"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__folio
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Folio"
+msgstr "Folio"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "History"
+msgstr "Historial"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_csv_import
+msgid "Import CSV"
+msgstr "Importar CSV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_csv_import_wizard
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_csv_import_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+msgid "Import RCV CSV"
+msgstr "Importar CSV del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__incomplete_rcv_section
+msgid "Incomplete RCV section"
+msgstr "Sección del RCV incompleta"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__indeterminate
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Indeterminate"
+msgstr "Indeterminado"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__invalid_fiscal_identity
+msgid "Invalid fiscal identity"
+msgstr "Identidad fiscal no válida"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__issuer_name
+msgid "Issuer Name"
+msgstr "Nombre del emisor"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__issuer_vat
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Issuer RUT"
+msgstr "RUT del emisor"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Issuer and Counterpart"
+msgstr "Emisor y contraparte"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_account_move
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__move_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__move_id
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__candidate_move_ids
+msgid ""
+"Journal entries with the document type, folio and RUT of this document."
+msgstr ""
+"Asientos contables con el tipo de documento, folio y RUT de este documento."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_sync_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_sync_id
+msgid "Last RCV Check"
+msgstr "Última revisión del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__last_sync_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__last_sync_at
+msgid "Last Read"
+msgstr "Última lectura"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "Line %(line)s: %(reason)s"
+msgstr "Línea %(line)s: %(reason)s"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_link_wizard__mode__link
+msgid "Link"
+msgstr "Vincular"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Link Entry"
+msgstr "Vincular asiento"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "Link Journal Entry"
+msgstr "Vincular asiento contable"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_link_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+msgid "Link RCV Document"
+msgstr "Vincular documento del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__has_move
+msgid "Linked to an Entry"
+msgstr "Vinculado a un asiento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__conflicting_existing_link
+msgid "Linked to another journal entry"
+msgstr "Vinculado a otro asiento contable"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_match_log__event_type__manual_link
+msgid "Manual Link"
+msgstr "Vinculación manual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__manual_link_state
+msgid "Manual Link State"
+msgstr "Estado de vinculación manual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__review
+msgid "Manual Review"
+msgstr "Revisión manual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_match_log__event_type__manual_unlink
+msgid "Manual Unlink"
+msgstr "Desvinculación manual"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__manual_link_state__linked
+msgid "Manually Linked"
+msgstr "Vinculado manualmente"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__manual_link_state__unlinked
+msgid "Manually Unlinked"
+msgstr "Desvinculado manualmente"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__manually_unlinked
+msgid "Manually unlinked"
+msgstr "Desvinculado manualmente"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__matched
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_allocation_state__matched
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_comparison_state__matched
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Matched"
+msgstr "Con coincidencia"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__missing
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Missing in Accounting"
+msgstr "Falta en contabilidad"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__mode
+msgid "Mode"
+msgstr "Modo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__period_month
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__month
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__name
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Net"
+msgstr "Neto"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__net_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__net_amount
+msgid "Net Amount"
+msgstr "Monto neto"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_sync.py:0
+msgid "New RCV Read"
+msgstr "Nueva lectura del RCV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "No document was processed."
+msgstr "No se procesó ningún documento."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__odoo_document_missing
+msgid "No journal entry"
+msgstr "Sin asiento contable"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"No journal entry was found, but the RCV section that reported this document "
+"is incomplete: nothing is concluded."
+msgstr ""
+"No se encontró ningún asiento contable, pero la sección del RCV que informó "
+"este documento está incompleta: no se concluye nada."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__vat_not_recoverable
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__vat_not_recoverable
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__vat_not_recoverable
+msgid "Non-Recoverable VAT"
+msgstr "IVA no recuperable"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__not_checked
+msgid "Not Checked"
+msgstr "Sin verificar"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_allocation_state__not_comparable
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__tax_comparison_state__not_comparable
+msgid "Not Comparable"
+msgstr "No comparable"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Not Complete"
+msgstr "No completo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__not_synced
+msgid "Not Read"
+msgstr "No leído"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__not_in_sii
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_account_invoice_filter_dte_rcv
+msgid "Not Reported in the RCV"
+msgstr "No informado en el RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__observation_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__observation_ids
+msgid "Observation"
+msgstr "Observación"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Observations"
+msgstr "Observaciones"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__observed_at
+msgid "Observed At"
+msgstr "Observado el"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__observed_document_count
+msgid "Observed Document Count"
+msgstr "Cantidad de documentos observada"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+msgid "Only a DTE manager can import an RCV CSV."
+msgstr "Solo un administrador de DTE puede importar un CSV del RCV."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_period.py:0
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_sync_wizard.py:0
+msgid "Only a DTE manager can read the RCV from the SII."
+msgstr "Solo un administrador de DTE puede leer el RCV desde el SII."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "Only a DTE manager can reconcile RCV documents."
+msgstr "Solo un administrador de DTE puede conciliar documentos del RCV."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+msgid ""
+"Only journal entries with the document type, folio and RUT of\n"
+"                    the RCV document can be linked. The link is compared at once\n"
+"                    and kept by later automatic reconciliations."
+msgstr ""
+"Solo se pueden vincular asientos contables con el tipo de documento, folio y RUT del\n"
+"                    documento del RCV. El vínculo se compara de inmediato\n"
+"                    y se conserva en las conciliaciones automáticas posteriores."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_tax_rules.py:0
+msgid "Only the VAT allocation differs: %(details)s."
+msgstr "Solo difiere la asignación del IVA: %(details)s."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_year
+msgid "Open Fiscal Year"
+msgstr "Abrir año fiscal"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_year_wizard_form
+msgid "Open Periods"
+msgstr "Abrir períodos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_year_wizard
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_year_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_year_wizard_form
+msgid "Open RCV Fiscal Year"
+msgstr "Abrir año fiscal del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__operation
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__operation
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Operation"
+msgstr "Operación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_section__state__partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__partial
+msgid "Partial"
+msgstr "Parcial"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__payload_hash
+msgid "Payload Hash"
+msgstr "Hash de los datos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__state__pending
+msgid "Pending"
+msgstr "Pendiente"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__pending
+msgid "Pending at SII"
+msgstr "Pendiente en el SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__period_id
+msgid "Period"
+msgstr "Período"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_state__period_diff
+msgid "Period Difference"
+msgstr "Diferencia de período"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_periods
+msgid "Periods"
+msgstr "Períodos"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__previous_move_id
+msgid "Previous Entry"
+msgstr "Asiento anterior"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_root
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_company_form_dte_rcv
+msgid "Purchase and Sales Register"
+msgstr "Registro de Compras y Ventas"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_csv_import_wizard__operation__purchase
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__operation__purchase
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__operation__purchase
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__operation__purchase
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync_wizard__operation__purchase
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Purchases"
+msgstr "Compras"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_wizard_form
+msgid "Queue Read"
+msgstr "Poner lectura en cola"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_move_form_dte_rcv
+msgid "RCV"
+msgstr "RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.report,name:l10n_cl_dte_rcv.action_report_rcv_period
+msgid "RCV Book"
+msgstr "Libro RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "RCV Book:"
+msgstr "Libro RCV:"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "RCV Document"
+msgstr "Documento del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_document_count
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_document_count
+msgid "RCV Document Count"
+msgstr "Cantidad de documentos del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_document
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_document_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_document_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "RCV Documents"
+msgstr "Documentos del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__indeterminate
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_account_invoice_filter_dte_rcv
+msgid "RCV Incomplete"
+msgstr "RCV incompleto"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_sync_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "RCV Period"
+msgstr "Período del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_period
+#: model:ir.actions.server,name:l10n_cl_dte_rcv.action_rcv_period_year
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "RCV Periods"
+msgstr "Períodos del RCV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "RCV Read"
+msgstr "Lectura del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_res_company__dte_rcv_read_user_id
+msgid "RCV Read User"
+msgstr "Usuario de lectura del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_sync
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "RCV Reads"
+msgstr "Lecturas del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_state
+msgid "RCV State"
+msgstr "Estado en el RCV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "RCV portal"
+msgstr "portal del RCV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "RCV query"
+msgstr "consulta del RCV"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "RCV reconciliation finished"
+msgstr "Conciliación del RCV finalizada"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "RCV start data"
+msgstr "datos iniciales del RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.act_window,name:l10n_cl_dte_rcv.action_rcv_sync_wizard
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_sync_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_wizard_form
+msgid "Read RCV from the SII"
+msgstr "Leer el RCV desde el SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_sii_read
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Read from SII"
+msgstr "Leer desde el SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_res_company__dte_rcv_daily_read
+msgid ""
+"Read the purchase and sales register of the current and previous month from "
+"the SII every day, with the production certificate."
+msgstr ""
+"Leer cada día desde el SII el Registro de Compras y Ventas del mes actual y "
+"del anterior, con el certificado de producción."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__sync_ids
+#: model:ir.ui.menu,name:l10n_cl_dte_rcv.menu_rcv_reads
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Reads"
+msgstr "Lecturas"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_link_wizard__reason
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reconciliation_reason_code
+msgid "Reason Code"
+msgstr "Código de motivo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__operation__boleta
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__operation__boleta
+msgid "Receipt Sales"
+msgstr "Ventas con boleta"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid ""
+"Receipt sales (boletas) cannot be read from the SII yet: there is no "
+"validated SII service for them."
+msgstr ""
+"Las ventas con boleta aún no pueden leerse desde el SII: no existe un "
+"servicio del SII validado para ellas."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.server,name:l10n_cl_dte_rcv.action_rcv_document_reconcile
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Reconcile"
+msgstr "Conciliar"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Reconciliation"
+msgstr "Conciliación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__match_log_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Reconciliation Log"
+msgstr "Registro de conciliación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__reconciliation_message
+msgid "Reconciliation Message"
+msgstr "Mensaje de conciliación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__reconciliation_reason_code
+msgid "Reconciliation Reason"
+msgstr "Motivo de conciliación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__reconciliation_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__reconciliation_state
+msgid "Reconciliation State"
+msgstr "Estado de conciliación"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__internal_error
+msgid "Reconciliation failed"
+msgstr "La conciliación falló"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__fiscal_vat_amount
+msgid "Recoverable, non-recoverable and common use VAT reported by the RCV."
+msgstr "IVA recuperable, no recuperable y de uso común informado por el RCV."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__account_move__dte_rcv_state__matched
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_account_invoice_filter_dte_rcv
+msgid "Reported in the RCV"
+msgstr "Informado en el RCV"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__requested_by
+msgid "Requested By"
+msgstr "Solicitada por"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__response_hash
+msgid "Response Hash"
+msgstr "Hash de la respuesta"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__rule_version
+msgid "Rule Version"
+msgstr "Versión de la regla"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__state__running
+msgid "Running"
+msgstr "En ejecución"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__response_hash
+msgid "SHA-256 of the SII response or of the imported file."
+msgstr "SHA-256 de la respuesta del SII o del archivo importado."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__source__sii
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__source__sii
+msgid "SII"
+msgstr "SII"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_period.py:0
+msgid "SII %(period)s"
+msgstr "SII %(period)s"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_boleta_daily
+msgid "SII RCV Daily Receipt Totals"
+msgstr "Totales diarios de boletas del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_document
+msgid "SII RCV Document"
+msgstr "Documento del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_observation
+msgid "SII RCV Document Observation"
+msgstr "Observación de documento del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_period
+msgid "SII RCV Period"
+msgstr "Período del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_sync
+msgid "SII RCV Read"
+msgstr "Lectura del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_section
+msgid "SII RCV Read Section"
+msgstr "Sección de lectura del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_match_log
+msgid "SII RCV Reconciliation Log"
+msgstr "Bitácora de conciliación del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model,name:l10n_cl_dte_rcv.model_l10n_cl_dte_rcv_summary
+msgid "SII RCV Summary Row"
+msgstr "Fila de resumen del RCV del SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.server,name:l10n_cl_dte_rcv.ir_cron_rcv_process_reads_ir_actions_server
+msgid "SII RCV: Process Queued Reads"
+msgstr "SII RCV: procesar lecturas en cola"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.actions.server,name:l10n_cl_dte_rcv.ir_cron_rcv_schedule_daily_reads_ir_actions_server
+msgid "SII RCV: Schedule Daily Reads"
+msgstr "SII RCV: programar lecturas diarias"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__sii_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__sii_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__sii_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__sii_state
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "SII State"
+msgstr "Estado en el SII"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_csv_import_wizard__operation__sale
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__operation__sale
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_period__operation__sale
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync__operation__sale
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_sync_wizard__operation__sale
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__scheduled_for
+msgid "Scheduled For"
+msgstr "Programado para"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__section_ids
+msgid "Section"
+msgstr "Sección"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/res_company.py:0
+msgid ""
+"Select an active DTE manager with access to the company before enabling the "
+"daily RCV read."
+msgstr ""
+"Seleccione un administrador de DTE activo con acceso a la compañía antes de "
+"habilitar la lectura diaria del RCV."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+#: code:addons/l10n_cl_dte_rcv/models/rcv_period.py:0
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+msgid "Select one of the companies you are working in."
+msgstr "Seleccione una de las compañías en las que está trabajando."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_link_wizard.py:0
+msgid "Select the journal entry to link."
+msgstr "Seleccione el asiento contable que desea vincular."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__duplicate_fiscal_identity
+msgid "Several journal entries match"
+msgstr "Varios asientos contables coinciden"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__source
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__source
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__source
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Source"
+msgstr "Origen"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__source_file_id
+msgid "Source File"
+msgstr "Archivo de origen"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__rcv_source_inconsistency_resolved
+msgid "Source document confirms the VAT"
+msgstr "El documento de origen confirma el IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__started_at
+msgid "Started At"
+msgstr "Iniciada el"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__state
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__detail_count
+msgid "Stored Documents"
+msgstr "Documentos almacenados"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__summary_ids
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_form
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__summary_count
+msgid "Summary Count"
+msgstr "Cantidad de filas de resumen"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__summary_count
+msgid "Summary Rows"
+msgstr "Filas de resumen"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Summary by Document Type"
+msgstr "Resumen por tipo de documento"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__sync_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__sync_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_section__sync_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__sync_id
+msgid "Sync"
+msgstr "Lectura"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_period
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__tax_period
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__tax_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_search
+msgid "Tax Period"
+msgstr "Período tributario"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__tax_period
+msgid "Tax period as YYYYMM, as the SII reports it."
+msgstr "Período tributario en formato AAAAMM, tal como lo informa el SII."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__tax_mapping_unavailable
+msgid "Taxes not comparable"
+msgstr "Impuestos no comparables"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "The CSV file cannot be larger than 10 MB."
+msgstr "El archivo CSV no puede superar los 10 MB."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "The CSV file has no document rows."
+msgstr "El archivo CSV no tiene filas de documentos."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "The CSV file is empty."
+msgstr "El archivo CSV está vacío."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "The CSV file is missing these columns: %(columns)s."
+msgstr "Al archivo CSV le faltan estas columnas: %(columns)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The RCV declares zero VAT but leaves an unexplained residual of "
+"%(residual)s. Source evidence: %(evidence)s. The link was kept."
+msgstr ""
+"El RCV declara IVA cero, pero deja un residuo sin explicar de %(residual)s. "
+"Evidencia de origen: %(evidence)s. Se mantuvo el vínculo."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_normalizer.py:0
+msgid ""
+"The RCV detail is incomplete. Check the SII access or import the period CSV."
+msgstr ""
+"El detalle del RCV está incompleto. Revise el acceso al SII o importe el CSV"
+" del período."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_link_wizard.py:0
+msgid "The RCV document is not linked to a journal entry."
+msgstr "El documento del RCV no está vinculado a un asiento contable."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_normalizer.py:0
+msgid ""
+"The RCV section could not be read. Check the SII access or import the period"
+" CSV."
+msgstr ""
+"No se pudo leer la sección del RCV. Revise el acceso al SII o importe el CSV"
+" del período."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The RCV tax breakdown could not be compared with identifiable booked taxes."
+msgstr ""
+"El desglose tributario del RCV no se pudo comparar con impuestos "
+"contabilizados identificables."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_period.py:0
+msgid "The RCV year must be between %(min)s and %(max)s."
+msgstr "El año del RCV debe estar entre %(min)s y %(max)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII %(step)s step failed (HTTP %(status)s)."
+msgstr "Falló el paso %(step)s del SII (HTTP %(status)s)."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII RCV service answered HTTP %(status)s."
+msgstr "El servicio RCV del SII respondió HTTP %(status)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII is limiting queries; try again later."
+msgstr "El SII está limitando las consultas; vuelva a intentarlo más tarde."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_sync.py:0
+msgid ""
+"The SII read could not be completed. Check the certificate and the access to"
+" the SII, or import the CSV."
+msgstr ""
+"No se pudo completar la lectura del SII. Revise el certificado y el acceso "
+"al SII, o importe el CSV."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_period.py:0
+msgid ""
+"The SII read was queued. Its result is shown on the period once it finishes."
+msgstr ""
+"La lectura del SII quedó en cola. Su resultado se mostrará en el período "
+"cuando termine."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII rejected %(method)s (functional code %(code)s)."
+msgstr "El SII rechazó %(method)s (código funcional %(code)s)."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII rejected the %(step)s step."
+msgstr "El SII rechazó el paso %(step)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII returned a non-JSON %(step)s answer."
+msgstr "El SII devolvió una respuesta de %(step)s que no es JSON."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII returned a non-JSON answer to %(method)s."
+msgstr "El SII devolvió una respuesta que no es JSON a %(method)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII returned an unexpected %(step)s answer."
+msgstr "El SII devolvió una respuesta inesperada de %(step)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The SII returned an unexpected answer to %(method)s."
+msgstr "El SII devolvió una respuesta inesperada a %(method)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid ""
+"The SII sign-in returned no session token. Check that the production "
+"certificate is authorized for the company."
+msgstr ""
+"El inicio de sesión en el SII no devolvió un token de sesión. Verifique que "
+"el certificado de producción esté autorizado para la compañía."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "The automatic reconciliation failed (%s)."
+msgstr "La conciliación automática falló (%s)."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_link_wizard_form
+msgid ""
+"The automatic reconciliation will not link this document again\n"
+"                    until it is linked manually."
+msgstr ""
+"La conciliación automática no volverá a vincular este documento\n"
+"                    hasta que se vincule manualmente."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_tax_rules.py:0
+msgid ""
+"The booked VAT could not be classified as recoverable, non-recoverable or "
+"common use VAT."
+msgstr ""
+"El IVA contabilizado no se pudo clasificar como recuperable, no recuperable "
+"o de uso común."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The company has no valid RUT to read its RCV."
+msgstr "La compañía no tiene un RUT válido para leer su RCV."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The connection with the SII RCV service failed."
+msgstr "Falló la conexión con el servicio RCV del SII."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The connection with the SII failed during the %(step)s step."
+msgstr "Falló la conexión con el SII durante el paso %(step)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The document is linked to another journal entry; review the link before "
+"reconciling."
+msgstr ""
+"El documento está vinculado a otro asiento contable; revise el vínculo antes"
+" de conciliar."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The export invoice has a tax that cannot be classified as taxed or exempt."
+msgstr ""
+"La factura de exportación tiene un impuesto que no se puede clasificar como "
+"afecto o exento."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "The export invoice must be posted to compare its amounts."
+msgstr ""
+"La factura de exportación debe estar publicada para comparar sus montos."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_candidates.py:0
+msgid "The folio of the RCV export is not a positive integer."
+msgstr "El folio de la exportación del RCV no es un entero positivo."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_candidates.py:0
+msgid "The issuer of the RCV export does not match the company."
+msgstr "El emisor de la exportación del RCV no coincide con la compañía."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid ""
+"The journal entry does not have the document type, folio and RUT of the RCV "
+"document."
+msgstr ""
+"El asiento contable no tiene el tipo de documento, folio y RUT del documento"
+" del RCV."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The journal entry is dated in period %(move)s; the RCV reports it in period "
+"%(rcv)s."
+msgstr ""
+"El asiento contable tiene fecha en el período %(move)s; el RCV lo informa en"
+" el período %(rcv)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "The journal entry must belong to the document company."
+msgstr "El asiento contable debe pertenecer a la compañía del documento."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_sync_wizard.py:0
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_period_period_month_valid
+msgid "The month must be between 1 and 12."
+msgstr "El mes debe estar entre 1 y 12."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "The net, exempt, VAT or total amounts differ from the journal entry."
+msgstr ""
+"Los montos neto, exento, de IVA o total difieren del asiento contable."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The production certificate could not be loaded."
+msgstr "No se pudo cargar el certificado de producción."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "The production certificate has no usable private key."
+msgstr "El certificado de producción no tiene una llave privada utilizable."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid ""
+"The read is incomplete or pending: the document totals\n"
+"                            are not necessarily the fiscal totals of the period."
+msgstr ""
+"La lectura está incompleta o pendiente: los totales de documentos\n"
+"                            no son necesariamente los totales fiscales del período."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_breakdown_available
+msgid "The read reported recoverable, non-recoverable and common use VAT."
+msgstr "La lectura informó IVA recuperable, no recuperable y de uso común."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_sync_wizard_form
+msgid ""
+"The read signs in to the SII with the production certificate\n"
+"                    of the company and runs in the background. Its result is\n"
+"                    stored as a new read of the period."
+msgstr ""
+"La lectura inicia sesión en el SII con el certificado de producción\n"
+"                    de la compañía y se ejecuta en segundo plano. Su resultado se\n"
+"                    guarda como una nueva lectura del período."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/wizard/rcv_csv_import_wizard.py:0
+msgid "The uploaded CSV file could not be read."
+msgstr "No se pudo leer el archivo CSV cargado."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_boleta_daily_daily_receipt_uniq
+msgid "These daily receipt totals already exist in the read."
+msgstr "Estos totales diarios de boletas ya existen en la lectura."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_period_period_company_month_operation_uniq
+msgid "This RCV period already exists for the company."
+msgstr "Este período del RCV ya existe para la compañía."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_match_log_automatic_decision_hash_uniq
+msgid "This automatic decision is already recorded."
+msgstr "Esta decisión automática ya está registrada."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_document_fiscal_identity_uniq
+msgid "This fiscal document is already registered."
+msgstr "Este documento tributario ya está registrado."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_observation_observation_hash_uniq
+msgid "This observation already exists in the read."
+msgstr "Esta observación ya existe en la lectura."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.constraint,message:l10n_cl_dte_rcv.constraint_l10n_cl_dte_rcv_section_section_state_uniq
+msgid "This section already exists in the read."
+msgstr "Esta sección ya existe en la lectura."
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__total_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__total_amount
+msgid "Total Amount"
+msgstr "Monto total"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+msgid "Type"
+msgstr "Tipo"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__unexplained_tax_residual
+msgid "Unexplained tax residual"
+msgstr "Residuo de impuesto sin explicar"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_link_wizard__mode__unlink
+msgid "Unlink"
+msgstr "Desvincular"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_form
+msgid "Unlink Entry"
+msgstr "Desvincular asiento"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "Unlink Journal Entry"
+msgstr "Desvincular asiento contable"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_csv_import_wizard_form
+msgid ""
+"Upload the purchase or sales detail CSV of one tax period.\n"
+"                    Rows that cannot be validated are not imported and are listed\n"
+"                    on the resulting read, which is then marked as partial."
+msgstr ""
+"Cargue el CSV de detalle de compras o ventas de un período tributario.\n"
+"                    Las filas que no se pueden validar no se importan y se listan\n"
+"                    en la lectura resultante, que queda marcada como parcial."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_match_log__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: l10n_cl_dte_rcv
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.report_rcv_period
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_document_list
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_form
+msgid "VAT"
+msgstr "IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_allocation_state
+msgid "VAT Allocation"
+msgstr "Asignación del IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_allocation_note
+msgid "VAT Allocation Note"
+msgstr "Nota de asignación del IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_boleta_daily__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_observation__vat_amount
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_summary__vat_amount
+msgid "VAT Amount"
+msgstr "Monto de IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_comparison_state
+msgid "VAT Comparison"
+msgstr "Comparación del IVA"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__tax_allocation_difference
+msgid "VAT allocation differs"
+msgstr "La asignación del IVA difiere"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__tax_allocation_unclassified
+msgid "VAT allocation not classified"
+msgstr "Asignación del IVA no clasificada"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_normalizer.py:0
+msgid ""
+"Validating or storing this section failed (%s). The absence of documents is "
+"not inferred."
+msgstr ""
+"Falló la validación o el almacenamiento de esta sección (%s). No se infiere "
+"la ausencia de documentos."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_state
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_account_move__dte_rcv_state
+msgid ""
+"Whether the last read of the RCV period reports this document. It is only "
+"reported as absent when every SII state of the period was read completely."
+msgstr ""
+"Indica si la última lectura del período del RCV informa este documento. Solo"
+" se informa como ausente cuando todos los estados del SII del período se "
+"leyeron por completo."
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,help:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_document__tax_period
+msgid "YYYYMM"
+msgstr "AAAAMM"
+
+#. module: l10n_cl_dte_rcv
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_csv_import_wizard__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_period__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync__period_year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_sync_wizard__year
+#: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_l10n_cl_dte_rcv_year_wizard__year
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_rcv.view_rcv_period_search
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "invalid amount '%(value)s' in column %(column)s."
+msgstr "monto no válido '%(value)s' en la columna %(column)s."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "invalid counterpart RUT '%s'."
+msgstr "RUT de contraparte no válido '%s'."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "invalid document date '%s'."
+msgstr "fecha de documento no válida '%s'."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "missing or invalid document type '%s'."
+msgstr "tipo de documento faltante o no válido '%s'."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "missing or invalid folio '%s'."
+msgstr "folio faltante o no válido '%s'."
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/models/rcv_document.py:0
+msgid "no verified source DTE"
+msgstr "sin DTE de origen verificado"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid "none"
+msgstr "ninguno"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "session configuration"
+msgstr "configuración de sesión"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "session load"
+msgstr "carga de sesión"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "session parameters"
+msgstr "parámetros de sesión"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "session validation"
+msgstr "validación de sesión"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/sii_rcv_client.py:0
+msgid "sign-in"
+msgstr "inicio de sesión"
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_csv_parser.py:0
+msgid "the document appears more than once in the file."
+msgstr "el documento aparece más de una vez en el archivo."

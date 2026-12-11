@@ -128,8 +128,10 @@ class CafTestCase(DteTestCase):
         issuer_vat="76864280-K",
         caf_bytes=None,
         key_id=None,
+        date_from=None,
     ):
         company = company or self.company
+        date_from = date_from or fields.Date.today()
         company.partner_id.sudo().write({"vat": issuer_vat})
         if key_id in (None, self.sii_key_id):
             self.create_trust_key()
@@ -138,6 +140,7 @@ class CafTestCase(DteTestCase):
             folio_start=folio_start,
             folio_end=folio_end,
             issuer_vat=issuer_vat,
+            date_from=date_from,
             key_id=key_id,
         )
         return (
@@ -154,7 +157,7 @@ class CafTestCase(DteTestCase):
                     "issuer_vat": issuer_vat,
                     "folio_start": folio_start,
                     "folio_end": folio_end,
-                    "date_from": fields.Date.today(),
+                    "date_from": date_from,
                     "date_to": date_to,
                     "caf_file": base64.b64encode(caf_bytes),
                 }

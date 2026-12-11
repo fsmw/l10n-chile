@@ -1,16 +1,14 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
-import io
 import re
 
 from odoo.tests import tagged
 
 from odoo.addons.l10n_cl_dte_dispatch.tests.common import DispatchRecordMixin
 from odoo.addons.l10n_cl_dte_report.report.dte_document_report import (
-    encode,
-    render_image,
+    render_ted_barcode,
+    ted_barcode_codewords,
 )
 from odoo.addons.l10n_cl_dte_report.tests.common import DteReportTestCase
 
@@ -67,20 +65,13 @@ class TestDispatchPrint(DispatchRecordMixin, DteReportTestCase):
         sample = self.create_sample(self._signed_document())
         report = self.env["report.l10n_cl_dte_dispatch_report.dispatch_print"]
         guide = report._get_report_values(sample.ids)["guides"][sample.id]
-        image = render_image(
-            encode(
-                re.sub(rb">\n[ \t]*<", b"><", guide["ted"]),
-                columns=18,
-                security_level=4,
-            ),
-            scale=3,
-            ratio=3,
-            padding=8,
-        )
-        buffer = io.BytesIO()
-        image.save(buffer, format="PNG", optimize=False)
-        # Act / Assert
-        self.assertEqual(guide["barcode"], base64.b64encode(buffer.getvalue()).decode())
+        compact = re.sub(rb">\n[ \t]*<", b"><", guide["ted"])
+        # Act
+        level, words = ted_barcode_codewords(compact)
+        # Assert
+        self.assertEqual(guide["barcode"], render_ted_barcode(guide["ted"]))
+        self.assertEqual(level, 5)
+        self.assertIn(words[1], (901, 924))
 
     def test_dte_user_prints_the_guide_from_the_dispatch(self):
         document = self._signed_document()

@@ -129,9 +129,7 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/res_company.py:0
-msgid ""
-"Close all active POS sessions before changing the company DTE accounting "
-"mode."
+msgid "Close all active POS sessions before changing \"%(setting)s\"."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -308,6 +306,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "Only paid, persisted POS orders can issue DTEs."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid "Open or closing: %(pos)s."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -633,6 +637,15 @@ msgstr ""
 
 #. module: l10n_cl_dte_pos
 #. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid ""
+"Waiting for the opening cash: %(pos)s. To discard a session without orders, "
+"open that POS and close the opening cash dialog without confirming it; "
+"closing the browser tab is not enough. Otherwise open and close the session."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "company RUT"
 msgstr ""
@@ -664,7 +677,7 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
-msgid "net amount"
+msgid "line total"
 msgstr ""
 
 #. module: l10n_cl_dte_pos

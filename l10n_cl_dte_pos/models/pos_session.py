@@ -76,7 +76,11 @@ class PosSession(models.Model):
         return super().create(vals_list)
 
     def action_pos_session_open(self):
-        """Capture the company policy when the session opens."""
+        """Capture the company policy on the session.
+
+        Core calls this from create(), while the session is still in
+        opening_control; confirming the opening cash does not call it again.
+        """
         for session in self.filtered(lambda item: item.state == "opening_control"):
             session.write(
                 {
