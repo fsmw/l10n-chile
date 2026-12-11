@@ -34,10 +34,11 @@ class UnrecordedUploadOutcome(Exception):
     fresh one can record it; the envelope itself is never uploaded again.
     """
 
-    def __init__(self, attempt_id, result):
+    def __init__(self, attempt_id, result, channel="envelope"):
         super().__init__(attempt_id)
         self.attempt_id = attempt_id
         self.result = result
+        self.channel = channel
 
 
 class ElectronicSubmission(models.Model):
@@ -326,7 +327,6 @@ class ElectronicSubmission(models.Model):
     def _send_document_request(self, gateway, attempt, request_bytes):
         """Send one document through the adapter's own channel."""
         self.ensure_one()
-        document = self.document_id
         try:
             result = gateway.send_document(
                 self.company_id,
@@ -335,6 +335,25 @@ class ElectronicSubmission(models.Model):
                 self.idempotency_key,
                 self.demo_scenario,
             )
+        except psycopg2.Error:
+            raise
+        except Exception as error:  # the adapter boundary must persist ambiguity
+            result = error
+        try:
+            return self._record_document_outcome(attempt, result)
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY as error:
+            # The rollback loses the receipt, not the upload: record it anew.
+            raise UnrecordedUploadOutcome(
+                attempt.id, result, channel="document"
+            ) from error
+
+    def _record_document_outcome(self, attempt, result):
+        """Apply the result of a document-channel upload; DB errors escape."""
+        self.ensure_one()
+        document = self.document_id
+        try:
+            if isinstance(result, Exception):
+                raise result
             raw_response = result.get("raw_response")
             track_id = (result.get("track_id") or "").strip()
             if not isinstance(raw_response, bytes) or not raw_response:
@@ -378,9 +397,7 @@ class ElectronicSubmission(models.Model):
         except Exception as error:  # the adapter boundary must persist ambiguity
             if isinstance(error, psycopg2.Error):
                 # Database transaction failures must escape so the worker can
-                # roll back and retry the whole job. Treating a serialization
-                # failure as a transport outcome would mask the retry signal and
-                # could attempt to mutate an already completed audit record.
+                # roll back and retry the outcome recording.
                 raise
             outcome_unknown = bool(getattr(error, "outcome_unknown", True))
             attempt._complete(

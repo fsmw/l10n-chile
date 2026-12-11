@@ -314,6 +314,8 @@ class ElectronicSubmissionProduction(models.Model):
             # Another worker or the stale-claim cron settled this send.
             self._log_unrecorded_upload(unrecorded, "the send was already settled")
             return True
+        if unrecorded.channel == "document":
+            return self._record_document_outcome(attempt, unrecorded.result)
         return self._record_upload_outcome(attempt, unrecorded.result)
 
     def _log_unrecorded_upload(self, unrecorded, reason):
