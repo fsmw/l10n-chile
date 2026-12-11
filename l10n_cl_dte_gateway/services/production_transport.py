@@ -22,8 +22,8 @@ from .document_status import document_query_parameters, query_document_status
 from .envelope_composer import SiiEnvelopeComposer
 from .production_response_parser import (
     TOKEN_REJECTED_CODES,
+    UPLOAD_CONTENT_REJECTED,
     UPLOAD_NOT_AUTHENTICATED,
-    UPLOAD_NOT_PROCESSED,
     parse_status,
     parse_upload,
     parse_xml,
@@ -184,10 +184,10 @@ class ProductionSiiTransport:
                         str(error), dispatched=True, response=response
                     ) from None
                 code = result["transport_code"]
-                if code not in UPLOAD_NOT_PROCESSED:
+                if code == "0" or code in UPLOAD_CONTENT_REJECTED:
                     return result
                 if retry or code != UPLOAD_NOT_AUTHENTICATED:
-                    # Transient: SII ignored the file, so it may be sent again.
+                    # SII did not process the file content, so it may be sent again.
                     raise SiiTransportError(
                         upload_status_message(code),
                         dispatched=False,

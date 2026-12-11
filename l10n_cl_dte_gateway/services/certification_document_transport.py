@@ -18,8 +18,8 @@ from .certification_transport import CertificationSiiTransport
 from .envelope_composer import SiiEnvelopeComposer
 from .production_response_parser import (
     TOKEN_REJECTED_CODES,
+    UPLOAD_CONTENT_REJECTED,
     UPLOAD_NOT_AUTHENTICATED,
-    UPLOAD_NOT_PROCESSED,
     parse_status,
     upload_status_message,
 )
@@ -93,10 +93,10 @@ class CertificationDocumentTransport(CertificationSiiTransport):
             company.sudo(), environment, request_bytes, idempotency_key
         )
         code = result["transport_code"]
-        if code in UPLOAD_NOT_PROCESSED:
+        if code != "0" and code not in UPLOAD_CONTENT_REJECTED:
             if code == UPLOAD_NOT_AUTHENTICATED:
                 self._forget_token(company)
-            # SII ignored the file, so it may be sent again.
+            # SII did not process the file content, so it may be sent again.
             raise SiiTransportError(
                 upload_status_message(code),
                 dispatched=False,

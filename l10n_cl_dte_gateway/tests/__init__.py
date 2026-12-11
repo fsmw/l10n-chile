@@ -9,6 +9,7 @@ from . import test_production_document_outcome
 from . import test_production_binding
 from . import test_production_request
 from . import test_production_upload_rejection
+from . import test_upload_non_content_status
 from . import test_production_outcome_application
 from . import test_export_payload_envelope
 from . import test_outcome_retry_channels
