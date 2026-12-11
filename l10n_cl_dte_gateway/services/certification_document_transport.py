@@ -121,6 +121,11 @@ class CertificationDocumentTransport(CertificationSiiTransport):
             self._forget_token(company)
         return normalized
 
+    def query_document(self, company, environment, dte_bytes):
+        """Look up one issued DTE on maullin without uploading anything."""
+        self._check_transport_access(company)
+        return super().query_document(company.sudo(), environment, dte_bytes)
+
     def _forget_token(self, company):
         """Drop a cached token that SII reported as invalid or expired."""
         auth = self.authentication_factory()

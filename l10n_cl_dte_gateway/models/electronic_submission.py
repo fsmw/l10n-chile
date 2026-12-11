@@ -9,6 +9,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
 
 from ..services.certification_auth import SiiTransportError
+from ..services.document_status import RECONCILE_NOT_RECEIVED
 from ..services.document_validation import (
     get_document_validator,
     validate_document_payload,
@@ -172,9 +173,49 @@ class ElectronicSubmission(models.Model):
         return super().write(values)
 
     def _dispatched_send_attempts(self):
-        """Send attempts that may have reached SII; failed ones never left Odoo."""
+        """Send attempts that may have reached SII.
+
+        Failed ones never left Odoo; proven unreceived ones never reached SII.
+        """
+        return (
+            self.attempt_ids.filtered(
+                lambda attempt: attempt.operation == "send"
+                and attempt.state != "failed"
+            )
+            - self._proven_unreceived_send_attempts()
+        )
+
+    def _proven_unreceived_send_attempts(self):
+        """Unknown sends that a later SII document lookup proved never arrived.
+
+        A completed not-received reconcile covers only the sends created
+        before it; a later send needs its own proof.
+        """
+        proofs = self.attempt_ids.filtered(
+            lambda attempt: attempt.operation == "reconcile"
+            and attempt.state == "completed"
+            and attempt.error_code == RECONCILE_NOT_RECEIVED
+        )
+        if not proofs:
+            return self.env["l10n_cl.submission.attempt"]
+        last_proof = max(proofs.ids)
         return self.attempt_ids.filtered(
-            lambda attempt: attempt.operation == "send" and attempt.state != "failed"
+            lambda attempt: attempt.operation == "send"
+            and attempt.state == "unknown"
+            and attempt.id < last_proof
+        )
+
+    def _awaits_first_receipt(self):
+        """Return whether SII holds no copy of this DTE yet.
+
+        True before the first send, and after SII proved that every earlier
+        send whose outcome was unknown never reached it.
+        """
+        self.ensure_one()
+        fiscal_state = self.document_id.fiscal_state
+        return fiscal_state == "unknown" or (
+            fiscal_state == "outcome_unknown"
+            and bool(self._proven_unreceived_send_attempts())
         )
 
     def _was_never_dispatched(self):

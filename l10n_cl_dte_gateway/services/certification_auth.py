@@ -6,6 +6,7 @@ from time import monotonic
 
 import requests
 from lxml import etree
+from urllib3.exceptions import NewConnectionError
 
 from odoo import _
 from odoo.exceptions import UserError
@@ -26,6 +27,8 @@ _ALLOWED_PATHS = {
 _TOKEN_TTL_SECONDS = 50 * 60
 _TOKEN_CACHE = {}
 _TOKEN_CACHE_LOCK = RLock()
+# Exception causes kept in a transport diagnostic; deeper links add nothing.
+_CAUSE_CHAIN_LIMIT = 8
 SOAP = "http://schemas.xmlsoap.org/soap/envelope/"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 
@@ -39,6 +42,57 @@ class SiiTransportError(UserError):
         self.outcome_unknown = dispatched
         self.response = response
         self.code = code
+
+
+def _cause_chain(error):
+    """Yield ``error`` and the exceptions that caused it, outermost first.
+
+    requests and urllib3 nest the real socket error in arguments (requests),
+    ``reason`` (MaxRetryError) and ``__cause__``/``__context__`` (urllib3).
+    """
+    seen = set()
+    current = error
+    while current is not None and id(current) not in seen:
+        if len(seen) >= _CAUSE_CHAIN_LIMIT:
+            return
+        seen.add(id(current))
+        yield current
+        candidates = [getattr(current, "reason", None)]
+        candidates += [arg for arg in current.args if isinstance(arg, BaseException)]
+        candidates += [current.__cause__, current.__context__]
+        current = next(
+            (
+                item
+                for item in candidates
+                if isinstance(item, BaseException) and id(item) not in seen
+            ),
+            None,
+        )
+
+
+def _describe_cause(error):
+    """Name the cause chain by class and errno only.
+
+    Exception messages can carry URLs, hosts or tokens, so they are never kept.
+    """
+    names = []
+    for item in _cause_chain(error):
+        errno = getattr(item, "errno", None)
+        suffix = f"[errno {errno}]" if isinstance(errno, int) else ""
+        names.append(type(item).__name__ + suffix)
+    return " > ".join(names)
+
+
+def _never_connected(error):
+    """Return whether no connection to SII was opened, so nothing was sent.
+
+    A connect timeout or a failed connection attempt (refused, unreachable,
+    unresolvable host) cannot carry the request. Any other failure, including
+    TLS errors and resets, may have happened after SII read the request.
+    """
+    return isinstance(error, requests.ConnectTimeout) or any(
+        isinstance(item, NewConnectionError) for item in _cause_chain(error)
+    )
 
 
 class CertificationAuthentication:
@@ -94,8 +148,9 @@ class CertificationAuthentication:
                 return b"".join(chunks)
         except requests.RequestException as error:
             raise SiiTransportError(
-                _("The connection with SII could not be completed."),
-                dispatched=upload and not isinstance(error, requests.ConnectTimeout),
+                _("The connection with SII could not be completed (%(cause)s).")
+                % {"cause": _describe_cause(error)},
+                dispatched=upload and not _never_connected(error),
                 code=type(error).__name__,
             ) from None
 
