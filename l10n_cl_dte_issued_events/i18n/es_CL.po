@@ -1,0 +1,600 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_issued_events
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "A receiver response cannot exceed 2000 DTEs."
+msgstr "Una respuesta del receptor no puede superar los 2000 DTE."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__accepted
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__accepted
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__accepted
+msgid "Accepted"
+msgstr "Aceptado"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__accepted_objections
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__accepted_objections
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__accepted_objections
+msgid "Accepted with Objections"
+msgstr "Aceptado con reparos"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__actor_vat
+msgid "Actor RUT"
+msgstr "RUT del actor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_account_bank_statement_line__dte_receiver_state
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_account_move__dte_receiver_state
+msgid "Answer of the receiver to the latest issued DTE of this invoice."
+msgstr "Respuesta del receptor al último DTE emitido de esta factura."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__assigned
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__assigned
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__assigned
+msgid "Assigned"
+msgstr "Cedido"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__pending
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__pending
+msgid "Awaiting Receiver"
+msgstr "Esperando al receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__byte_count
+msgid "Byte Count"
+msgstr "Cantidad de bytes"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__channel
+msgid "Channel"
+msgstr "Canal"
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_electronic_document_form_receiver
+msgid "Check Receiver Response"
+msgstr "Consultar respuesta del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_l10n_cl_electronic_document
+msgid "Chilean Electronic Tax Document"
+msgstr "Documento tributario electrónico chileno"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_deadline
+msgid "Claim Deadline"
+msgstr "Plazo de reclamo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__company_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__content
+msgid "Content"
+msgstr "Contenido"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__claimed_content
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__claimed_content
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__claimed_content
+msgid "Content Claimed"
+msgstr "Contenido reclamado"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__create_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__create_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "DTD declarations are not allowed."
+msgstr "No se admiten declaraciones DTD."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.actions.server,name:l10n_cl_dte_issued_events.ir_cron_check_receiver_responses_ir_actions_server
+msgid "DTE: Check Receiver Responses in the SII Registry"
+msgstr "DTE: consultar respuestas del receptor en el registro del SII"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__diagnostics
+msgid "Diagnostics"
+msgstr "Diagnósticos"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__display_name
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__document_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__document_ids
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_deadline
+msgid "Eight calendar days after SII reception."
+msgstr "Ocho días corridos después de la recepción en el SII."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__channel__email
+msgid "Email"
+msgstr "Correo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__response_id
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__source__email
+msgid "Emailed Response"
+msgstr "Respuesta por correo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__kind__envio_recibos
+msgid "EnvioRecibos (Goods Receipt)"
+msgstr "EnvioRecibos (recibo de mercaderías)"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__event_ids
+msgid "Event"
+msgstr "Evento"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_code
+msgid "Event Code"
+msgstr "Código del evento"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_date
+msgid "Event Date"
+msgstr "Fecha del evento"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__event_date_key
+msgid "Event Date (as Received)"
+msgstr "Fecha del evento (tal como se recibió)"
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_form
+msgid "Events"
+msgstr "Eventos"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_reception_at
+msgid "First fiscal submission event; the legal window starts here."
+msgstr "Primer evento de envío fiscal; aquí comienza el plazo legal."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__goods_received
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__goods_received
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__goods_received
+msgid "Goods Received"
+msgstr "Mercaderías recibidas"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__id
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_fetchmail_server
+msgid "Incoming Mail Server"
+msgstr "Servidor de correos entrantes"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__is_claim
+msgid "Is Claim"
+msgstr "Es reclamo"
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_form
+msgid "Issued DTEs"
+msgstr "DTE emitidos"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__kind
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_check_message
+msgid "Last Registry Answer"
+msgstr "Última respuesta del registro"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_last_check_at
+msgid "Last Registry Check"
+msgstr "Última consulta al registro"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__write_uid
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__write_date
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__match_state
+msgid "Match State"
+msgstr "Estado de coincidencia"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__match_state__matched
+msgid "Matched"
+msgstr "Con coincidencia"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_next_check_at
+msgid "Next Registry Check"
+msgstr "Próxima consulta al registro"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "No issued DTE matches %s."
+msgstr "Ningún DTE emitido coincide con %s."
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_search
+msgid "Not Matched"
+msgstr "Sin coincidencia"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__match_state__unmatched
+msgid "Not Our DTE"
+msgstr "DTE no propio"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__none
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__none
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__none
+msgid "Not Tracked"
+msgstr "Sin seguimiento"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/electronic_document.py:0
+msgid ""
+"Only SII-accepted invoices in Certification or Production are followed in "
+"the SII acceptance registry."
+msgstr ""
+"Solo las facturas aceptadas por el SII en Certificación o Producción tienen "
+"seguimiento en el registro de aceptación del SII."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/electronic_document.py:0
+msgid "Only a DTE manager can query receiver responses."
+msgstr ""
+"Solo un administrador de DTE puede consultar las respuestas del receptor."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "Only a DTE manager can record receiver responses."
+msgstr "Solo un administrador de DTE puede registrar respuestas del receptor."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__paid
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__paid
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__paid
+msgid "Paid in Cash"
+msgstr "Pagado al contado"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__claimed_partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__claimed_partial
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__claimed_partial
+msgid "Partial Lack of Goods Claimed"
+msgstr "Falta parcial de mercaderías reclamada"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__match_state__partial
+msgid "Partially Matched"
+msgstr "Coincidencia parcial"
+
+#. module: l10n_cl_dte_issued_events
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_receiver_response_list
+msgid "Received"
+msgstr "Recibido"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_check_count
+msgid "Receiver Check Count"
+msgstr "Cantidad de consultas del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_account_bank_statement_line__dte_receiver_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_account_move__dte_receiver_state
+msgid "Receiver Response"
+msgstr "Respuesta del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_l10n_cl_dte_receiver_response
+msgid "Receiver Response Emailed for Issued DTEs"
+msgstr "Respuesta del receptor recibida por correo para DTE emitidos"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model,name:l10n_cl_dte_issued_events.model_l10n_cl_dte_receiver_event
+msgid "Receiver Response Event on an Issued DTE"
+msgstr "Evento de respuesta del receptor sobre un DTE emitido"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.actions.act_window,name:l10n_cl_dte_issued_events.action_receiver_response
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_event_ids
+#: model:ir.ui.menu,name:l10n_cl_dte_issued_events.menu_receiver_response
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_issued_events.view_electronic_document_form_receiver
+msgid "Receiver Responses"
+msgstr "Respuestas del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__receiver_state
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_state
+msgid "Receiver State"
+msgstr "Estado del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_tracked
+msgid "Receiver Tracked"
+msgstr "Con seguimiento del receptor"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_tracking_done
+msgid "Receiver Tracking Done"
+msgstr "Seguimiento del receptor finalizado"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_state
+msgid "Receiver answer derived from the SII registry and emailed responses."
+msgstr ""
+"Respuesta del receptor obtenida del registro del SII y de las respuestas "
+"recibidas por correo."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/electronic_document.py:0
+msgid "Receiver claim %(code)s on DTE %(type)s-%(folio)s"
+msgstr "Reclamo del receptor %(code)s sobre el DTE %(type)s-%(folio)s"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_event.py:0
+msgid "Receiver events are immutable."
+msgstr "Los eventos del receptor son inmutables."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_event.py:0
+msgid "Receiver events are recorded by DTE actions."
+msgstr "Los eventos del receptor se registran mediante acciones del DTE."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_event.py:0
+msgid "Receiver events must be retained."
+msgstr "Los eventos del receptor deben conservarse."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "Receiver responses are immutable."
+msgstr "Las respuestas del receptor son inmutables."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "Receiver responses are recorded from received XML files."
+msgstr ""
+"Las respuestas del receptor se registran a partir de archivos XML recibidos."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "Receiver responses must be retained."
+msgstr "Las respuestas del receptor deben conservarse."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__rejected
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__rejected
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__rejected
+msgid "Rejected by Email"
+msgstr "Rechazado por correo"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__responder_vat
+msgid "Responder RUT"
+msgstr "RUT de quien responde"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__kind__respuesta_dte
+msgid "RespuestaDTE"
+msgstr "RespuestaDTE"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_reception_at
+msgid "SII Reception"
+msgstr "Recepción en el SII"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__source__sii
+msgid "SII Registry"
+msgstr "Registro del SII"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__sha256
+msgid "Sha256"
+msgstr "SHA-256"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_response__signed_at
+msgid "Signature Timestamp"
+msgstr "Fecha y hora de la firma"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,field_description:l10n_cl_dte_issued_events.field_l10n_cl_dte_receiver_event__source
+msgid "Source"
+msgstr "Origen"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__tacit
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__tacit
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__tacit
+msgid "Tacitly Accepted"
+msgstr "Aceptado tácitamente"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_event.py:0
+msgid "The receiver event code is invalid."
+msgstr "El código del evento del receptor no es válido."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response XML exceeds 5 MiB."
+msgstr "El XML de la respuesta del receptor supera 5 MiB."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response XML is empty."
+msgstr "El XML de la respuesta del receptor está vacío."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response XML signature is invalid."
+msgstr "La firma XML de la respuesta del receptor no es válida."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response is not well-formed XML."
+msgstr "La respuesta del receptor no es XML bien formado."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response needs exactly one %(name)s."
+msgstr "La respuesta del receptor debe tener exactamente un %(name)s."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response needs one XML signature."
+msgstr "La respuesta del receptor debe tener una firma XML."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response signature does not reference its content."
+msgstr "La firma de la respuesta del receptor no referencia su contenido."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response signature has invalid Base64."
+msgstr "La firma de la respuesta del receptor contiene Base64 inválido."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "The receiver response signature is incomplete."
+msgstr "La firma de la respuesta del receptor está incompleta."
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "The response is addressed to another RUT: %s"
+msgstr "La respuesta está dirigida a otro RUT: %s"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "The response refers to no DTE."
+msgstr "La respuesta no hace referencia a ningún DTE."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.constraint,message:l10n_cl_dte_issued_events.constraint_l10n_cl_dte_receiver_event_receiver_event_uniq
+msgid "This receiver event is already recorded on the DTE."
+msgstr "Este evento del receptor ya está registrado en el DTE."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.constraint,message:l10n_cl_dte_issued_events.constraint_l10n_cl_dte_receiver_response_receiver_response_sha_uniq
+msgid "This receiver response file is already recorded."
+msgstr "Este archivo de respuesta del receptor ya está registrado."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__account_move__dte_receiver_state__claimed_total
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_event__receiver_state__claimed_total
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_electronic_document__receiver_state__claimed_total
+msgid "Total Lack of Goods Claimed"
+msgstr "Falta total de mercaderías reclamada"
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__channel__upload
+msgid "Upload"
+msgstr "Carga"
+
+#. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/services/receiver_response_parser.py:0
+msgid "Use a RespuestaDTE or EnvioRecibos root."
+msgstr "Use una raíz RespuestaDTE o EnvioRecibos."
+
+#. module: l10n_cl_dte_issued_events
+#: model:ir.model.fields,help:l10n_cl_dte_issued_events.field_l10n_cl_electronic_document__receiver_tracked
+msgid "Whether the SII acceptance and claim registry is followed."
+msgstr ""
+"Indica si se da seguimiento al registro de aceptación y reclamos del SII."
