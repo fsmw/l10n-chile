@@ -350,10 +350,21 @@ class NoteReferenceService:
             target = note.note_target_document_id
             if target and target.document_code == "61" and target.id in by_id:
                 self._apply_snapshot(totals, codes, lines, by_id[target.id], 1)
+        # Boletas with VAT-included details bound each line by its total only.
+        bounded = (
+            {"total", "quantity", "additional"}
+            if NoteFiscalComponents.has_gross_details(original)
+            else None
+        )
         if (
             any(value < 0 for value in totals.values())
             or any(value < 0 for value in codes.values())
-            or any(value < 0 for values in lines.values() for value in values.values())
+            or any(
+                value < 0
+                for values in lines.values()
+                for key, value in values.items()
+                if bounded is None or key in bounded
+            )
         ):
             raise ValidationError(
                 _("Existing DTE adjustments exceed the original fiscal amount.")
