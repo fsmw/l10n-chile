@@ -17,6 +17,7 @@ class TestRcvSourceEvidence(RcvInboxCase):
     def test_signed_xml_confirms_the_vat_of_a_zero_vat_purchase(self):
         source = self.received()
         bill = self.bound_bill(source)
+        bill.action_post()
         document = self.zero_vat_document(source)
         self.assertEqual(document.move_id, bill)
         self.assertEqual(document.tax_comparison_state, "source_confirmed")

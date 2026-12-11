@@ -36,6 +36,7 @@ REASON_CODES = [
     ("conflicting_existing_link", "Linked to another journal entry"),
     ("invalid_fiscal_identity", "Invalid fiscal identity"),
     ("export_not_posted", "Export invoice not posted"),
+    ("move_not_posted", "Journal entry not posted"),
     ("manually_unlinked", "Manually unlinked"),
     ("internal_error", "Reconciliation failed"),
 ]

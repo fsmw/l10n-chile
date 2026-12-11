@@ -55,8 +55,10 @@ class TestRcvAutoDrafts(RcvInboxCase):
         for move in xml_move | header_move:
             self.assertEqual((move.state, move.auto_post), ("draft", "no"))
             self.assertEqual(move.create_uid, self.rcv_manager)
-        self.assertEqual(with_xml.reconciliation_state, "matched")
-        self.assertEqual(header.reconciliation_state, "matched")
+        self.assertEqual(with_xml.reconciliation_state, "review")
+        self.assertEqual(with_xml.reconciliation_reason_code, "move_not_posted")
+        self.assertEqual(header.reconciliation_state, "review")
+        self.assertEqual(header.reconciliation_reason_code, "move_not_posted")
         self.assertFalse(unknown.move_id)
         self.assertIn(UNKNOWN_SUPPLIER_RUT, unknown.dte_rcv_draft_error)
         self.assertEqual(partners.search_count([]), partner_count)

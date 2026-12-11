@@ -31,10 +31,12 @@ class TestRcvMatchingAccess(RcvMatchingTestCase):
         ).action_confirm()
         self.assertEqual(document.move_id, second)
         self.assertEqual(document.manual_link_state, "linked")
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
         RcvMatcher(self.env).reconcile(document)
         self.assertEqual(document.move_id, second)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
         manual = document.match_log_ids.filtered(
             lambda log: log.event_type == "manual_link"
         )

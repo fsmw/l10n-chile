@@ -624,6 +624,11 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_rcv
+#: model:ir.model.fields.selection,name:l10n_cl_dte_rcv.selection__l10n_cl_dte_rcv_document__reconciliation_reason_code__move_not_posted
+msgid "Journal entry not posted"
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_bank_statement_line__dte_rcv_sync_id
 #: model:ir.model.fields,field_description:l10n_cl_dte_rcv.field_account_move__dte_rcv_sync_id
 msgid "Last RCV Check"
@@ -1672,6 +1677,13 @@ msgstr ""
 msgid ""
 "The journal entry is dated in period %(move)s; the RCV reports it in period "
 "%(rcv)s."
+msgstr ""
+
+#. module: l10n_cl_dte_rcv
+#. odoo-python
+#: code:addons/l10n_cl_dte_rcv/services/rcv_matcher.py:0
+msgid ""
+"The journal entry is still in draft; post it to complete reconciliation."
 msgstr ""
 
 #. module: l10n_cl_dte_rcv

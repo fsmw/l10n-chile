@@ -279,6 +279,12 @@ class RcvMatcher:
                 "The net, exempt, VAT or total amounts differ from the journal entry."
             )
             return self._outcome("amount_diff", "fiscal_amount_mismatch", message)
+        if move.state != "posted":
+            message = env._(
+                "The journal entry is still in draft; post it to complete "
+                "reconciliation."
+            )
+            return self._outcome("review", "move_not_posted", message)
         if result["tax_state"] == "source_confirmed":
             return self._outcome("matched", "rcv_source_inconsistency_resolved")
         return self._outcome("matched", "fiscal_match")
