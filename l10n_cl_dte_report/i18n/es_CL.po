@@ -648,12 +648,6 @@ msgid "Only a signed DTE can be printed."
 msgstr "Solo se puede imprimir un DTE firmado."
 
 #. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
-msgid "PDF417 TED"
-msgstr "TED PDF417"
-
-#. module: l10n_cl_dte_report
 #. odoo-python
 #: code:addons/l10n_cl_dte_report/models/report_sample_package.py:0
 msgid "Package output fields are assigned by the system."
@@ -751,11 +745,6 @@ msgstr "Res. N°"
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_header
 msgid "S.I.I. –"
 msgstr "S.I.I. –"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.report_invoice_document_dte_stamp
-msgid "SII electronic stamp"
-msgstr "Sello electrónico SII"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
@@ -921,14 +910,14 @@ msgid "Timbre Electrónico S.I.I."
 msgstr "Timbre Electrónico S.I.I."
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.ted_barcode_image
+msgid "Timbre Electrónico SII"
+msgstr "Timbre Electrónico SII"
+
+#. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.dte_print_sample
 msgid "Timbre Electrónico del Documento (TED)"
 msgstr "Timbre Electrónico del Documento (TED)"
-
-#. module: l10n_cl_dte_report
-#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
-msgid "Timbre electrónico SII"
-msgstr "Timbre electrónico SII"
 
 #. module: l10n_cl_dte_report
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.boleta_receipt
