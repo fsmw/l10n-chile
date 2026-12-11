@@ -196,6 +196,13 @@ class ProductionSiiGateway(SiiGateway):
             identity.get("idempotency_key", ""),
         )
 
+    def query_document(self, company, environment, dte_bytes):
+        """Ask SII whether it registered one signed DTE; never uploads."""
+        self.validate_configuration(company, environment)
+        result = self._transport().query_document(company, environment, dte_bytes)
+        result["is_simulated"] = False
+        return result
+
     def query_envelope(self, company, environment, track_id):
         """Delegate a TrackID query to this environment's transport."""
         return self._transport().query_envelope(company, environment, track_id)

@@ -1,8 +1,7 @@
 # Copyright 2026 FSMW
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, fields, models
-from odoo.exceptions import UserError
+from odoo import fields, models
 
 
 class ResCompany(models.Model):
@@ -19,22 +18,9 @@ class ResCompany(models.Model):
     def write(self, vals):
         if "dte_pos_returns_enabled" in vals:
             for company in self:
-                if company.sudo().dte_pos_returns_enabled != vals[
-                    "dte_pos_returns_enabled"
-                ] and self.env["pos.session"].sudo().search_count(
-                    [
-                        ("company_id", "=", company.id),
-                        (
-                            "state",
-                            "in",
-                            ["opening_control", "opened", "closing_control"],
-                        ),
-                    ]
+                if (
+                    company.sudo().dte_pos_returns_enabled
+                    != vals["dte_pos_returns_enabled"]
                 ):
-                    raise UserError(
-                        _(
-                            "Close all active POS sessions before changing the "
-                            "return policy."
-                        )
-                    )
+                    company._check_no_active_pos_session("dte_pos_returns_enabled")
         return super().write(vals)

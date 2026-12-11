@@ -10,6 +10,7 @@ import requests
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import padding
 from lxml import etree
+from urllib3.exceptions import MaxRetryError, NewConnectionError, ProtocolError
 
 from odoo.exceptions import UserError, ValidationError
 
@@ -234,13 +235,54 @@ class TestCertificationTransport(SigningTestCase):
                 auth = CertificationAuthentication(session)
                 self.assertEqual(session.headers["Connection"], "close")
                 with (
-                    patch.object(session, "post", side_effect=failure("private detail")),
+                    patch.object(
+                        session, "post", side_effect=failure("private detail")
+                    ),
                     self.assertRaises(SiiTransportError) as caught,
                 ):
                     auth.post("/cgi_dte/UPL/DTEUpload", upload=True)
                 self.assertEqual(caught.exception.dispatched, dispatched)
                 self.assertEqual(caught.exception.code, failure.__name__)
                 self.assertNotIn("private detail", str(caught.exception))
+                auth.close()
+
+    def test_upload_failure_cause_decides_dispatch_and_stays_private(self):
+        """Only a connection that never opened proves SII received nothing."""
+        refused = NewConnectionError(None, "private host detail")
+        refused.__cause__ = ConnectionRefusedError(111, "private refused")
+        reset = ConnectionResetError(104, "private reset")
+        for failure, dispatched, chain in (
+            (
+                requests.ConnectionError(
+                    MaxRetryError(None, "/private-url", reason=refused)
+                ),
+                False,
+                "ConnectionError > MaxRetryError > NewConnectionError > "
+                "ConnectionRefusedError[errno 111]",
+            ),
+            (
+                requests.ConnectionError(ProtocolError("Connection aborted.", reset)),
+                True,
+                "ConnectionError > ProtocolError > ConnectionResetError[errno 104]",
+            ),
+            (
+                requests.exceptions.SSLError("private handshake"),
+                True,
+                "SSLError",
+            ),
+        ):
+            with self.subTest(chain=chain):
+                session = requests.Session()
+                auth = CertificationAuthentication(session)
+                with (
+                    patch.object(session, "post", side_effect=failure),
+                    self.assertRaises(SiiTransportError) as caught,
+                ):
+                    auth.post("/cgi_dte/UPL/DTEUpload", upload=True)
+                self.assertEqual(caught.exception.dispatched, dispatched)
+                self.assertEqual(caught.exception.code, type(failure).__name__)
+                self.assertIn(chain, str(caught.exception))
+                self.assertNotIn("private", str(caught.exception))
                 auth.close()
 
     def test_upload_preserves_exact_envelope_and_receipt(self):

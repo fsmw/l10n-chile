@@ -9,7 +9,7 @@ import * as ProductScreen from "@point_of_sale/../tests/tours/utils/product_scre
 import * as ReceiptScreen from "@point_of_sale/../tests/tours/utils/receipt_screen_util";
 import {registry} from "@web/core/registry";
 
-function sale(split) {
+function sale(split, receiptSteps = []) {
     return [
         ProductScreen.clickDisplayedProduct("DTE Browser Product"),
         ProductScreen.clickPartnerButton(),
@@ -33,6 +33,7 @@ function sale(split) {
             : []),
         PaymentScreen.clickValidate(),
         ReceiptScreen.isShown(),
+        ...receiptSteps,
         ReceiptScreen.clickNextOrder(),
     ].flat();
 }
@@ -44,6 +45,31 @@ registry.category("web_tour.tours").add("l10n_cl_dte_pos_sales", {
             Dialog.confirm("Open Register"),
             ...sale(false),
             ...sale(true),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("l10n_cl_dte_pos_receipt_stamp", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ...sale(false, [
+                {
+                    content: "receipt names the boleta and its folio",
+                    trigger:
+                        ".pos-receipt .o_dte_pos_stamp:contains('BOLETA ELECTRÓNICA N° 940')",
+                },
+                {
+                    content: "receipt prints the PDF417 stamp",
+                    trigger:
+                        ".pos-receipt .o_dte_pos_stamp img[src^='data:image/png;base64,']",
+                },
+                {
+                    content: "receipt prints the SII resolution",
+                    trigger:
+                        ".pos-receipt .o_dte_pos_stamp:contains('Res. N° 80 de 2014')",
+                },
+            ]),
         ].flat(),
 });
 

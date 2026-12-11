@@ -1,7 +1,7 @@
 {
     "name": "Chile - DTE CAF and Folios",
     "summary": "CAF authorization and controlled DTE folio reservation",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.3.1",
     "category": "Accounting/Localizations",
     "author": "Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

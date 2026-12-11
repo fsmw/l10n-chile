@@ -46,11 +46,9 @@
         <xpath expr="//div[@id='right-elements']" position="after">
             <t t-set="dte_print" t-value="o._get_dte_print_values()" />
             <div t-if="dte_print" name="dte_stamp" class="col-6 mt8 text-center">
-                <img
-                    t-att-src="'data:image/png;base64,%s' % dte_print['barcode']"
-                    style="width: 100%; max-width: 380px;"
-                    alt="SII electronic stamp"
-                />
+                <t t-call="l10n_cl_dte_report.ted_barcode_image">
+                    <t t-set="barcode" t-value="dte_print['barcode']" />
+                </t>
                 <div class="small">
                     <strong>Timbre Electrónico SII</strong>
                     <br />

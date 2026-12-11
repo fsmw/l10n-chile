@@ -8,6 +8,9 @@ from odoo import fields
 from odoo.exceptions import ValidationError
 
 from odoo.addons.l10n_cl_dte_note.services.note_adjustment import NoteAdjustmentService
+from odoo.addons.l10n_cl_dte_note.services.note_fiscal_components import (
+    NoteFiscalComponents,
+)
 from odoo.addons.l10n_cl_dte_note.services.note_reference_service import (
     NoteReferenceService,
 )
@@ -79,12 +82,26 @@ class PosReturnSnapshotService:
                     "total": subtotal,
                 }
             )
-        vat = math.allocate_vat(
-            math.integer(-order.amount_tax, order.env._("return VAT")), effects
-        )
-        for effect in effects:
-            effect["vat"] = vat[effect["origin_line_number"]]
-            effect["total"] += effect["vat"]
+        vat_total = math.integer(-order.amount_tax, order.env._("return VAT"))
+        components = NoteFiscalComponents(order.env)
+        if components.has_gross_details(snapshot):
+            # Boleta details are VAT-included: the refund VAT is rounded once,
+            # so each detail net is rebuilt from its VAT-included amount.
+            effects = math.gross_effects(
+                effects,
+                {
+                    line.dte_return_origin_line_number: math.integer(
+                        -line.price_subtotal_incl, order.env._("return detail")
+                    )
+                    for line in order.lines
+                },
+                vat_total,
+            )
+        else:
+            vat = math.allocate_vat(vat_total, effects)
+            for effect in effects:
+                effect["vat"] = vat[effect["origin_line_number"]]
+                effect["total"] += effect["vat"]
         amounts = {
             "net": sum(e["net"] for e in effects),
             "exempt": sum(e["exempt_amount"] for e in effects),
@@ -106,12 +123,8 @@ class PosReturnSnapshotService:
             capacity = available["lines"][effect["origin_line_number"]]
             if any(
                 effect[k] > capacity[v]
-                for k, v in (
-                    ("net", "net"),
-                    ("exempt_amount", "exempt"),
-                    ("vat", "vat"),
-                    ("total", "total"),
-                )
+                for k, v in components.line_capacity(snapshot)
+                if k in {"net", "exempt_amount", "vat", "total"}
             ):
                 raise ValidationError(
                     order.env._(

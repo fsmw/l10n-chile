@@ -83,7 +83,9 @@ def _sii_signing_bytes(element):
         serialized = element
     else:
         serialized = etree.tostring(element, encoding="ISO-8859-1", with_tail=False)
-    return re.sub(rb"\n\s*", b"", serialized)
+    # SII rule for the TED: drop everything between one tag and the next, but
+    # keep the text inside each field unchanged, line breaks included.
+    return re.sub(rb">\s+<", b"><", serialized)
 
 
 def _load_rsa_private_key(pem):

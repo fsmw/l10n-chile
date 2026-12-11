@@ -51,6 +51,7 @@
                         </group>
                         <group>
                             <field name="threshold" />
+                            <field name="expiry_margin_days" />
                             <field name="use_sii_maximum" invisible="approval_mode != 'automatic'" />
                             <field name="request_quantity" invisible="use_sii_maximum and approval_mode == 'automatic'" />
                             <field name="cooldown_hours" />

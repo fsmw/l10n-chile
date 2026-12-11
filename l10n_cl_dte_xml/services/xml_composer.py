@@ -21,6 +21,7 @@ from odoo.addons.l10n_cl_dte_signing.services.signature_service import (
 )
 
 from .dte_wire_format import fixed_decimal, serialize_unsigned_dte
+from .field_limits import fit_issuer, fit_receiver
 from .ted_composer import DteTedComposer
 
 SII_NAMESPACE = "http://www.sii.cl/SiiDte"
@@ -133,7 +134,7 @@ class DteXmlComposer:
         _add_optional_text(identification, "FmaPago", snapshot.get("payment_form"))
         _add_optional_text(identification, "FchVenc", snapshot.get("due_date"))
 
-        issuer_data = snapshot["issuer"]
+        issuer_data = fit_issuer(snapshot["issuer"])
         issuer = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Emisor")
         _add_text(issuer, "RUTEmisor", issuer_data["vat"])
         _add_text(issuer, "RznSoc", issuer_data["name"])
@@ -148,7 +149,7 @@ class DteXmlComposer:
             _add_optional_text(issuer, xml_name, issuer_data.get(field_name))
         _add_optional_text(issuer, "CdgVendedor", issuer_data.get("seller"))
 
-        receiver_data = snapshot["receiver"]
+        receiver_data = fit_receiver(snapshot["receiver"])
         receiver = etree.SubElement(header, f"{{{SII_NAMESPACE}}}Receptor")
         _add_text(receiver, "RUTRecep", receiver_data["vat"])
         _add_text(receiver, "RznSocRecep", receiver_data["name"])

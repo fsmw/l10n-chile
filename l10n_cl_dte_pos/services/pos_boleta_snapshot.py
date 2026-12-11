@@ -95,20 +95,20 @@ class PosBoletaSnapshotService:
                 order.env._("The CAF must match the POS company and DTE type.")
             )
         caf._check_caf_integrity()
-        lines, taxable_net, exempt_net = self._snapshot_lines(order)
+        lines, taxable_net, _exempt_net = self._snapshot_lines(order)
         total = self.boleta_service._integer(order.amount_total, order.env._("total"))
         tax = self.boleta_service._integer(order.amount_tax, order.env._("VAT"))
-        net = self.boleta_service._integer(
-            order.amount_total - order.amount_tax, order.env._("net amount")
-        )
-        if taxable_net + exempt_net != net or net + tax != total:
-            raise ValidationError(
-                order.env._("The POS order totals do not reconcile with its lines.")
-            )
         if str(document_code) == "41" and (taxable_net or tax):
             raise ValidationError(
                 order.env._("Boleta type 41 can contain only exempt lines.")
             )
+        lines, totals = self.boleta_service._fiscal_totals(
+            order.env,
+            lines,
+            total,
+            tax,
+            order.env._("The POS order totals do not reconcile with its lines."),
+        )
         receiver = order.partner_id.commercial_partner_id if order.partner_id else False
         receiver_snapshot = (
             self.invoice_service._partner_snapshot(receiver)
@@ -178,17 +178,12 @@ class PosBoletaSnapshotService:
             "document_timestamp": stamp,
             "ted_timestamp": stamp,
             "service_indicator": BoletaSnapshotService.SERVICE_INDICATOR,
-            "net_amount_indicator": "2" if str(document_code) == "39" else None,
+            # Details carry VAT-included amounts, so IndMntNeto is omitted.
+            "net_amount_indicator": None,
             "payment_method": payment_code if over_threshold else None,
             "issuer": issuer,
             "receiver": receiver_snapshot,
-            "totals": {
-                "net": str(int(taxable_net)) if taxable_net else None,
-                "exempt": str(int(exempt_net)) if exempt_net else None,
-                "vat_rate": "19" if taxable_net else None,
-                "vat": str(int(tax)) if taxable_net else None,
-                "total": str(int(total)),
-            },
+            "totals": totals,
             "lines": lines,
             "pos_order_id": order.id,
             "pos_session_id": order.session_id.id,
@@ -247,6 +242,11 @@ class PosBoletaSnapshotService:
                 raise ValidationError(
                     order.env._("The POS line is not valid for a boleta.")
                 )
+            gross = self.boleta_service._integer(
+                line.price_subtotal_incl, order.env._("line total")
+            )
+            # ``unit_price`` and ``subtotal`` keep the native POS values that
+            # returns compare against. The XML uses the ``gross_*`` amounts.
             snapshots.append(
                 {
                     "name": name,
@@ -264,6 +264,9 @@ class PosBoletaSnapshotService:
                     if line.discount
                     else None,
                     "subtotal": str(int(subtotal)),
+                    **self.boleta_service._gross_line_values(
+                        gross, qty, Decimal(str(line.discount))
+                    ),
                     "exempt": not taxable,
                 }
             )

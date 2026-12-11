@@ -1,0 +1,334 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_cl_dte_purchase_received
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"PO-Revision-Date: 2026-12-04 09:00+0000\n"
+"Last-Translator: FSMW <fsanmartin@iternova.cl>\n"
+"Language-Team: Odoo Community Association (OCA)\n"
+"Language: es_CL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"A received purchase invoice can only create a new customer invoice draft."
+msgstr ""
+"Una factura de compra recibida solo puede crear un nuevo borrador de factura"
+" de cliente."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Another customer invoice or binding already reserves this buyer, document "
+"type and folio."
+msgstr ""
+"Otra factura de cliente o vínculo ya reserva este comprador, tipo de "
+"documento y folio."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.res_config_settings_view_form
+msgid ""
+"Book a DTE 46 our buyer issued to us as a customer invoice with the VAT it "
+"retained."
+msgstr ""
+"Registre como factura de cliente, con el IVA que retuvo, un DTE 46 que "
+"nuestro comprador nos emitió."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Buyer"
+msgstr "Comprador"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid "Choose an active revenue account belonging to this company."
+msgstr ""
+"Seleccione una cuenta de ingresos activa que pertenezca a esta compañía."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Configure a sale-side retention tax for this SII retention code (negative "
+"official rate, same SII code, with a tax account) in the Accounting settings"
+" first."
+msgstr ""
+"Primero configure en los ajustes de Contabilidad un impuesto de retención de"
+" ventas para este código de retención del SII (tasa oficial negativa, mismo "
+"código SII, con cuenta de impuesto)."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Configure the DTE 46 sale journal, the sales VAT 19% (SII code 14) and the "
+"'VAT retained by the buyer' sale tax (-19%, SII code 15, with a tax account)"
+" in the Accounting settings first."
+msgstr ""
+"Primero configure en los ajustes de Contabilidad el diario de ventas del DTE"
+" 46, el IVA de ventas 19% (código SII 14) y el impuesto de venta 'IVA "
+"retenido por el comprador' (-19%, código SII 15, con cuenta de impuesto)."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Confirm Draft"
+msgstr "Confirmar borrador"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Create the buyer as a customer with its valid Chilean RUT before preparing "
+"this invoice."
+msgstr ""
+"Cree el comprador como cliente con su RUT chileno válido antes de preparar "
+"esta factura."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_document_view_form
+msgid "Customer Invoice"
+msgstr "Factura de cliente"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_journal_id
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_journal_id
+msgid "Dedicated sale journal for purchase invoices our buyers issue to us."
+msgstr ""
+"Diario de ventas dedicado a las facturas de compra que nuestros compradores "
+"nos emiten."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_l10n_cl_incoming_dte_account_binding__document_code
+msgid "Document Code"
+msgstr "Código del documento"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Each VAT retention of a received purchase invoice must state its official "
+"SII rate, appear once, and not exceed the VAT; a document with only total "
+"retentions must retain exactly its VAT."
+msgstr ""
+"Cada retención de IVA de una factura de compra recibida debe indicar su tasa"
+" oficial del SII, aparecer una sola vez y no superar el IVA; un documento "
+"con solo retenciones totales debe retener exactamente su IVA."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields.selection,name:l10n_cl_dte_purchase_received.selection__l10n_cl_incoming_dte_account_binding__document_code__46
+msgid "Electronic Purchase Invoice"
+msgstr "Factura de compra electrónica"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte
+msgid "Incoming Chilean Electronic Tax Document"
+msgstr "Documento tributario electrónico chileno recibido"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte_account_binding
+msgid "Incoming DTE Vendor Bill Binding"
+msgstr "Vínculo de DTE recibido con factura de proveedor"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_l10n_cl_incoming_dte_bill_wizard
+msgid "Incoming DTE Vendor Bill Preview"
+msgstr "Vista previa de factura de proveedor desde DTE recibido"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model,name:l10n_cl_dte_purchase_received.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid "More than one commercial customer matches the buyer RUT."
+msgstr "Más de un cliente comercial coincide con el RUT del comprador."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_partial_tax_ids
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_partial_tax_ids
+msgid ""
+"One sale tax per SII partial retention code (30-48) the buyers use, at the "
+"negative official rate of that code (for example -8% with SII code 32 for "
+"cattle), whose tax account holds the VAT retained on our sale."
+msgstr ""
+"Un impuesto de venta por cada código de retención parcial del SII (30-48) "
+"que usen los compradores, a la tasa oficial negativa de ese código (por "
+"ejemplo, -8% con el código SII 32 para ganado), cuya cuenta de impuesto "
+"registra el IVA retenido sobre nuestra venta."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/models/incoming_document.py:0
+msgid "Only a received purchase invoice (DTE 46) is our sale."
+msgstr ""
+"Solo una factura de compra recibida (DTE 46) corresponde a nuestra venta."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/received_service.py:0
+msgid "Only the preview owner can confirm this operation."
+msgstr ""
+"Solo el propietario de la vista previa puede confirmar esta operación."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_partial_tax_ids
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_partial_tax_ids
+msgid "Partial VAT Retained by the Buyer"
+msgstr "IVA retenido parcialmente por el comprador"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/wizards/incoming_bill_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_document_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Prepare Customer Invoice"
+msgstr "Preparar factura de cliente"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Receivable"
+msgstr "Monto por cobrar"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_journal_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_journal_id
+msgid "Received DTE 46 Sale Journal"
+msgstr "Diario de ventas de DTE 46 recibido"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_vat_tax_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_vat_tax_id
+msgid "Received DTE 46 Sales VAT"
+msgstr "IVA de ventas de DTE 46 recibido"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.res_config_settings_view_form
+msgid "Received purchase invoices (DTE 46)"
+msgstr "Facturas de compra recibidas (DTE 46)"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Refresh Preview"
+msgstr "Actualizar vista previa"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Revenue Account"
+msgstr "Cuenta de ingresos"
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_retention_tax_id
+#: model:ir.model.fields,help:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_retention_tax_id
+msgid ""
+"Sale tax at -19% with SII code 15 whose tax account holds the VAT the buyer "
+"retained on our sale."
+msgstr ""
+"Impuesto de venta de -19% con código SII 15 cuya cuenta de impuesto registra"
+" el IVA que el comprador retuvo sobre nuestra venta."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Sales VAT"
+msgstr "IVA de ventas"
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid "Sales VAT (retained)"
+msgstr "IVA de ventas (retenido)"
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"Taxable details use the configured sales VAT; exempt details have no tax."
+msgstr ""
+"Los detalles afectos usan el IVA de ventas configurado; los detalles exentos"
+" no llevan impuesto."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"The DTE 46 sale journal already has an entry with this document number; use "
+"a dedicated journal for received purchase invoices."
+msgstr ""
+"El diario de ventas del DTE 46 ya tiene un asiento con este número de "
+"documento; use un diario dedicado para las facturas de compra recibidas."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/models/account_move.py:0
+msgid ""
+"The buyer already issued this purchase invoice (DTE 46); it cannot be issued"
+" again as our DTE."
+msgstr ""
+"El comprador ya emitió esta factura de compra (DTE 46); no se puede volver a"
+" emitir como nuestro DTE."
+
+#. module: l10n_cl_dte_purchase_received
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_purchase_received.incoming_received46_wizard_view_form
+msgid ""
+"The buyer issued this purchase invoice (DTE 46) and retained the VAT of our "
+"sale. It becomes a customer invoice draft that is never issued as our DTE. "
+"Local XML validation does not confirm SII acceptance or certificate trust."
+msgstr ""
+"El comprador emitió esta factura de compra (DTE 46) y retuvo el IVA de "
+"nuestra venta. Se convierte en un borrador de factura de cliente que nunca "
+"se emite como nuestro DTE. La validación XML local no confirma la aceptación"
+" del SII ni la confianza del certificado."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid "The customer invoice differs from the signed purchase invoice."
+msgstr "La factura de cliente difiere de la factura de compra firmada."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid "The matching commercial customer is archived."
+msgstr "El cliente comercial coincidente está archivado."
+
+#. module: l10n_cl_dte_purchase_received
+#. odoo-python
+#: code:addons/l10n_cl_dte_purchase_received/services/common.py:0
+msgid ""
+"This SII VAT retention code is not supported on a received purchase invoice;"
+" supported product codes are %(codes)s besides the total retention (code "
+"15)."
+msgstr ""
+"Este código de retención de IVA del SII no se admite en una factura de "
+"compra recibida; los códigos de producto admitidos son %(codes)s, además de "
+"la retención total (código 15)."
+
+#. module: l10n_cl_dte_purchase_received
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_company__dte_inbox_account_received46_retention_tax_id
+#: model:ir.model.fields,field_description:l10n_cl_dte_purchase_received.field_res_config_settings__dte_inbox_account_received46_retention_tax_id
+msgid "VAT Retained by the Buyer"
+msgstr "IVA retenido por el comprador"

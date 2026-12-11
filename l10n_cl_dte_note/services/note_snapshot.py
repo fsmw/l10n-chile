@@ -207,7 +207,13 @@ class NoteSnapshotService:
                     target, root, effects, amounts, available, reference_service
                 )
             else:
-                self._validate_partial_credit(move, effects, amounts, available)
+                self._validate_partial_credit(
+                    move,
+                    effects,
+                    amounts,
+                    available,
+                    reference_service.read_original_snapshot(root),
+                )
         elif move.dte_note_operation == "amount":
             if amounts["total"] <= 0:
                 raise ValidationError(
@@ -261,21 +267,16 @@ class NoteSnapshotService:
                 return False
         return True
 
-    def _validate_partial_credit(self, move, effects, amounts, available):
+    def _validate_partial_credit(
+        self, move, effects, amounts, available, root_snapshot
+    ):
         self._check_within(amounts, available)
+        capacity = NoteFiscalComponents(move.env).line_capacity(root_snapshot)
         for effect in effects:
             line_available = available["lines"].get(effect["origin_line_number"])
             if not line_available or any(
                 int(effect.get(key) or 0) > line_available.get(component, 0)
-                for key, component in (
-                    ("net", "net"),
-                    ("exempt_amount", "exempt"),
-                    ("vat", "vat"),
-                    ("total", "total"),
-                    ("subtotal", "gross"),
-                    ("discount", "discount"),
-                    ("additional_tax", "additional"),
-                )
+                for key, component in capacity
                 if key in effect
             ):
                 raise ValidationError(
@@ -418,6 +419,28 @@ class NoteSnapshotService:
         self._apply_global_discounts(move, result, discount_lines, source_snapshot)
         additional = self._apply_additional_taxes(move, result, rates)
         tax_total = self._integer(move.amount_tax, move.env._("tax amount"))
+        target = move.dte_note_target_document_id
+        root_snapshot = NoteReferenceService(move.env).read_original_snapshot(
+            target.note_root_document_id or target
+        )
+        if (
+            NoteFiscalComponents.has_gross_details(root_snapshot)
+            and not additional
+            and not discount_lines
+        ):
+            # Boleta details are VAT-included: rebuild the net of each detail
+            # from its line total so the details add up to the note net. Line
+            # totals exclude global discounts, so those keep the net path.
+            grosses = {
+                line.dte_note_origin_line_number: self._integer(
+                    line.price_total, move.env._("line total")
+                )
+                for line in lines - discount_lines
+            }
+            result = NoteAdjustmentService(move.env).gross_effects(
+                result, grosses, tax_total
+            )
+            return result, self._note_amounts(move, result, additional)
         additional_total = sum(item["amount"] for item in additional)
         vat = NoteAdjustmentService(move.env).allocate_vat(
             tax_total - additional_total, result, weight_key="net"
@@ -693,11 +716,16 @@ class NoteSnapshotService:
                     "A cancellation must reverse every referenced fiscal detail."
                 )
             )
+        gross_details = NoteFiscalComponents.has_gross_details(snapshot)
         for effect in effects:
             source = source_by_number.get(effect["origin_line_number"])
             if not source or (
-                int(source.get("subtotal") or source.get("total") or 0)
-                != int(effect["subtotal"])
+                (
+                    int(source.get("gross_subtotal") or 0) != int(effect["total"])
+                    if gross_details
+                    else int(source.get("subtotal") or source.get("total") or 0)
+                    != int(effect["subtotal"])
+                )
                 or Decimal(str(source.get("quantity") or 0))
                 != Decimal(str(effect["quantity"]))
                 or bool(source.get("exempt")) != bool(effect["exempt"])

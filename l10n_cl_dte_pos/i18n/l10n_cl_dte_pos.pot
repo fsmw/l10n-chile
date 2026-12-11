@@ -51,6 +51,18 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Ambiente: Certificación"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Ambiente: Demostración (sin validez tributaria)"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_order__dte_document_code__39
 msgid "Boleta electrónica"
 msgstr ""
@@ -103,9 +115,7 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/res_company.py:0
-msgid ""
-"Close all active POS sessions before changing the company DTE accounting "
-"mode."
+msgid "Close all active POS sessions before changing \"%(setting)s\"."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -261,8 +271,20 @@ msgid "Only paid, persisted POS orders can issue DTEs."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid "Open or closing: %(pos)s."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_payment_method__l10n_cl_dte_boleta_payment_method__5
 msgid "Other"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "PDF417 TED"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -317,6 +339,36 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_session__dte_readiness__ready
 msgid "Ready"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_folio
+msgid "Receipt DTE Folio"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_document_code
+msgid "Receipt DTE Type"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_environment
+msgid "Receipt SII Environment"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_resolution_number
+msgid "Receipt SII Resolution Number"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_resolution_year
+msgid "Receipt SII Resolution Year"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_receipt_barcode
+msgid "Receipt SII Stamp"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -480,6 +532,12 @@ msgid ""
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Timbre electrónico SII"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model,name:l10n_cl_dte_pos.model_l10n_cl_dte_source_registry
 msgid "Typed DTE source registry"
 msgstr ""
@@ -505,6 +563,21 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "VAT"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "Verifique en www.sii.cl"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/res_company.py:0
+msgid ""
+"Waiting for the opening cash: %(pos)s. To discard a session without orders, "
+"open that POS and close the opening cash dialog without confirming it; "
+"closing the browser tab is not enough. Otherwise open and close the session."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -540,7 +613,7 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
-msgid "net amount"
+msgid "line total"
 msgstr ""
 
 #. module: l10n_cl_dte_pos

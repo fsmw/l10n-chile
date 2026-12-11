@@ -19,27 +19,37 @@ from odoo.addons.l10n_cl_dte_xml.tests.common import DteInvoiceTestCase
 INVOICE_SAMPLE_PAGES = 2
 
 
+def use_compact_caf_key(test_class):
+    """Give a CAF test class a key whose TED fits in one PDF417 symbol.
+
+    This key is test-only and is never used for SII or production data.
+    """
+    test_class.caf_test_key = rsa.generate_private_key(
+        public_exponent=65537, key_size=512
+    )
+    test_class.caf_private_pem = test_class.caf_test_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.TraditionalOpenSSL,
+        serialization.NoEncryption(),
+    ).decode("ascii")
+    test_class.caf_public_pem = (
+        test_class.caf_test_key.public_key()
+        .public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        .decode("ascii")
+    )
+    test_class.caf_public_numbers = (
+        test_class.caf_test_key.public_key().public_numbers()
+    )
+
+
 class DteReportTestCase(DteInvoiceTestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Keep the synthetic CAF compact enough for PDF417's symbol limit.
-        # This key is test-only and is never used for SII or production data.
-        cls.caf_test_key = rsa.generate_private_key(public_exponent=65537, key_size=512)
-        cls.caf_private_pem = cls.caf_test_key.private_bytes(
-            serialization.Encoding.PEM,
-            serialization.PrivateFormat.TraditionalOpenSSL,
-            serialization.NoEncryption(),
-        ).decode("ascii")
-        cls.caf_public_pem = (
-            cls.caf_test_key.public_key()
-            .public_bytes(
-                serialization.Encoding.PEM,
-                serialization.PublicFormat.SubjectPublicKeyInfo,
-            )
-            .decode("ascii")
-        )
-        cls.caf_public_numbers = cls.caf_test_key.public_key().public_numbers()
+        use_compact_caf_key(cls)
 
     def mock_pdf_renderer(self, pages=1):
         writer = PdfWriter()
