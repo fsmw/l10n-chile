@@ -197,9 +197,31 @@ class SaleOrder(models.Model):
 
     # --- Invoicing -----------------------------------------------------------
 
+    def _get_invoice_grouping_keys(self):
+        """Never consolidate orders with different Chilean DTE document types."""
+        keys = super()._get_invoice_grouping_keys()
+        if "l10n_latam_document_type_id" not in keys:
+            keys = [*keys, "l10n_latam_document_type_id"]
+        return keys
+
+    def _create_account_invoices(self, invoice_vals_list, final):
+        """Drop placeholder False document types so Odoo computes defaults."""
+        cleaned = [
+            {
+                key: value
+                for key, value in vals.items()
+                if key != "l10n_latam_document_type_id" or value
+            }
+            for vals in invoice_vals_list
+        ]
+        return super()._create_account_invoices(cleaned, final)
+
     def _prepare_invoice(self):
         """Carry the checkout choice to the invoice receiver and DTE type."""
         values = super()._prepare_invoice()
+        if self.company_id.account_fiscal_country_id.code == "CL":
+            # Keep the grouping key comparable with integer document type IDs.
+            values.setdefault("l10n_latam_document_type_id", False)
         if not self._l10n_cl_dte_checkout_applies():
             return values
         kind = self.l10n_cl_dte_document_kind or "boleta"
