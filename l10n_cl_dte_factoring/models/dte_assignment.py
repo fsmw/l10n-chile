@@ -249,12 +249,25 @@ class DteAssignment(models.Model):
     @api.model
     def _default_values(self, move):
         return {
-            "amount": int(round(abs(move.amount_total_signed))),
+            "amount": move._dte_assignable_amount(),
             "last_due_date": move.invoice_date_due or move.invoice_date,
             "assignor_email": move.company_id.email,
             "notification_email": self.env.user.email or move.company_id.email,
             "debtor_email": move.commercial_partner_id.email,
         }
+
+    def _check_assignable_amount(self):
+        """Refuse an amount above the invoice's remaining assignable balance."""
+        self.ensure_one()
+        assignable = self.move_id._dte_assignable_amount()
+        if not 0 < self.amount <= assignable:
+            raise ValidationError(
+                self.env._(
+                    "The assigned amount must be positive and at most the "
+                    "invoice assignable balance (%(amount)s CLP).",
+                    amount=assignable,
+                )
+            )
 
     def write(self, vals):
         """Users edit draft terms only; workflow fields change internally."""
@@ -303,6 +316,7 @@ class DteAssignment(models.Model):
         certificate = profile.sudo().certificate_id
         signer_name = certificate_holder_name(certificate)
         timestamp = self._aec_timestamp()
+        self._check_assignable_amount()
         request = build_aec_request(self, dte_bytes, holder, signer_name, timestamp)
         aec_bytes = AecSigner(certificate, service).sign(AecComposer().compose(request))
         validate_aec_schema(aec_bytes)

@@ -44,7 +44,17 @@ class AccountMove(models.Model):
         compute="_compute_dte_assignment", groups=_DTE_USER
     )
 
-    @api.depends("dte_assignment_ids.state", "dte_document_ids.fiscal_state", "state")
+    @api.depends(
+        "dte_assignment_ids.state",
+        "dte_document_ids.fiscal_state",
+        "state",
+        "payment_state",
+        "amount_residual_signed",
+        "reversal_move_ids.state",
+        "reversal_move_ids.amount_residual_signed",
+        "reversal_move_ids.amount_total_signed",
+        "reversal_move_ids.dte_document_ids.fiscal_state",
+    )
     def _compute_dte_assignment(self):
         for move in self:
             current = move.dte_assignment_ids.filtered(
@@ -64,6 +74,26 @@ class AccountMove(models.Model):
                 and bool(move._find_dte_assignable_document())
             )
 
+    def _dte_assignable_credit_notes(self):
+        """Return posted credit notes that reduce this invoice's credit."""
+        self.ensure_one()
+        return self.sudo().reversal_move_ids.filtered(
+            lambda note: note.move_type == "out_refund"
+            and note.state == "posted"
+            and (not note.dte_document_ids or note._has_binding_dte())
+        )
+
+    def _dte_assignable_amount(self):
+        """Return the remaining CLP credit that can still be assigned."""
+        self.ensure_one()
+        total = abs(self.amount_total_signed)
+        residual = abs(self.amount_residual_signed)
+        notes = self._dte_assignable_credit_notes()
+        unreconciled_notes = sum(abs(note.amount_residual_signed) for note in notes)
+        total_notes = sum(abs(note.amount_total_signed) for note in notes)
+        remaining = min(residual - unreconciled_notes, total - total_notes)
+        return max(0, int(round(remaining)))
+
     def _find_dte_assignable_document(self):
         """Return the accepted DTE 33/34 this invoice can assign, if any."""
         self.ensure_one()
@@ -73,6 +103,7 @@ class AccountMove(models.Model):
             or self.move_type != "out_invoice"
             or code not in self.env["l10n_cl.dte.assignment"]._assignable_codes()
             or self.payment_state in {"paid", "in_payment", "reversed"}
+            or self._dte_assignable_amount() <= 0
         ):
             return self.env["l10n_cl.electronic.document"]
         return self._get_dte_source_documents().filtered(

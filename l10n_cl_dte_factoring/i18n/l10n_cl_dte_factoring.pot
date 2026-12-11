@@ -1041,6 +1041,14 @@ msgstr ""
 
 #. module: l10n_cl_dte_factoring
 #. odoo-python
+#: code:addons/l10n_cl_dte_factoring/models/dte_assignment.py:0
+msgid ""
+"The assigned amount must be positive and at most the invoice assignable "
+"balance (%(amount)s CLP)."
+msgstr ""
+
+#. module: l10n_cl_dte_factoring
+#. odoo-python
 #: code:addons/l10n_cl_dte_factoring/services/aec_composer.py:0
 msgid "The assigned amount must be positive and up to the DTE total."
 msgstr ""
