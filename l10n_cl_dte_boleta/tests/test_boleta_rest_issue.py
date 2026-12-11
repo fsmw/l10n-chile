@@ -1,11 +1,13 @@
 # Copyright 2026 Fernando San Martin Woerner <fsanmartin@iternova.cl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from datetime import timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
 from lxml import etree
 
+from odoo import SUPERUSER_ID, fields
 from odoo.tests import tagged
 
 from odoo.addons.l10n_cl_dte_gateway.services.boleta_rest import SiiBoletaRestClient
@@ -79,6 +81,42 @@ class TestBoletaRestIssue(DteInvoiceTestCase):
         self.assertEqual(submission.state, "accepted")
         self.assertEqual(document.fiscal_state, "accepted")
 
+    def test_status_cron_polls_a_submitted_boleta_until_accepted(self):
+        """Boletas need no manual status query: the SII poller covers them."""
+        document, submission = self._issue()
+        upload = {
+            "state": "submitted",
+            "track_id": "4569",
+            "transport_code": "REC",
+            "raw_response": b'{"trackid": 4569}',
+        }
+        with patch.object(SiiBoletaRestClient, "send_envelope", return_value=upload):
+            submission._job_send_to_sii()
+        self.assertEqual(submission.state, "submitted", submission.sii_message)
+        poller = (
+            self.env["l10n_cl.electronic.submission"]
+            .with_user(SUPERUSER_ID)
+            .with_context(queue_job__no_delay=True)
+        )
+        status = {
+            "state": "accepted",
+            "track_id": "4569",
+            "transport_code": "EPR",
+            "raw_response": b'{"estado": "EPR"}',
+            "error_summary": "",
+        }
+        with patch.object(SiiBoletaRestClient, "query", return_value=status) as query:
+            # SII needs time to process an upload; the first poll waits for it.
+            self.assertEqual(poller._cron_poll_sii_status(), 0)
+            query.assert_not_called()
+            submission._write_internal(
+                {"submitted_at": fields.Datetime.now() - timedelta(minutes=6)}
+            )
+            self.assertEqual(poller._cron_poll_sii_status(), 1)
+        query.assert_called_once()
+        self.assertEqual(submission.state, "accepted", submission.sii_message)
+        self.assertEqual(document.fiscal_state, "accepted")
+
     def test_failed_authentication_leaves_a_retryable_error(self):
         _document, submission = self._issue()
         offline = SiiTransportError("No seed", dispatched=False)
@@ -94,6 +132,9 @@ class TestBoletaCertificationRest(TestBoletaRestIssue):
 
     The inherited Production scenarios also run here against Certification.
     """
+
+    # Odoo's loader skips inherited test methods unless a class opts in.
+    allow_inherited_tests_method = True
 
     def setUp(self):
         super(TestBoletaRestIssue, self).setUp()
