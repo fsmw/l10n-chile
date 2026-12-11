@@ -45,7 +45,8 @@ class TestRcvDrafts(RcvInboxCase):
         binding = self.env[BINDING].sudo().search([("move_id", "=", move.id)])
         self.assertEqual(binding.incoming_document_id, source)
         self.assertEqual(document.move_id, move)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
 
     def test_header_draft_from_the_rcv_amounts_without_xml(self):
         document = self.rcv_document(501, HEADER_SUPPLIER_RUT)
@@ -68,7 +69,8 @@ class TestRcvDrafts(RcvInboxCase):
         self.assertEqual((move.amount_untaxed, move.amount_tax), (1000, 190))
         self.assertEqual(move.date, date(2026, 1, 15))
         self.assertEqual(document.move_id, move)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
         self.assertIn("draft_created", document.match_log_ids.mapped("event_type"))
 
     def test_header_draft_splits_the_rcv_vat_components_and_exempt(self):
@@ -135,7 +137,8 @@ class TestRcvDrafts(RcvInboxCase):
         source = self.received()
         self.bound_bill(source)
         document = self.rcv_document(source.folio)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
         with self.assertRaises(UserError):
             document.with_env(self.rcv_env).action_create_rcv_draft()
 

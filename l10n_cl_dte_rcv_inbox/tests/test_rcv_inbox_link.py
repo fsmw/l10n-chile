@@ -58,7 +58,8 @@ class TestRcvInboxLink(RcvInboxCase):
         self.assertEqual(document._get_rcv_inbox_bound_moves(), bill)
         self.assertIn(bill, document._get_rcv_candidate_moves())
         self.assertEqual(document.move_id, bill)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
 
     def test_confirming_the_inbox_preview_links_the_rcv_purchase(self):
         source = self.received()
@@ -72,4 +73,5 @@ class TestRcvInboxLink(RcvInboxCase):
         self.assertFalse(wizard.has_blockers, wizard.diagnostic_text)
         bill = self.rcv_env["account.move"].browse(wizard.action_confirm()["res_id"])
         self.assertEqual(document.move_id, bill)
-        self.assertEqual(document.reconciliation_state, "matched")
+        self.assertEqual(document.reconciliation_state, "review")
+        self.assertEqual(document.reconciliation_reason_code, "move_not_posted")
