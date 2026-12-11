@@ -3,5 +3,6 @@
 
 from . import (  # noqa: F401
     test_emailed_responses,
+    test_receiver_responder,
     test_registry_events,
 )

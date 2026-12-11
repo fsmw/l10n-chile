@@ -179,5 +179,32 @@ class DteReceiverResponse(models.Model):
             if not document:
                 problems.append(self.env._("No issued DTE matches %s.", label))
                 continue
+            expected_vat = self._document_receiver_vat(document)
+            responder_vat = normalize_vat(parsed["responder_vat"] or "")
+            item_receiver_vat = normalize_vat(item.get("receiver_vat") or "")
+            if expected_vat and (
+                responder_vat != expected_vat
+                or (item_receiver_vat and item_receiver_vat != expected_vat)
+            ):
+                problems.append(
+                    self.env._(
+                        "Responder RUT %(responder)s does not match the receiver "
+                        "of %(label)s.",
+                        responder=parsed["responder_vat"] or "?",
+                        label=label,
+                    )
+                )
+                continue
             matches.append((document, item))
         return matches, problems
+
+    @api.model
+    def _document_receiver_vat(self, document):
+        """Return the normalized receiver RUT of our issued DTE, if known."""
+        source = document.source_move_id or getattr(
+            document, "source_dispatch_id", False
+        )
+        if not source:
+            return ""
+        partner = source.partner_id.commercial_partner_id
+        return normalize_vat(partner.vat or "")
