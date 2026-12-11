@@ -63,6 +63,12 @@ msgid "Ambiente: Demostración (sin validez tributaria)"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/xml/pos_receipt.xml:0
+msgid "BOLETA PENDIENTE DE EMISIÓN"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_order__dte_document_code__39
 msgid "Boleta electrónica"
 msgstr ""
@@ -93,6 +99,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "Cash boletas over 135 UF require receiver email and phone."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
+msgid ""
+"Cash rounding is not supported for boletas yet. Disable it in the POS "
+"settings."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -150,6 +164,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_document_ids
 #: model_terms:ir.ui.view,arch_db:l10n_cl_dte_pos.view_pos_order_form_dte
 msgid "DTE Documents"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model:ir.model.fields,field_description:l10n_cl_dte_pos.field_pos_order__dte_issuance_error
+msgid "DTE Issuance Error"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -217,9 +236,28 @@ msgid "Enter a valid Chilean receiver RUT."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/pos_session.py:0
+msgid ""
+"Fix the cause, for example by loading a valid CAF, and close again. A DTE "
+"user can also issue each boleta from its POS order."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_session__dte_pos_accounting_mode__per_order_invoice
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__res_company__dte_pos_accounting_mode__per_order_invoice
 msgid "Invoice per POS order (standard accounting)"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_pos.view_pos_order_form_dte
+msgid "Issue Boleta"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/pos_session.py:0
+msgid "Issue the pending boletas before closing the POS session:"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -304,6 +342,11 @@ msgstr ""
 #. module: l10n_cl_dte_pos
 #: model:ir.model.fields.selection,name:l10n_cl_dte_pos.selection__pos_session__dte_readiness__pending
 msgid "Pending"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_pos.view_pos_order_filter_dte
+msgid "Pending Boleta"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -514,6 +557,12 @@ msgstr ""
 
 #. module: l10n_cl_dte_pos
 #. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/pos_order.py:0
+msgid "The boleta of order %(order)s is still pending: %(error)s"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "The company must be registered in Chile."
 msgstr ""
@@ -522,6 +571,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/account_move.py:0
 msgid "The native POS invoice is not authorized for issuance."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-javascript
+#: code:addons/l10n_cl_dte_pos/static/src/js/receipt_screen.esm.js:0
+msgid ""
+"The sale was saved, but its boleta could not be issued: %s The session "
+"cannot close until a DTE user fixes it."
 msgstr ""
 
 #. module: l10n_cl_dte_pos
@@ -572,6 +629,13 @@ msgid "Verifique en www.sii.cl"
 msgstr ""
 
 #. module: l10n_cl_dte_pos
+#: model:ir.model.fields,help:l10n_cl_dte_pos.field_pos_order__dte_issuance_error
+msgid ""
+"Why the boleta of this paid order could not be issued yet. The session "
+"cannot close until it is issued."
+msgstr ""
+
+#. module: l10n_cl_dte_pos
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/models/res_company.py:0
 msgid ""
@@ -614,6 +678,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_cl_dte_pos/services/pos_boleta_snapshot.py:0
 msgid "line total"
+msgstr ""
+
+#. module: l10n_cl_dte_pos
+#. odoo-python
+#: code:addons/l10n_cl_dte_pos/models/pos_session.py:0
+msgid "not issued"
 msgstr ""
 
 #. module: l10n_cl_dte_pos

@@ -252,6 +252,12 @@ class PosOrder(models.Model):
             )
         return super()._check_pos_dte_order_before_processing(draft)
 
+    def _can_defer_pos_dte_issuance(self):
+        # A refund returns money now; it is never saved without its credit note.
+        return not self.dte_return_target_document_id and (
+            super()._can_defer_pos_dte_issuance()
+        )
+
     def _process_saved_order(self, draft):
         result = super()._process_saved_order(draft)
         if self.dte_return_target_document_id and not draft:

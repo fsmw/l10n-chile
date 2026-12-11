@@ -36,6 +36,10 @@
                     t-elif="dte_stamp.environment === 'demo'"
                 >Ambiente: Demostración (sin validez tributaria)</div>
             </div>
+            <div
+                t-if="props.data.l10n_cl_dte_pending"
+                class="o_dte_pos_pending pos-receipt-center-align fw-bold mt-2"
+            >BOLETA PENDIENTE DE EMISIÓN</div>
         </xpath>
     </t>
 </templates>

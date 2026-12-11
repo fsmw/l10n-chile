@@ -73,6 +73,25 @@ registry.category("web_tour.tours").add("l10n_cl_dte_pos_receipt_stamp", {
         ].flat(),
 });
 
+registry.category("web_tour.tours").add("l10n_cl_dte_pos_pending_boleta", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            ...sale(false, [
+                {
+                    content: "receipt says the boleta is pending",
+                    trigger:
+                        ".pos-receipt .o_dte_pos_pending:contains('BOLETA PENDIENTE DE EMISIÓN')",
+                },
+                {
+                    content: "receipt has no SII stamp",
+                    trigger: ".pos-receipt:not(:has(.o_dte_pos_stamp))",
+                },
+            ]),
+        ].flat(),
+});
+
 registry.category("web_tour.tours").add("l10n_cl_dte_pos_close", {
     steps: () =>
         [

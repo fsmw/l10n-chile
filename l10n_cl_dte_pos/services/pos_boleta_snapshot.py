@@ -4,7 +4,7 @@
 from decimal import Decimal
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
     BOLETA_ENVIRONMENTS,
@@ -42,16 +42,8 @@ class PosBoletaSnapshotService:
             raise ValidationError(
                 order.env._("The company must be registered in Chile.")
             )
-        if order.currency_id.name != "CLP":
-            raise ValidationError(
-                order.env._("Electronic boletas must be issued in CLP.")
-            )
         if order.company_id.dte_sii_environment not in BOLETA_ENVIRONMENTS:
             raise ValidationError(order.env._("Select the company's SII mode first."))
-        if order.amount_total <= 0:
-            raise ValidationError(
-                order.env._("Refunds and zero-value orders are not supported.")
-            )
         if order.account_move:
             raise ValidationError(
                 order.env._(
@@ -59,6 +51,50 @@ class PosBoletaSnapshotService:
                 )
             )
         self._validate_issuer(order.company_id)
+        self._order_totals(
+            order, document_code, *self._validate_order_data(order, document_code)
+        )
+        return True
+
+    def validate_cashier_data(self, order, document_code):
+        """Refuse, before the sale is saved, what issuance would never accept.
+
+        These errors come from the order itself or from how it will be
+        invoiced, so issuing later could never succeed: they refuse the sale
+        on the payment screen. Errors
+        that configuration can fix (CAF, signature, UF rate) are left to
+        issuance, which keeps the paid sale and its boleta pending.
+        """
+        if str(document_code) not in {"39", "41"}:
+            raise ValidationError(
+                order.env._("Only Chilean boletas 39 and 41 are supported.")
+            )
+        order_data = self._validate_order_data(order, document_code)
+        mode = order.session_id.dte_pos_accounting_mode
+        if mode == "session_summary":
+            self._order_totals(order, document_code, *order_data)
+        elif mode == "per_order_invoice" and self._invoice_rounds_cash(order):
+            raise ValidationError(
+                order.env._(
+                    "Cash rounding is not supported for boletas yet. Disable it "
+                    "in the POS settings."
+                )
+            )
+        try:
+            limit = self._high_value_limit(order)
+        except UserError:
+            # A missing UF rate is configuration; issuance reports it.
+            return True
+        receiver = order.partner_id.commercial_partner_id if order.partner_id else False
+        self._check_high_value(order, receiver, receiver.vat if receiver else "", limit)
+        return True
+
+    def _validate_order_data(self, order, document_code):
+        """Validate the order content; return its taxable and exempt net."""
+        if order.currency_id.name != "CLP":
+            raise ValidationError(
+                order.env._("Electronic boletas must be issued in CLP.")
+            )
         receiver = order.partner_id.commercial_partner_id if order.partner_id else False
         if receiver and not (receiver.name or "").strip():
             raise ValidationError(order.env._("The POS receiver must have a name."))
@@ -72,7 +108,7 @@ class PosBoletaSnapshotService:
                 raise ValidationError(
                     order.env._("Enter a valid Chilean receiver RUT.")
                 )
-        lines, taxable_net, _exempt_net = self._snapshot_lines(order)
+        lines, taxable_net, exempt_net = self._snapshot_lines(order)
         if not lines:
             raise ValidationError(
                 order.env._("The POS order needs at least one product line.")
@@ -82,7 +118,41 @@ class PosBoletaSnapshotService:
                 order.env._("Boleta type 41 requires all lines to be exempt.")
             )
         self._payment_method_for_order(order, required=False)
-        return True
+        return lines, taxable_net, exempt_net
+
+    def _order_totals(self, order, document_code, lines, taxable_net, exempt_net):
+        """Return lines and fiscal totals once they reconcile with the order."""
+        if order.amount_total <= 0:
+            raise ValidationError(
+                order.env._("Refunds and zero-value orders are not supported.")
+            )
+        total = self.boleta_service._integer(order.amount_total, order.env._("total"))
+        tax = self.boleta_service._integer(order.amount_tax, order.env._("VAT"))
+        if str(document_code) == "41" and (taxable_net or tax):
+            raise ValidationError(
+                order.env._("Boleta type 41 can contain only exempt lines.")
+            )
+        return self.boleta_service._fiscal_totals(
+            order.env,
+            lines,
+            total,
+            tax,
+            order.env._("The POS order totals do not reconcile with its lines."),
+        )
+
+    def _invoice_rounds_cash(self, order):
+        # Same condition as point_of_sale's pos.order._prepare_invoice_vals.
+        config = order.config_id
+        return bool(
+            config.cash_rounding
+            and (
+                not config.only_round_cash_method
+                or any(
+                    payment.payment_method_id.is_cash_count
+                    for payment in order.payment_ids
+                )
+            )
+        )
 
     def capture(self, order, caf, folio_number, document_code):
         """Capture partner, lines, taxes, payments, session, and totals."""
@@ -95,19 +165,9 @@ class PosBoletaSnapshotService:
                 order.env._("The CAF must match the POS company and DTE type.")
             )
         caf._check_caf_integrity()
-        lines, taxable_net, _exempt_net = self._snapshot_lines(order)
-        total = self.boleta_service._integer(order.amount_total, order.env._("total"))
-        tax = self.boleta_service._integer(order.amount_tax, order.env._("VAT"))
-        if str(document_code) == "41" and (taxable_net or tax):
-            raise ValidationError(
-                order.env._("Boleta type 41 can contain only exempt lines.")
-            )
-        lines, totals = self.boleta_service._fiscal_totals(
-            order.env,
-            lines,
-            total,
-            tax,
-            order.env._("The POS order totals do not reconcile with its lines."),
+        lines, taxable_net, exempt_net = self._snapshot_lines(order)
+        lines, totals = self._order_totals(
+            order, document_code, lines, taxable_net, exempt_net
         )
         receiver = order.partner_id.commercial_partner_id if order.partner_id else False
         receiver_snapshot = (
@@ -139,36 +199,10 @@ class PosBoletaSnapshotService:
             activity_code=order.company_id.dte_sii_activity_code,
         )
         issuer["vat"] = self.boleta_service._xml_rut(issuer["vat"])
-        total_decimal = Decimal(str(order.amount_total))
-        local_dt = fields.Datetime.context_timestamp(
-            order.with_context(tz="America/Santiago"), order.date_order
+        local_dt = self._local_datetime(order)
+        over_threshold, payment_code = self._check_high_value(
+            order, receiver, receiver_snapshot["vat"], self._high_value_limit(order)
         )
-        limit = self.boleta_service._annual_135_uf_limit_for(
-            order.env, order.company_id, local_dt.date()
-        )
-        over_threshold = total_decimal > limit
-        if over_threshold and (
-            not receiver
-            or self.boleta_service._is_generic_receiver_rut(receiver_snapshot["vat"])
-        ):
-            raise ValidationError(
-                order.env._("A boleta over 135 UF requires the identified payer's RUT.")
-            )
-        payment_code = self._payment_method_for_order(order, required=over_threshold)
-        if (
-            over_threshold
-            and payment_code == "1"
-            and receiver
-            and (
-                not (receiver.email or "").strip()
-                or not (receiver.phone or receiver.mobile or "").strip()
-            )
-        ):
-            raise ValidationError(
-                order.env._(
-                    "Cash boletas over 135 UF require receiver email and phone."
-                )
-            )
         stamp = self.invoice_service._chile_timestamp()
         return {
             "company_id": order.company_id.id,
@@ -189,6 +223,42 @@ class PosBoletaSnapshotService:
             "pos_session_id": order.session_id.id,
             "pos_reference": order.pos_reference,
         }
+
+    def _local_datetime(self, order):
+        return fields.Datetime.context_timestamp(
+            order.with_context(tz="America/Santiago"), order.date_order
+        )
+
+    def _high_value_limit(self, order):
+        return self.boleta_service._annual_135_uf_limit_for(
+            order.env, order.company_id, self._local_datetime(order).date()
+        )
+
+    def _check_high_value(self, order, receiver, receiver_vat, limit):
+        """Return whether the boleta is over 135 UF and its SII payment code."""
+        over_threshold = Decimal(str(order.amount_total)) > limit
+        if over_threshold and (
+            not receiver or self.boleta_service._is_generic_receiver_rut(receiver_vat)
+        ):
+            raise ValidationError(
+                order.env._("A boleta over 135 UF requires the identified payer's RUT.")
+            )
+        payment_code = self._payment_method_for_order(order, required=over_threshold)
+        if (
+            over_threshold
+            and payment_code == "1"
+            and receiver
+            and (
+                not (receiver.email or "").strip()
+                or not (receiver.phone or receiver.mobile or "").strip()
+            )
+        ):
+            raise ValidationError(
+                order.env._(
+                    "Cash boletas over 135 UF require receiver email and phone."
+                )
+            )
+        return over_threshold, payment_code
 
     def _validate_issuer(self, company):
         partner = company.partner_id

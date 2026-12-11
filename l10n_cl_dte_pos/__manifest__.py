@@ -3,7 +3,7 @@
 {
     "name": "Chile - POS DTE Boletas",
     "summary": "Issue Chilean DTE boletas from Point of Sale",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Sales/Point of Sale",
     "author": "FSMW,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/l10n-chile",

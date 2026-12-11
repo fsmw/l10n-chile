@@ -97,6 +97,13 @@ class TestPosBoletaOrderFlow(TestPoSCommon):
     def setUp(self):
         super().setUp()
         self.company.country_id = self.env.ref("base.cl")
+        # The POS refuses a boleta sale in another currency or whose receiver
+        # has no RUT.
+        self.company.currency_id = self.env.ref("base.CLP")
+        self.basic_config.pricelist_id.currency_id = self.env.ref("base.CLP")
+        self.customer.write(
+            {"vat": "66666666-6", "country_id": self.env.ref("base.cl").id}
+        )
         self.env.user.sudo().write(
             {
                 "groups_id": [
@@ -304,7 +311,8 @@ class TestPosBoletaOrderFlow(TestPoSCommon):
         with patch.object(DteIssuanceService, "issue", autospec=True):
             result = self.env["pos.order"].sync_from_ui([order_data])
         order = self.env["pos.order"].browse(result["pos.order"][0]["id"])
-        with self.assertRaisesRegex(UserError, "exactly one prepared DTE"):
+        # Closing retries the issuance; without a CAF the boleta stays pending.
+        with self.assertRaisesRegex(UserError, "Issue the pending boletas"):
             order.session_id.action_pos_session_close()
         self.assertEqual(order.session_id.state, "opened")
         self.assertFalse(order.session_id.move_id)

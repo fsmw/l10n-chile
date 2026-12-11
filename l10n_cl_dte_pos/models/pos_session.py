@@ -117,9 +117,57 @@ class PosSession(models.Model):
             bank_payment_method_diffs=bank_payment_method_diffs,
         )
 
+    def _cannot_close_session(self, bank_payment_method_diffs=None):
+        """Retry pending boletas and keep the POS open while any is pending."""
+        result = super()._cannot_close_session(bank_payment_method_diffs)
+        if result:
+            return result
+        pending = self._issue_pending_pos_dtes()
+        if pending:
+            return {
+                "successful": False,
+                "message": self._get_pos_dte_pending_message(pending),
+                "redirect": False,
+            }
+        return result
+
+    def _get_pos_dte_pending_orders(self):
+        """Return the paid Chilean orders whose boleta is not issued yet."""
+        self.ensure_one()
+        return self.order_ids.filtered(
+            lambda order: (
+                order.state in {"paid", "done", "invoiced"}
+                and order.company_id.country_id.code == "CL"
+                and not order._get_pos_dte_documents()
+            )
+        )
+
+    def _issue_pending_pos_dtes(self):
+        """Retry the pending boletas and return the orders still pending."""
+        self.ensure_one()
+        for order in self._get_pos_dte_pending_orders():
+            order._try_issue_pos_boleta()
+        return self._get_pos_dte_pending_orders()
+
+    def _get_pos_dte_pending_message(self, orders):
+        lines = [_("Issue the pending boletas before closing the POS session:")]
+        for order in orders:
+            reason = order.dte_issuance_error or _("not issued")
+            lines.append(f"{order.pos_reference or order.name}: {reason}")
+        lines.append(
+            _(
+                "Fix the cause, for example by loading a valid CAF, and close "
+                "again. A DTE user can also issue each boleta from its POS order."
+            )
+        )
+        return "\n".join(lines)
+
     def _check_pos_dte_closing(self):
         """Check fiscal evidence before either closing entry point can post."""
         for session in self:
+            pending = session._issue_pending_pos_dtes()
+            if pending:
+                raise UserError(session._get_pos_dte_pending_message(pending))
             for order in session._get_pos_dte_orders_for_closing():
                 document = session._get_pos_dte_close_document(order)
                 if session._get_pos_dte_signed_total(order, document) != Decimal(

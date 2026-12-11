@@ -11,6 +11,7 @@ from odoo.addons.l10n_cl_dte_issuance.services.dte_issuance_service import (
 )
 
 from ..services.pos_boleta_issuance_adapter import PosBoletaIssuanceAdapter
+from ..services.pos_boleta_snapshot import PosBoletaSnapshotService
 
 _logger = logging.getLogger(__name__)
 
@@ -64,6 +65,13 @@ class PosOrder(models.Model):
         readonly=True,
     )
 
+    dte_issuance_error = fields.Text(
+        string="DTE Issuance Error",
+        readonly=True,
+        copy=False,
+        help="Why the boleta of this paid order could not be issued yet. The "
+        "session cannot close until it is issued.",
+    )
     # The POS receipt prints these values; the POS loads every order field.
     dte_receipt_document_code = fields.Char(
         string="Receipt DTE Type", compute="_compute_dte_receipt_stamp"
@@ -191,8 +199,60 @@ class PosOrder(models.Model):
         self._check_pos_dte_order_before_processing(draft)
         result = super()._process_saved_order(draft)
         if not draft and self.state in {"paid", "invoiced"}:
-            self._issue_pos_boleta_if_required()
+            self._issue_pos_boleta_or_defer()
         return result
+
+    def _can_defer_pos_dte_issuance(self):
+        """Return whether a refused issuance may leave this paid order pending."""
+        self.ensure_one()
+        return True
+
+    def _issue_pos_boleta_or_defer(self):
+        """Issue the boleta, or keep the paid sale and its boleta pending.
+
+        Rolling back the sale would leave its payment only in the POS
+        browser, which later books it again in another session.
+        """
+        self.ensure_one()
+        if not self._can_defer_pos_dte_issuance():
+            return self._issue_pos_boleta_if_required()
+        return self._try_issue_pos_boleta()
+
+    def _try_issue_pos_boleta(self):
+        """Issue in a savepoint; record a refusal on the order instead of raising.
+
+        Only user errors are recorded. Any other error, such as a database
+        conflict while reserving the folio, rolls back the whole request.
+        """
+        self.ensure_one()
+        try:
+            with self.env.cr.savepoint():
+                documents = self._issue_pos_boleta_if_required()
+        except UserError as error:
+            message = str(error)
+            _logger.warning(
+                "POS order %s: its boleta is pending: %s", self.pos_reference, message
+            )
+            self.sudo().dte_issuance_error = message
+            return self.env["l10n_cl.electronic.document"]
+        if self.dte_issuance_error:
+            self.sudo().dte_issuance_error = False
+        return documents
+
+    def action_issue_pending_dte(self):
+        """Issue the pending boleta of each order, or report why it is pending."""
+        for order in self:
+            if order._get_pos_dte_documents():
+                continue
+            if not order._try_issue_pos_boleta():
+                raise UserError(
+                    _("The boleta of order %(order)s is still pending: %(error)s")
+                    % {
+                        "order": order.pos_reference or order.name,
+                        "error": order.dte_issuance_error,
+                    }
+                )
+        return True
 
     def _get_pos_dte_documents(self):
         self.ensure_one()
@@ -358,17 +418,24 @@ class PosOrder(models.Model):
         return payload.get("to_invoice", False)
 
     def _check_pos_dte_order_before_processing(self, draft):
-        """Keep unsupported refunds closed unless an extension validates them."""
-        if (
-            not draft
-            and self.company_id.country_id.code == "CL"
-            and any(line.qty < 0 for line in self.lines)
-        ):
+        """Refuse, before saving, what the cashier must correct on screen.
+
+        Unsupported refunds stay closed unless an extension validates them.
+        Receiver, line and payment errors are refused here too: once the sale
+        is saved its boleta would stay pending with no way to correct them.
+        """
+        if draft or self.company_id.country_id.code != "CL":
+            return
+        if any(line.qty < 0 for line in self.lines):
             raise UserError(
                 _(
                     "POS refunds and exchanges require a referenced credit note. "
                     "This POS DTE flow does not support them yet."
                 )
+            )
+        if self._can_defer_pos_dte_issuance():
+            PosBoletaSnapshotService().validate_cashier_data(
+                self, self.dte_document_code
             )
 
     def _get_pos_boleta_issuance_adapter(self):
