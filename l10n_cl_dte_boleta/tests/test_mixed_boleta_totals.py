@@ -18,6 +18,8 @@ from odoo.addons.l10n_cl_dte_boleta.services.boleta_snapshot import (
 )
 from odoo.addons.l10n_cl_dte_xml.tests.common import DteInvoiceTestCase
 
+from .sii_amounts import assert_sii_boleta_amounts
+
 
 class TestMixedBoletaTotals(DteInvoiceTestCase):
     def test_mixed_accounting_boleta_reconciles_snapshot_and_signed_xml(self):
@@ -109,4 +111,114 @@ class TestMixedBoletaTotals(DteInvoiceTestCase):
                 [("document_id", "=", document.id)]
             ),
             "prepare() must not enqueue or send the DTE",
+        )
+
+    # SII boleta rule: VAT-included details and MntNeto derived from the total.
+    # Before this rule the invoice mode rejected these baskets: their line nets
+    # did not add up to the untaxed total, or PrcItem had too many decimals.
+
+    def _issue_round_globally_invoice(self, lines, folio):
+        """Post a boleta invoice of ``(price, quantity, taxes)`` lines and issue it."""
+        self.tax_19.company_id.sudo().tax_calculation_rounding_method = "round_globally"
+        invoice = self.make_invoice("39", post=False)
+        invoice.write(
+            {
+                "invoice_line_ids": [
+                    Command.delete(line.id) for line in invoice.invoice_line_ids
+                ]
+                + [
+                    Command.create(
+                        {
+                            "name": f"Product {price}",
+                            "product_id": self.product_a.id,
+                            "quantity": quantity,
+                            "price_unit": price,
+                            "tax_ids": [Command.set(taxes.ids)],
+                        }
+                    )
+                    for price, quantity, taxes in lines
+                ]
+            }
+        )
+        invoice.action_post()
+        authorization = self.validate_authorization(
+            document_code="39", folio_start=folio, folio_end=folio + 5
+        )
+        self.create_signing_profile()
+        adapter = invoice._get_dte_issuance_adapter("39")
+        with patch.object(
+            BoletaSnapshotService,
+            "_annual_135_uf_limit",
+            return_value=Decimal("999999999"),
+        ):
+            document = DteIssuanceService().prepare(
+                invoice.with_context(dte_caf_authorization_id=authorization.id),
+                adapter,
+                "39",
+            )
+        signed_xml = base64.b64decode(
+            document.artifact_ids.filtered(
+                lambda artifact: artifact.role == "signed_xml"
+            ).content,
+            validate=True,
+        )
+        adapter.validate_document(signed_xml)
+        return invoice, etree.fromstring(signed_xml)
+
+    def _vat_included_tax(self):
+        return (
+            self.env["account.tax"]
+            .sudo()
+            .create(
+                {
+                    "name": "Boleta test VAT 19% included",
+                    "amount": 19,
+                    "amount_type": "percent",
+                    "type_tax_use": "sale",
+                    "price_include_override": "tax_included",
+                    "company_id": self.tax_19.company_id.id,
+                }
+            )
+        )
+
+    def test_vat_included_invoice_basket_derives_net_from_gross_total(self):
+        tax = self._vat_included_tax()
+        invoice, root = self._issue_round_globally_invoice(
+            [(2990, 1, tax), (3490, 1, tax), (3290, 1, tax)], folio=900
+        )
+        self.assertEqual(
+            (invoice.amount_untaxed, invoice.amount_tax, invoice.amount_total),
+            (8210, 1560, 9770),
+        )
+        assert_sii_boleta_amounts(
+            self,
+            root,
+            {"MntNeto": "8210", "IVA": "1560", "MntTotal": "9770"},
+            [("1", "2990"), ("1", "3490"), ("1", "3290")],
+        )
+
+    def test_vat_included_invoice_quantities_fit_the_sii_schema(self):
+        tax = self._vat_included_tax()
+        _invoice, root = self._issue_round_globally_invoice(
+            [(1990, 3, tax), (2490, 0.75, tax)], folio=910
+        )
+        assert_sii_boleta_amounts(
+            self,
+            root,
+            {"MntNeto": "6587", "IVA": "1251", "MntTotal": "7838"},
+            [("3", "5970"), ("0.75", "1868")],
+        )
+
+    def test_vat_excluded_line_rounding_goes_to_the_largest_line(self):
+        invoice, root = self._issue_round_globally_invoice(
+            [(102, 1, self.tax_19), (102, 1, self.tax_19)], folio=920
+        )
+        # Each line is 121.38 with VAT; the total VAT is rounded once: 243.
+        self.assertEqual(invoice.invoice_line_ids.mapped("price_total"), [121, 121])
+        self.assertEqual(invoice.amount_total, 243)
+        assert_sii_boleta_amounts(
+            self,
+            root,
+            {"MntNeto": "204", "IVA": "39", "MntTotal": "243"},
+            [("1", "122"), ("1", "121")],
         )

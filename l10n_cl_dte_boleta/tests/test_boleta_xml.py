@@ -36,7 +36,12 @@ class TestBoletaXml(DteInvoiceTestCase):
         ns = {"sii": "http://www.sii.cl/SiiDte"}
         self.assertEqual(root.findtext(".//sii:TipoDTE", namespaces=ns), "39")
         self.assertEqual(root.findtext(".//sii:IndServicio", namespaces=ns), "3")
-        self.assertEqual(root.findtext(".//sii:IndMntNeto", namespaces=ns), "2")
+        # SII boletas carry VAT-included details and no IndMntNeto.
+        self.assertIsNone(root.find(".//sii:IndMntNeto", namespaces=ns))
+        self.assertEqual(
+            root.findtext(".//sii:Detalle/sii:MontoItem", namespaces=ns),
+            snapshot["totals"]["total"],
+        )
         self.assertIsNotNone(root.find(".//sii:TED", namespaces=ns))
 
     def test_type_41_xml_has_exempt_amounts(self):
