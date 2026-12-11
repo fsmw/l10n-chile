@@ -35,6 +35,7 @@ class StockPicking(models.Model):
         if not partner:
             raise UserError(_("Set the customer of the delivery first."))
         company = self.company_id
+        issue_date = fields.Date.context_today(self)
         dispatch = self.env[DISPATCH_MODEL].create(
             {
                 "company_id": company.id,
@@ -46,7 +47,7 @@ class StockPicking(models.Model):
                 "source_kind": "stock_picking",
                 "source_key": f"stock.picking:{self.id}",
                 "picking_id": self.id,
-                "issue_date": fields.Date.context_today(self),
+                "issue_date": issue_date,
                 "partner_id": partner.id,
                 "transfer_indicator": SALE_TRANSFER,
                 "dispatch_type_code": ISSUER_DELIVERY,
@@ -57,7 +58,9 @@ class StockPicking(models.Model):
                 "destination_commune": partner.city or False,
                 "currency_id": company.currency_id.id,
                 "line_ids": [
-                    fields.Command.create(self._dte_dispatch_line(move))
+                    fields.Command.create(
+                        self._dte_dispatch_line(move, issue_date=issue_date)
+                    )
                     for move in self.move_ids.filtered(lambda m: m.quantity > 0)
                 ],
             }
@@ -70,7 +73,11 @@ class StockPicking(models.Model):
             "target": "current",
         }
 
-    def _dte_dispatch_line(self, move):
+    @staticmethod
+    def _dte_move_sale_line(move):
+        return getattr(move, "sale_line_id", False)
+
+    def _dte_dispatch_line(self, move, issue_date=None):
         values = {
             "product_id": move.product_id.id,
             "description": (move.product_id.display_name or move.name or "")[:80],
@@ -79,14 +86,44 @@ class StockPicking(models.Model):
         }
         if not self.company_id.dte_dispatch_valued:
             return dict(values, unit_price=0.0, tax_category="unvalued")
-        sale_line = getattr(move, "sale_line_id", False)
-        taxes = sale_line.tax_id if sale_line else move.product_id.taxes_id
-        taxes = taxes.filtered(lambda tax: tax.company_id == self.company_id)
+        unit_price, taxes = self._dte_line_valuation(move, issue_date=issue_date)
         return dict(
             values,
-            unit_price=sale_line.price_unit if sale_line else move.product_id.lst_price,
+            unit_price=unit_price,
             tax_category="taxable" if taxes.filtered("amount") else "exempt",
         )
+
+    def _dte_line_valuation(self, move, issue_date=None):
+        """Compute the net CLP unit price for ``move.product_uom``."""
+        company = self.company_id
+        date = issue_date or fields.Date.context_today(self)
+        sale_line = self._dte_move_sale_line(move)
+        if sale_line:
+            taxes = sale_line.tax_id
+            source_currency = sale_line.order_id.currency_id or company.currency_id
+            source_uom = sale_line.product_uom
+            price = sale_line.price_unit * (1.0 - (sale_line.discount or 0.0) / 100.0)
+            partner = sale_line.order_id.partner_id
+        else:
+            taxes = move.product_id.taxes_id
+            source_currency = move.product_id.currency_id or company.currency_id
+            source_uom = move.product_id.uom_id
+            price = move.product_id.lst_price
+            partner = self.partner_id
+        taxes = taxes.filtered(lambda tax: tax.company_id == company)
+        if source_uom and move.product_uom and source_uom != move.product_uom:
+            price = source_uom._compute_price(price, move.product_uom)
+        if taxes:
+            price = taxes.compute_all(
+                price,
+                currency=source_currency,
+                quantity=1.0,
+                product=move.product_id,
+                partner=partner,
+            )["total_excluded"]
+        if source_currency != company.currency_id:
+            price = source_currency._convert(price, company.currency_id, company, date)
+        return price, taxes
 
     def action_view_dte_dispatch(self):
         self.ensure_one()
