@@ -453,6 +453,12 @@ msgid "Responder RUT"
 msgstr ""
 
 #. module: l10n_cl_dte_issued_events
+#. odoo-python
+#: code:addons/l10n_cl_dte_issued_events/models/receiver_response.py:0
+msgid "Responder RUT %(responder)s does not match the receiver of %(label)s."
+msgstr ""
+
+#. module: l10n_cl_dte_issued_events
 #: model:ir.model.fields.selection,name:l10n_cl_dte_issued_events.selection__l10n_cl_dte_receiver_response__kind__respuesta_dte
 msgid "RespuestaDTE"
 msgstr ""

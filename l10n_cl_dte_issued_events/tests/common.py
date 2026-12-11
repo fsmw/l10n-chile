@@ -46,6 +46,7 @@ class ReceiverEventsCase(DteInvoiceTestCase):
         super().setUpClass()
         cls.company = cls.company.with_env(cls.env)
         cls.company.sudo().write({"dte_sii_environment": "certification"})
+        cls.receiver.sudo().write({"vat": "76234567-6"})
 
     # Issued documents -------------------------------------------------------
 
