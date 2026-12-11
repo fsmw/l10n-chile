@@ -65,6 +65,14 @@ class CafReplenishmentRule(models.Model):
         required=True,
         help="Queue a request when available folios are at or below this value.",
     )
+    expiry_margin_days = fields.Integer(
+        string="Expiry Margin (Days)",
+        default=14,
+        required=True,
+        help="Folios of a CAF that expires within this many days do not count "
+        "as available, so the next CAF is requested before the current one "
+        "expires.",
+    )
     use_sii_maximum = fields.Boolean(string="Use current SII maximum", default=False)
     request_quantity = fields.Integer(default=50, required=True)
     approval_mode = fields.Selection(
@@ -104,25 +112,45 @@ class CafReplenishmentRule(models.Model):
                 f"{codes.get(rule.document_code, '')} ({rule.company_id.name})"
             )
 
-    @api.depends("company_id", "document_code", "environment")
+    @api.depends("company_id", "document_code", "environment", "expiry_margin_days")
     def _compute_available_folios(self):
         for rule in self:
             rule.available_folios = (
-                available_folios(
-                    self.env, rule.company_id, rule.document_code, rule.environment
-                )
+                rule._available_folios()
                 if rule.company_id and rule.document_code and rule.environment
                 else 0
             )
 
+    def _available_folios(self):
+        """Folios the rule counts: those of CAFs valid beyond the margin."""
+        self.ensure_one()
+        usable_until = fields.Date.context_today(self) + timedelta(
+            days=max(self.expiry_margin_days, 0)
+        )
+        return available_folios(
+            self.env,
+            self.company_id,
+            self.document_code,
+            self.environment,
+            usable_until,
+        )
+
     @api.constrains(
-        "threshold", "request_quantity", "cooldown_hours", "max_outstanding"
+        "threshold",
+        "request_quantity",
+        "cooldown_hours",
+        "max_outstanding",
+        "expiry_margin_days",
     )
     def _check_values(self):
         for rule in self:
             if rule.threshold < 0 or rule.cooldown_hours < 0:
                 raise ValidationError(
                     self.env._("Threshold and cooldown cannot be negative.")
+                )
+            if rule.expiry_margin_days < 0:
+                raise ValidationError(
+                    self.env._("The expiry margin cannot be negative.")
                 )
             if (
                 not 0 < rule.request_quantity <= MAX_QUANTITY
@@ -192,9 +220,7 @@ class CafReplenishmentRule(models.Model):
         if self.approval_mode == "automatic" and not self.company_id.caf_auto_replenish:
             self._record_scan("paused", 0)
             return requests
-        available = available_folios(
-            self.env, self.company_id, self.document_code, self.environment
-        )
+        available = self._available_folios()
         if available > self.threshold:
             self._record_scan("above_threshold", available)
             return requests
