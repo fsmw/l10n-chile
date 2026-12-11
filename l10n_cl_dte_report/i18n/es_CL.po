@@ -212,6 +212,11 @@ msgid "Ambiente: Demostración (sin validez tributaria)"
 msgstr "Ambiente: Demostración (sin validez tributaria)"
 
 #. module: l10n_cl_dte_report
+#: model_terms:ir.ui.view,arch_db:l10n_cl_dte_report.fiscal_invoice_pdf
+msgid "Ambiente: Demostración (sin validez tributaria)"
+msgstr "Ambiente: Demostración (sin validez tributaria)"
+
+#. module: l10n_cl_dte_report
 #: model:ir.actions.report,name:l10n_cl_dte_report.action_boleta_receipt
 msgid "Boleta Thermal PDF (80 mm)"
 msgstr "PDF térmico de boleta (80 mm)"

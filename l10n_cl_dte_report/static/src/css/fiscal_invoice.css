@@ -163,6 +163,10 @@
   text-align: center;
   margin: 2mm 0 0;
 }
+.dte-fiscal-copy .dte-fiscal-environment {
+  font-weight: bold;
+  margin-top: 1mm;
+}
 .dte-fiscal-copy .dte-fiscal-draft {
   text-align: center;
   font-weight: bold;

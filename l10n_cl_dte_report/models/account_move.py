@@ -436,6 +436,8 @@ class AccountMove(models.Model):
             if code in {"33", "34", "43", "46"}
             else ["original"],
             "draft": False,
+            # A demo DTE uses a synthetic CAF and is never sent to the SII.
+            "demo": bool(values.get("is_demo")),
             "compact": compact,
         }
 

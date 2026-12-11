@@ -125,6 +125,11 @@
                                                     Verifique documento: www.sii.cl
                                                 </div>
                                             </t>
+                                            <div
+                                                t-if="data.get('demo')"
+                                                name="dte_environment"
+                                                class="dte-fiscal-environment"
+                                            >Ambiente: Demostración (sin validez tributaria)</div>
                                         </div>
                                     </td>
                                     <td class="dte-fiscal-total-cell">
