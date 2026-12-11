@@ -20,7 +20,7 @@ percentage restrictions that prevent schema compilation and adds the `MedioPago`
 The compatibility schema and current format requirements must be reviewed together when
 either source changes.
 
-### Certification set for type 39
+## Certification set for type 39
 
 In Certification mode, post the assigned cases as CLP customer invoices with type 39,
 VAT-inclusive prices and the references `CASO-1`, `CASO-2`, etc. Use the same Chilean
