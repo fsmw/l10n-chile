@@ -517,6 +517,19 @@ class ElectronicSubmission(models.Model):
 
     def _apply_status(self, attempt, result, state, raw_response):
         submission = self.sudo()
+        submission.flush_recordset(["state"])
+        submission.env.cr.execute(
+            SQL(
+                "SELECT state FROM %s WHERE id = %s FOR UPDATE",
+                SQL.identifier(submission._table),
+                submission.id,
+            )
+        )
+        submission.invalidate_recordset(["state"])
+        if submission.state not in {"submitted", "processing", "outcome_unknown"}:
+            # Another status query already settled this submission while we polled.
+            attempt._complete("completed")
+            return
         response = submission._create_response_artifact("status_response", raw_response)
         attempt._complete("completed", response_digest=response.sha256)
         message = self._status_message(result)
